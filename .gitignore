@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 outputs/verification-report.md
+.idea/
+.venv/
