@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The axion in six acts</title>
+  <meta name="description" content="How a fix for one equation became a candidate for dark matter, told through the papers that moved it.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <h1>The axion in six acts</h1>
+    <p class="lede">How a fix for one equation became a candidate for dark matter, told through the papers that moved it.</p>
+    <div class="masthead-row">
+      <div class="tabs" role="tablist" aria-label="View">
+        <button role="tab" id="tab-timeline" aria-controls="view-timeline" aria-selected="true">Timeline</button>
+        <button role="tab" id="tab-table" aria-controls="view-table" aria-selected="false" tabindex="-1">All papers</button>
+      </div>
+      <p class="draft-note" id="draft-note" hidden></p>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-timeline" role="tabpanel" aria-labelledby="tab-timeline">
+      <div class="chart-toolbar">
+        <p class="hint">Scroll sideways to move through time. Click an act to list its papers.</p>
+        <div class="chart-buttons">
+          <button type="button" id="btn-earlier">Earlier</button>
+          <button type="button" id="btn-later">Later</button>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <div class="chart" id="chart" tabindex="0" aria-label="Timeline of papers by act. Scroll sideways to move through time."></div>
+        <div class="edge edge-left" aria-hidden="true"></div>
+        <div class="edge edge-right" aria-hidden="true"></div>
+      </div>
+      <section class="panel" id="panel" aria-live="polite"></section>
+    </section>
+
+    <section id="view-table" role="tabpanel" aria-labelledby="tab-table" hidden>
+      <div class="table-controls">
+        <label class="search">
+          <span>Search</span>
+          <input type="search" id="q" placeholder="Title, author, journal, affiliation">
+        </label>
+        <div class="chips" id="chips" role="group" aria-label="Filter by act"></div>
+        <p class="count" id="count" aria-live="polite"></p>
+      </div>
+      <div class="table-scroll">
+        <table id="table">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Source data lives in <code>data/papers.json</code>. Links search INSPIRE by title.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
