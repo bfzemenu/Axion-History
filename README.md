@@ -1,15 +1,12 @@
 # axion-history
 
-**Axion Phystory**: an interactive history of the axion, told act by act, built as the seed of a personal blog.
+**Axion Phystory**: an interactive history of the axion, told act by act
 
 - **Timeline view.** One row per act on a shared time axis. Scroll sideways; the edges blur
   so papers fade as they leave view. Click an act to list its papers; click a paper to
-  centre it. The 1986–2005 stretch is compressed and hatched so the axis stays honest
-  about the gap.
+  centre it. The 1986–2005 stretch is compressed and hatched so the axis stays faithful to the gap.
 - **All papers view.** Every paper in one table. Click any column header to sort (date,
   title, authors, journal, affiliation, act, link). Search and filter by act.
-
-No framework and no build tooling beyond one small Python script.
 
 ## Run it
 
