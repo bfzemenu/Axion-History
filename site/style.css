@@ -308,6 +308,18 @@ main { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem 3rem; }
 .ptitle { font: 600 1.0625rem/1.35 var(--serif); }
 .pmeta { margin: .15rem 0 0; font-size: .875rem; color: var(--muted); }
 .pmeta.authors { color: var(--ink); }
+.prole { max-width: 44rem; margin: .4rem 0 0; font: .9375rem/1.5 var(--serif); }
+.psection {
+  margin: 1.25rem 0 .25rem;
+  padding: 0 .5rem;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--c);
+}
+.dagger { color: var(--muted); cursor: help; }
+td.title .trole { margin: .3rem 0 0; font: 400 .875rem/1.45 var(--serif); color: var(--muted); max-width: 30rem; }
 
 /* ---------- table view ---------- */
 

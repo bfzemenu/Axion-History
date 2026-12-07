@@ -1,45 +1,40 @@
-# The axion in six acts: working narrative
+# The axion story: working narrative
 
-This is the skeleton for the conversation with Jaco. It comes from an earlier chat and
-is the source of the six acts on the site. Titles and dates are from memory until
-checked (see `verification.md`).
+This is the skeleton for the conversation with Jaco. The site's rows now follow the merged
+literature skeleton (1975–1987, plus an epilogue and Part 2 on the 2010s). The earlier
+six-act version is in git history.
 
 The three questions (why the η′ is heavy, why the neutron has no electric dipole moment,
-what the dark matter is) turn out to be one story. The U(1) problem led to instantons,
-instantons brought the strong CP problem, the fix predicted the axion, and cosmology
-turned the axion into a dark matter candidate.
+what the dark matter is) turn out to be one story.
 
-## Act 1. The U(1) problem and strong CP (1975–76)
-Weinberg poses the U(1) problem (1975). 't Hooft's instanton solution (1976) resolves it
-but brings in the vacuum angle θ. The fine-tuning is θ̄ ≲ 10⁻¹⁰, forced by the neutron
-electric dipole moment bound.
+## Act 1. Pre-axion and the PQWW proposal (1975 to Jan 1978)
+The U(1)_A puzzle → instantons and the θ-vacuum → θ̄ means CP violation → make θ dynamical →
+the weak-scale axion.
 
-## Act 2. A symmetry and a new particle (1977–78)
-Peccei and Quinn add a symmetry that relaxes θ dynamically. Weinberg and Wilczek each
-see that the broken symmetry implies a light pseudoscalar, the axion.
+## Act 2. Visible to invisible to dark matter (1978 to early 1983)
+Look for the weak-scale axion and kill it → decouple f_a ("invisible") → notice invisible
+axions are cold, overproduced, and clumpy. Subsections: 2a lab tests, 2b astrophysical
+bounds, 2c the strong CP problem gets a number, 2d the invisible axion, 2e the cosmologists'
+side, 2f axion cosmology begins.
 
-## Act 3. The visible axion dies, the invisible one appears (1978–81)
-The original axion had a mass scale near 100 keV and couplings that accelerator,
-beam-dump and meson-decay experiments could test. It was ruled out by about 1980.
-"Invisible" models (KSVZ, DFSZ) push the symmetry breaking scale far above the weak scale.
-
-## Act 4. Inflation and cold dark matter (1981–84)
-Inflation and the case for cold dark matter over neutrinos change the question from
-"does this particle exist?" to "what would it do to the universe?"
-
-## Act 5. From cosmological bound to dark matter candidate (1983–85)
 Three papers sit on consecutive pages of Phys. Lett. B 120 (Preskill–Wise–Wilczek,
-Abbott–Sikivie, Dine–Fischler). The titles of the latter two read as limits: too many
-axions would overclose the universe. Then Ipser–Sikivie ask whether halos could be made
-of axions, Steinhardt–Turner invoke inflation to save the invisible axion, and
-Sikivie proposes the haloscope (1983).
+Abbott–Sikivie, Dine–Fischler). Of the three, only PWW's abstract mentions dark matter, if a
+close read confirms it. **The reframing from bound to candidate may be the core historical
+event.** Note where "dark matter" appears and where "bound" does. "Invisible" itself is a
+theorists' label (Wise–Georgi–Glashow 1981), two years before the haloscope.
 
-**The reframing from bound to candidate may be the core historical event.** Reading the
-texts closely, note where "dark matter" appears and where "bound" does.
+## Act 3. Dark matter axion detection and early consolidation (1983–87)
+Steinhardt–Turner, Sikivie's haloscope proposal (1983) and his 1984 bridge to cosmologists,
+cold dark matter simulations, coupling theory, the variant-axion revival and kills, and the
+first cavity limits (RBF, PRL 59, 839, 1987), about 360× short of the prediction.
 
-## Act 6. Haloscopes, nulls and the renaissance (2006–18)
-ADMX reaches the theory band, the WIMP searches keep coming up empty, and the field
-widens to axion-like particles, the string axiverse, and quantum sensing.
+## Epilogue (after 1987)
+Wuensch et al. 1989, the BNL workshop (Apr 1989), the Florida pilot (1990), SN1987A bounds.
+
+## Part 2. What changed around 2010
+The surge itself is unverified. Documented context: after about 2012 the Higgs discovery and
+the WIMP nulls are credited with raising axion interest, along with new groups, detection
+technology, and the axiverse.
 
 ## Directions for Jaco, ranked
 1. **The 1983 papers and inflation.** Most tractable and most original. Key players are

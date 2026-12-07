@@ -36,8 +36,14 @@ button on every paper and act:
 - **Save papers.json** writes the file. In Chrome you can overwrite `data/papers.json`
   directly; other browsers download it. Commit and push, and the site rebuilds.
 
-Dates are `YYYY-MM` or `YYYY`. Each paper has `"verified": false` until you have checked it
-(see `notes/verification.md`).
+Dates are `YYYY-MM-DD`, `YYYY-MM` or `YYYY`. `dateKind` says whether the date is a received
+(`"received"`, shown as "rec.") or publication date; `published` holds the publication date as
+text when the main date is a received one. Other paper fields: `section` (a subheading within
+the act, e.g. "2d. The invisible axion"), `role` (what the paper does in the story) and
+`unconfirmed` (shows a †). Titles in `[square brackets]` are descriptive placeholders where the
+real title isn't known yet. Acts can have a `label` ("Epilogue", "Part 2") in place of "Act n".
+
+Each paper has `"verified": false` until you have checked it (see `notes/verification.md`).
 
 ## Layout
 

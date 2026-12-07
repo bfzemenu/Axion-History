@@ -20,10 +20,15 @@
     return {
       ...d,
       timeline: clone(d.timeline),
-      acts: d.acts.map((a) => Object.assign({ id: 0, title: "", years: "", summary: "" }, clone(a))),
-      papers: d.papers.map(({ t, ...p }) => Object.assign({
-        id: "", act: 0, date: "", title: "", authors: [], journal: "", affiliation: "", link: "", verified: false,
-      }, clone(p))),
+      acts: d.acts.map((a) => Object.assign({ id: 0, label: "", title: "", years: "", summary: "" }, clone(a))),
+      papers: d.papers.map(({ t, ...p }) => Object.assign(blankPaper(), clone(p))),
+    };
+  }
+
+  function blankPaper() {
+    return {
+      id: "", act: 0, section: "", date: "", dateKind: "", published: "", title: "", authors: [], journal: "",
+      affiliation: "", role: "", link: "", unconfirmed: false, verified: false,
     };
   }
 
@@ -192,14 +197,19 @@
 
   function openPaper(id) {
     const existing = doc.papers.find((p) => p.id === id);
-    const p = existing ? clone(existing) : {
-      id: "", act: doc.acts[0].id, date: "", title: "", authors: [], journal: "", affiliation: "", link: "", verified: false,
-    };
+    const p = existing ? clone(existing) : { ...blankPaper(), act: doc.acts[0].id };
+    const sectionList = `ed-sections-${Date.now()}`;
 
     const f = {
       act: el("select", {}, doc.acts.map((a) =>
-        el("option", { value: a.id, selected: a.id === p.act, text: `Act ${a.id}: ${a.title}` }))),
+        el("option", { value: a.id, selected: a.id === p.act, text: `${a.label || `Act ${a.id}`}: ${a.title}` }))),
+      section: el("input", { value: p.section, list: sectionList, placeholder: "Blank: no subsection" }),
       date: el("input", { value: p.date, placeholder: "1977-06", required: true, inputmode: "numeric" }),
+      dateKind: el("select", {}, [["", "Plain date"], ["received", "Received (rec.)"], ["published", "Published (pub.)"]]
+        .map(([v, t]) => el("option", { value: v, selected: v === p.dateKind, text: t }))),
+      published: el("input", { value: p.published, placeholder: "Jun 1975" }),
+      role: el("textarea", { rows: 3, value: p.role }),
+      unconfirmed: el("input", { type: "checkbox" }),
       title: el("input", { value: p.title, required: true }),
       authors: el("textarea", { rows: 4, value: p.authors.join("\n"), required: true }),
       journal: el("input", { value: p.journal, placeholder: "Phys. Rev. Lett. 38, 1440", required: true }),
@@ -209,17 +219,26 @@
       verified: el("input", { type: "checkbox" }),
     };
     f.verified.checked = !!p.verified;
+    f.unconfirmed.checked = !!p.unconfirmed;
+    const sections = el("datalist", { id: sectionList },
+      [...new Set(doc.papers.map((q) => q.section).filter(Boolean))].map((v) => el("option", { value: v })));
 
     const body = el("div", { class: "ed-grid" },
       field("Act", f.act),
-      field("Date", f.date, "YYYY-MM, or YYYY if the month is unknown"),
-      el("div", { class: "ed-wide" }, field("Title", f.title)),
+      field("Section", f.section, "Subheading within the act, e.g. \"2d. The invisible axion\""),
+      field("Date", f.date, "YYYY-MM-DD, YYYY-MM, or YYYY"),
+      field("Date is", f.dateKind),
+      field("Published", f.published, "Optional, shown after the journal"),
+      el("div", { class: "ed-wide" }, field("Title", f.title, "Use [square brackets] for a descriptive title when the real one isn't known")),
       el("div", { class: "ed-wide" }, field("Authors", f.authors, "One per line. Add a line \"et al.\" to shorten long lists.")),
       field("Journal", f.journal),
       field("Affiliation", f.affiliation),
+      el("div", { class: "ed-wide" }, field("Role", f.role, "What the paper does in the story")),
       el("div", { class: "ed-wide" }, field("Link", f.link)),
       field("ID", f.id, "Used internally; keep it unique"),
-      el("label", { class: "ed-check" }, f.verified, el("span", { text: "Checked against INSPIRE" })));
+      el("label", { class: "ed-check" }, f.unconfirmed, el("span", { text: "Unconfirmed (shows †)" })),
+      el("label", { class: "ed-check" }, f.verified, el("span", { text: "Checked against INSPIRE" })),
+      sections);
 
     const extraButtons = existing ? [el("button", {
       type: "button", class: "ed-danger", text: "Delete paper",
@@ -236,7 +255,7 @@
         const date = f.date.value.trim();
         const authors = f.authors.value.split("\n").map((s) => s.trim()).filter(Boolean);
         const title = f.title.value.trim();
-        if (!/^\d{4}(-(0[1-9]|1[0-2]))?$/.test(date)) return "Date must look like 1977 or 1977-06.";
+        if (!/^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/.test(date)) return "Date must look like 1977, 1977-06 or 1977-06-20.";
         if (!title) return "Title is required.";
         if (!authors.length) return "Add at least one author.";
         if (!f.journal.value.trim()) return "Journal is required.";
@@ -245,9 +264,12 @@
 
         const year = +date.slice(0, 4);
         const out = {
-          ...p, id: pid, act: +f.act.value, date, title, authors,
+          ...p, id: pid, act: +f.act.value, section: f.section.value.trim(), date,
+          dateKind: f.dateKind.value, published: f.published.value.trim(), title, authors,
           journal: f.journal.value.trim(),
           affiliation: f.affiliation.value.trim(),
+          role: f.role.value.trim(),
+          unconfirmed: f.unconfirmed.checked,
           link: f.link.value.trim() || inspireLink(title),
           verified: f.verified.checked,
         };
@@ -296,6 +318,7 @@
         return el("fieldset", { class: "ed-act", "data-k": r.k },
           el("legend", { text: `Act ${n}${r.orig == null ? " (new)" : ""}` }),
           el("div", { class: "ed-grid" },
+            field("Label", bind("label", el("input", { value: r.a.label, placeholder: `Act ${n}` }))),
             field("Title", bind("title", el("input", { value: r.a.title, required: true }))),
             field("Years", bind("years", el("input", { value: r.a.years, placeholder: "1977–78" }))),
             el("div", { class: "ed-wide" }, field("Summary", bind("summary", el("textarea", { rows: 2, value: r.a.summary }))))),
@@ -313,7 +336,7 @@
       list,
       el("button", {
         type: "button", text: "Add act",
-        onclick: () => { rows.push({ k: key++, orig: null, a: { id: 0, title: "", years: "", summary: "" }, removed: false, into: null }); draw(); list.lastChild.querySelector("input").focus(); },
+        onclick: () => { rows.push({ k: key++, orig: null, a: { id: 0, label: "", title: "", years: "", summary: "" }, removed: false, into: null }); draw(); list.lastChild.querySelector("input").focus(); },
       }),
       el("h3", { text: "Timeline range" }),
       el("div", { class: "ed-grid" }, field("Start year", tl.start), field("End year", tl.end)));
@@ -333,7 +356,7 @@
           if (r.orig == null) continue;
           byOrig.set(r.orig, r.removed ? newIdOf.get(r.into) ?? 1 : newIdOf.get(r.k));
         }
-        const acts = kept.map((r, i) => ({ ...r.a, id: i + 1, title: r.a.title.trim(), years: r.a.years.trim(), summary: r.a.summary.trim() }));
+        const acts = kept.map((r, i) => ({ ...r.a, id: i + 1, label: (r.a.label || "").trim(), title: r.a.title.trim(), years: r.a.years.trim(), summary: r.a.summary.trim() }));
         const papers = doc.papers.map((p) => ({ ...p, act: byOrig.get(p.act) ?? 1 }));
         commit({ ...doc, timeline: { ...doc.timeline, start, end }, acts, papers });
         return null;

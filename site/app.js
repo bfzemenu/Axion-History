@@ -9,15 +9,23 @@
 
   /* ---------- helpers ---------- */
 
-  // "1977-06" -> 1977.4167, "1980" -> 1980.5 (year-only entries sit mid-year)
+  // "1977-06" -> 1977.4167, "1980" -> 1980.5 (year-only entries sit mid-year).
+  // "1977-11-21" adds the day within the month.
   const toYear = (s) => {
-    const [y, m] = s.split("-");
-    return +y + (m ? (+m - 1) / 12 : 0.5);
+    const [y, m, d] = s.split("-");
+    if (!m) return +y + 0.5;
+    return +y + (+m - 1) / 12 + (d ? (+d - 1) / 365 : 0);
   };
   const dateLabel = (s) => {
-    const [y, m] = s.split("-");
-    return m ? `${MONTHS[+m - 1]} ${y}` : y;
+    const [y, m, d] = s.split("-");
+    if (!m) return y;
+    return d ? `${+d} ${MONTHS[+m - 1]} ${y}` : `${MONTHS[+m - 1]} ${y}`;
   };
+  // "rec. Mar 1975" when the date is a received date; published dates and plain dates get no prefix.
+  const KIND = { received: "rec.", published: "pub." };
+  const datePrefixed = (p) => (KIND[p.dateKind] ? `${KIND[p.dateKind]} ${dateLabel(p.date)}` : dateLabel(p.date));
+  const actLabel = (a) => a.label || `Act ${a.id}`;
+  const DAGGER_TIP = "Not confirmed in the search so far";
   const surname = (name) => {
     const parts = name.trim().split(/\s+/);
     let i = parts.length - 1;
@@ -36,6 +44,16 @@
     ({ timeline: T, acts, papers } = doc);
     actById = Object.fromEntries(acts.map((a) => [a.id, a]));
     papers.forEach((p) => { p.t = toYear(p.date); });
+    // Year-only entries would all sit on the same mid-year point and stack into a tall pile.
+    // The month is unknown anyway, so spread them evenly across their year (per act, in data order).
+    const yearOnly = new Map();
+    papers.filter((p) => p.date.length === 4).forEach((p) => {
+      const k = `${p.act}|${p.date}`;
+      yearOnly.set(k, [...(yearOnly.get(k) || []), p]);
+    });
+    for (const group of yearOnly.values()) {
+      group.forEach((p, i) => { p.t = +p.date + 0.08 + (0.84 * (i + 0.5)) / group.length; });
+    }
   }
   loadData(window.AXION);
 
@@ -121,7 +139,7 @@
         type: "button", class: "row-label", "aria-expanded": "false", "aria-controls": "panel",
         "data-act": act.id,
       },
-        el("span", { class: "act-n", text: `Act ${act.id}` }),
+        el("span", { class: "act-n", text: actLabel(act) }),
         el("span", { class: "act-t", text: act.title }),
         el("span", { class: "act-y", text: act.years }));
 
@@ -132,7 +150,7 @@
           el("button", {
             type: "button", class: "paper", "data-id": p.id,
             style: `left:${x - 6}px;top:${14 + lane * 30}px`,
-            title: `${p.title} (${authorLine(p)}, ${dateLabel(p.date)})`,
+            title: `${p.title} (${authorLine(p)}, ${datePrefixed(p)})`,
           }, el("span", { class: "dot" }), el("span", { class: "tag", text: tagText(p) }))));
       return row;
     });
@@ -191,19 +209,33 @@
     const act = actById[state.act];
     panel.dataset.act = act.id;
     const list = papers.filter((p) => p.act === act.id).sort((a, b) => a.t - b.t);
+    // Papers are grouped by section (in the order sections first appear in the data),
+    // then by date within each section. Papers with no section come first.
+    const sections = [...new Set(papers.filter((p) => p.act === act.id).map((p) => p.section || ""))]
+      .sort((a, b) => (a === "" ? -1 : b === "" ? 1 : 0));
+    const items = [];
+    for (const sec of sections) {
+      if (sec) items.push(el("li", { class: "psection", text: sec }));
+      list.filter((p) => (p.section || "") === sec).forEach((p) => items.push(paperItem(p)));
+    }
     panel.append(
-      el("h2", {}, `Act ${act.id}: ${act.title}`, editButton("act", act.id, "Edit act")),
+      el("h2", {}, `${actLabel(act)}: ${act.title}`, editButton("act", act.id, "Edit act")),
       el("p", { class: "summary", text: act.summary }),
       ...(list.length ? [] : [el("p", { class: "empty", text: "No papers in this act yet." })]),
-      el("ul", { class: "plist" }, list.map((p) =>
-        el("li", { class: `pitem${p.id === state.paper ? " is-selected" : ""}`, "data-id": p.id },
-          el("time", { text: dateLabel(p.date) }),
-          el("div", {},
-            el("a", { class: "ptitle", href: p.link, target: "_blank", rel: "noopener", text: p.title }),
-            editButton("paper", p.id),
-            el("p", { class: "pmeta authors", text: authorLine(p) }),
-            el("p", { class: "pmeta", text: p.journal }),
-            p.affiliation ? el("p", { class: "pmeta", text: p.affiliation }) : null)))));
+      el("ul", { class: "plist" }, items));
+  }
+
+  function paperItem(p) {
+    return el("li", { class: `pitem${p.id === state.paper ? " is-selected" : ""}`, "data-id": p.id },
+      el("time", { text: datePrefixed(p) }),
+      el("div", {},
+        el("a", { class: "ptitle", href: p.link, target: "_blank", rel: "noopener", text: p.title }),
+        p.unconfirmed ? el("span", { class: "dagger", title: DAGGER_TIP, text: " †" }) : null,
+        editButton("paper", p.id),
+        el("p", { class: "pmeta authors", text: authorLine(p) }),
+        el("p", { class: "pmeta", text: p.journal + (p.published ? ` (pub. ${p.published})` : "") }),
+        p.affiliation ? el("p", { class: "pmeta", text: p.affiliation }) : null,
+        p.role ? el("p", { class: "prole", text: p.role }) : null));
   }
 
   // Edit buttons only exist in edit mode; editor.js handles their clicks.
@@ -267,7 +299,7 @@
 
   const COLS = [
     { key: "date", label: "Date", get: (p) => p.t, num: true },
-    { key: "title", label: "Title", get: (p) => p.title },
+    { key: "title", label: "Title", get: (p) => p.title.replace(/^\[/, "") },
     { key: "author", label: "Authors", get: (p) => surname(firstAuthor(p)) },
     { key: "journal", label: "Journal", get: (p) => p.journal },
     { key: "affiliation", label: "Affiliation", get: (p) => p.affiliation || "" },
@@ -296,7 +328,7 @@
     wrap.replaceChildren(...acts.map((a) =>
       el("button", {
         type: "button", class: "chip", "data-act": a.id,
-        "aria-pressed": String(tableState.acts.has(a.id)), title: a.title, text: `Act ${a.id}`,
+        "aria-pressed": String(tableState.acts.has(a.id)), title: a.title, text: actLabel(a),
       })));
   }
 
@@ -306,7 +338,7 @@
     const rows = papers.filter((p) => {
       if (tableState.acts.size && !tableState.acts.has(p.act)) return false;
       if (!q) return true;
-      return [p.title, authorLine(p), p.journal, p.affiliation, actById[p.act].title, dateLabel(p.date)]
+      return [p.title, authorLine(p), p.journal, p.affiliation, p.role, p.section, actById[p.act].title, dateLabel(p.date)]
         .join(" ").toLowerCase().includes(q);
     });
     rows.sort((a, b) => {
@@ -320,12 +352,15 @@
 
     tbody.replaceChildren(...rows.map((p) =>
       el("tr", {},
-        el("td", { class: "date", text: dateLabel(p.date) }),
-        el("td", { class: "title" }, p.title, editButton("paper", p.id)),
+        el("td", { class: "date", text: datePrefixed(p) }),
+        el("td", { class: "title" }, p.title,
+          p.unconfirmed ? el("span", { class: "dagger", title: DAGGER_TIP, text: " †" }) : null,
+          editButton("paper", p.id),
+          p.role ? el("p", { class: "trole", text: p.role }) : null),
         el("td", { class: "authors", text: authorLine(p) }),
         el("td", { class: "journal", text: p.journal }),
         p.affiliation ? el("td", { text: p.affiliation }) : el("td", { class: "empty-cell", text: "—" }),
-        el("td", { class: "act-cell", "data-act": p.act, title: actById[p.act].title, text: `Act ${p.act}` }),
+        el("td", { class: "act-cell", "data-act": p.act, title: actById[p.act].title, text: actLabel(actById[p.act]) }),
         el("td", {}, el("a", { href: p.link, target: "_blank", rel: "noopener", text: "INSPIRE" })))));
 
     if (!rows.length) {
@@ -407,6 +442,11 @@
   }
   renderAll();
   showView(location.hash === "#table" ? "table" : "timeline");
+  // Open on the first act rather than the start of the axis (which may hold early prehistory).
+  (() => {
+    const first = papers.filter((p) => p.act === acts[0].id);
+    if (first.length) chart.scrollLeft = Math.max(0, Math.min(...first.map((p) => toX(p.t))) - LEFT_PAD - 10);
+  })();
 
   // Small hook for site/editor.js. The viewer works without it.
   window.AxionApp = {

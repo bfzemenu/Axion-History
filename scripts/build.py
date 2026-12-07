@@ -16,7 +16,8 @@ for p in doc["papers"]:
     assert p["id"] not in seen, f"duplicate id {p['id']}"
     seen.add(p["id"])
     assert p["act"] in act_ids, f"{p['id']}: unknown act {p['act']}"
-    assert len(p["date"]) in (4, 7), f"{p['id']}: date must be YYYY or YYYY-MM"
+    assert len(p["date"]) in (4, 7, 10), f"{p['id']}: date must be YYYY, YYYY-MM or YYYY-MM-DD"
+    assert p.get("dateKind", "") in ("", "received", "published"), f"{p['id']}: bad dateKind"
     for key in ("title", "authors", "journal", "link"):
         assert p.get(key), f"{p['id']}: missing {key}"
 

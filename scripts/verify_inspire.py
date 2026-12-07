@@ -42,6 +42,9 @@ lines = ["# INSPIRE verification report", "",
 for p in doc["papers"]:
     lines += [f'## {p["title"]}', f'- id: `{p["id"]}`  (act {p["act"]})',
               f'- ours: {", ".join(p["authors"])} | {p["journal"]} | {p["date"]} | {p["affiliation"] or "no affiliation"}']
+    if p["title"].startswith("["):
+        lines += ["- INSPIRE: skipped. The title is a [descriptive placeholder]; look it up by reference: " + p["link"], ""]
+        continue
     try:
         m = lookup(p["title"])
     except Exception as e:  # network or API error: keep going
