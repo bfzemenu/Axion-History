@@ -22,7 +22,7 @@
   function blankPaper() {
     return {
       id: "", act: 0, section: "", date: "", dateKind: "", published: "", title: "", authors: [], journal: "",
-      affiliation: "", role: "", note: "", link: "", unconfirmed: false, verified: false,
+      affiliation: "", approach: "", area: "", role: "", note: "", link: "", unconfirmed: false, verified: false,
     };
   }
 
@@ -340,7 +340,9 @@
     researchPapers: "Question: papers heading", researchHighlights: "Question: highlights heading",
     searchLabel: "Search label", searchPlaceholder: "Search placeholder",
     colDate: "Column: date", colTitle: "Column: title", colAuthors: "Column: authors", colJournal: "Column: journal",
-    colAffiliation: "Column: affiliation", colAct: "Column: act", colLink: "Column: link", linkText: "Link text",
+    colAffiliation: "Column: affiliation", colApproach: "Column: theory / experiment", colArea: "Column: field",
+    approachTheory: "Label: theory", approachExperiment: "Label: experiment",
+    areaAstro: "Label: astrophysics", areaCosmo: "Label: cosmology", areaParticle: "Label: particle physics", colAct: "Column: act", colLink: "Column: link", linkText: "Link text",
     noMatch: "No search results", countText: "Paper count ({n} and {total} are filled in)",
     draftNote: "Draft note ({n} and {total} are filled in)",
   };
@@ -428,6 +430,10 @@
       authors: el("textarea", { rows: 3, value: p.authors.join("\n"), required: true }),
       journal: el("input", { value: p.journal, placeholder: "Phys. Rev. Lett. 38, 1440", required: true }),
       affiliation: el("input", { value: p.affiliation }),
+      approach: el("select", {}, [["", "—"], ["theory", "Theory"], ["experiment", "Experiment"]]
+        .map(([v, t]) => el("option", { value: v, selected: v === p.approach, text: t }))),
+      area: el("select", {}, [["", "—"], ["astrophysics", "Astrophysics"], ["cosmology", "Cosmology"], ["particle", "Particle physics"]]
+        .map(([v, t]) => el("option", { value: v, selected: v === p.area, text: t }))),
       role: el("textarea", { rows: 2, value: p.role }),
       note: el("textarea", { rows: 2, value: p.note }),
       link: el("input", { value: p.link, type: "url", placeholder: "Blank: search INSPIRE by title" }),
@@ -455,6 +461,8 @@
       el("div", { class: "ed-wide" }, field("Authors", f.authors, "One per line. Add a line \"et al.\" to shorten long lists.")),
       field("Journal", f.journal),
       field("Affiliation", f.affiliation),
+      field("Theory / experiment", f.approach),
+      field("Field", f.area),
       el("div", { class: "ed-wide" }, field("Role", f.role, "One line: what the paper actually did")),
       el("div", { class: "ed-wide" }, field("Note", f.note, "Your research notes on it (shown smaller)")),
       el("div", { class: "ed-wide" }, field("Link", f.link)),
@@ -498,6 +506,8 @@
           dateKind: f.dateKind.value, published: f.published.value.trim(), title, authors,
           journal: f.journal.value.trim(),
           affiliation: f.affiliation.value.trim(),
+          approach: f.approach.value,
+          area: f.area.value,
           role: f.role.value.trim(),
           note: f.note.value.trim(),
           link: f.link.value.trim() || inspireLink(title),

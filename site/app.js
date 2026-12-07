@@ -40,6 +40,13 @@
     colAuthors: "Authors",
     colJournal: "Journal",
     colAffiliation: "Affiliation",
+    colApproach: "Theory / experiment",
+    colArea: "Field",
+    approachTheory: "Theory",
+    approachExperiment: "Experiment",
+    areaAstro: "Astrophysics",
+    areaCosmo: "Cosmology",
+    areaParticle: "Particle physics",
     colAct: "Act",
     colLink: "Link",
     linkText: "INSPIRE",
@@ -648,12 +655,23 @@
 
   /* ---------- table ---------- */
 
+  // Two classification fields. Stored values are fixed; the shown words are page text.
+  const APPROACH = { theory: "approachTheory", experiment: "approachExperiment" };
+  const AREA = { astrophysics: "areaAstro", cosmology: "areaCosmo", particle: "areaParticle" };
+  const approachLabel = (p) => (APPROACH[p.approach] ? txt(APPROACH[p.approach]) : "");
+  const areaLabel = (p) => (AREA[p.area] ? txt(AREA[p.area]) : "");
+  const tagCell = (cls, key, map, label) => (map[key]
+    ? el("td", {}, el("span", { class: `tag ${cls}`, "data-v": key, text: label }))
+    : el("td", { class: "empty-cell", text: "—" }));
+
   const COLS = [
     { key: "date", label: "colDate", get: (p) => p.t, num: true },
     { key: "title", label: "colTitle", get: (p) => p.title.replace(/^\[/, "") },
     { key: "author", label: "colAuthors", get: (p) => surname(firstAuthor(p)) },
     { key: "journal", label: "colJournal", get: (p) => p.journal },
     { key: "affiliation", label: "colAffiliation", get: (p) => p.affiliation || "" },
+    { key: "approach", label: "colApproach", get: approachLabel },
+    { key: "area", label: "colArea", get: areaLabel },
     { key: "act", label: "colAct", get: (p) => p.act, num: true },
     { key: "link", label: "colLink", get: (p) => p.link },
   ];
@@ -690,7 +708,7 @@
     const rows = papers.filter((p) => {
       if (tableState.acts.size && !tableState.acts.has(p.act)) return false;
       if (!q) return true;
-      return [p.title, authorLine(p), p.journal, p.affiliation, p.role, p.note, p.section, actById[p.act].title, dateLabel(p.date)]
+      return [p.title, authorLine(p), p.journal, p.affiliation, approachLabel(p), areaLabel(p), p.role, p.note, p.section, actById[p.act].title, dateLabel(p.date)]
         .join(" ").toLowerCase().includes(q);
     });
     rows.sort((a, b) => {
@@ -713,6 +731,8 @@
         el("td", { class: "authors", text: authorLine(p) }),
         el("td", { class: "journal", text: p.journal }),
         p.affiliation ? el("td", { text: p.affiliation }) : el("td", { class: "empty-cell", text: "—" }),
+        tagCell("tag-approach", p.approach, APPROACH, approachLabel(p)),
+        tagCell("tag-area", p.area, AREA, areaLabel(p)),
         el("td", { class: "act-cell", "data-act": p.act, title: actById[p.act].title, text: actLabel(actById[p.act]) }),
         el("td", {}, el("a", { href: p.link, target: "_blank", rel: "noopener", text: txt("linkText") })))));
 

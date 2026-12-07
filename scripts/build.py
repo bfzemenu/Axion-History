@@ -18,6 +18,9 @@ for p in doc["papers"]:
     assert p["act"] in act_ids, f"{p['id']}: unknown act {p['act']}"
     assert len(p["date"]) in (4, 7, 10), f"{p['id']}: date must be YYYY, YYYY-MM or YYYY-MM-DD"
     assert p.get("dateKind", "") in ("", "received", "published"), f"{p['id']}: bad dateKind"
+    assert p.get("approach", "") in ("", "theory", "experiment"), f"{p['id']}: approach must be theory or experiment"
+    assert p.get("area", "") in ("", "astrophysics", "cosmology", "particle"), \
+        f"{p['id']}: area must be astrophysics, cosmology or particle"
     for key in ("title", "authors", "journal", "link"):
         assert p.get(key), f"{p['id']}: missing {key}"
 
