@@ -36,6 +36,11 @@ button on every paper and act:
   should go, so merging six acts into three takes a few clicks.
 - **Research questions**: add, edit, reorder, and link papers to them (from the question or
   from the paper form).
+- **Question descriptions** take light formatting (blank line = paragraph, `- ` bullets,
+  `**bold**`, `*italic*`, `[link](https://…)`) and images: paste, drop or "Insert image…" in the
+  question form. Images are stored in `papers.json` (large ones are shrunk to 1600 px wide) and
+  dropped automatically when no description uses them. A file committed under `site/images/`
+  also works: `![caption](images/plot.png)`.
 - **Highlight & comment**: select text in a paper's role or note, or an act's summary, and a
   button appears. Comments can be tied to a question; visitors see the highlight and can click it.
 - **Edit page text**: turns every fixed word on the page (title, byline, menu, buttons,

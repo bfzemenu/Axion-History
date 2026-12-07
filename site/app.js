@@ -2,7 +2,7 @@
   "use strict";
 
   // Data is swappable at runtime (edit mode replaces it), so these are reassigned by loadData().
-  let T, acts, papers, actById, paperById, site, questions, highlights;
+  let T, acts, papers, actById, paperById, site, questions, highlights, images;
   let editing = false;
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -30,6 +30,7 @@
     researchTitle: "Potential research questions",
     researchIntro: "Questions this project is chasing, with the papers and passages that bear on them.",
     researchEmpty: "No research questions yet.",
+    researchClaim: "",
     researchPapers: "Papers",
     researchHighlights: "Highlighted passages",
     searchLabel: "Search",
@@ -89,6 +90,8 @@
     return `${who} ${p.date.slice(0, 4)}`;
   };
   const questionNo = (q) => questions.indexOf(q) + 1;
+  // Short name for a question: its tag ("Part I") if it has one, else Q1, Q2...
+  const qName = (q) => q.tag || `Q${questionNo(q)}`;
   const questionsFor = (paperId) => questions.filter((q) => (q.papers || []).includes(paperId));
 
   function loadData(doc) {
@@ -96,6 +99,7 @@
     site = doc.site || {};
     questions = doc.questions || [];
     highlights = doc.highlights || [];
+    images = doc.images || {};
     actById = Object.fromEntries(acts.map((a) => [a.id, a]));
     paperById = Object.fromEntries(papers.map((p) => [p.id, p]));
     papers.forEach((p) => { p.t = toYear(p.date); });
@@ -144,7 +148,7 @@
       const q = questions.find((x) => x.id === r.h.question);
       out.push(el("mark", {
         class: "hl", tabindex: "0", "data-hl": r.h.id,
-        title: [q ? `Q${questionNo(q)}: ${q.title}` : "", r.h.comment].filter(Boolean).join("\n"),
+        title: [q ? `${qName(q)}: ${q.title}` : "", r.h.comment].filter(Boolean).join("\n"),
       }, text.slice(r.i, r.j)));
       at = r.j;
     }
@@ -163,7 +167,7 @@
     pop.replaceChildren(...[
       el("blockquote", { text: h.quote }),
       h.comment ? el("p", { class: "hl-comment", text: h.comment }) : null,
-      q ? el("button", { type: "button", class: "hl-q", "data-goto-q": q.id, text: `Q${questionNo(q)}: ${q.title}` }) : null,
+      q ? el("button", { type: "button", class: "hl-q", "data-goto-q": q.id, text: `${qName(q)}: ${q.title}` }) : null,
       editing ? el("div", { class: "hl-actions" },
         el("button", { type: "button", class: "edit-btn", "data-edit": "highlight", "data-id": h.id, text: "Edit comment" })) : null].filter(Boolean));
     const r = mark.getBoundingClientRect();
@@ -354,7 +358,7 @@
   }
 
   const qTags = (p) => questionsFor(p.id).map((q) =>
-    el("button", { type: "button", class: "q-tag", "data-goto-q": q.id, title: q.title, text: `Q${questionNo(q)}` }));
+    el("button", { type: "button", class: "q-tag", "data-goto-q": q.id, title: q.title, text: qName(q) }));
 
   function renderPanel() {
     panel.replaceChildren();
@@ -508,6 +512,76 @@
     if (e.key === "ArrowLeft") { chart.scrollBy({ left: -160 }); e.preventDefault(); }
   });
 
+  /* ---------- formatted text (question descriptions) ----------
+     A small, safe subset of Markdown, built as DOM nodes (never innerHTML):
+       blank line        new paragraph
+       - item            bullet list
+       **bold** *italic* [link text](https://…)
+       ![caption](img:ID)            an image uploaded in edit mode (stored in "images")
+       ![caption](images/plot.png)   an image file committed under site/images/ */
+  const IMG_LINE = /^!\[([^\]]*)\]\(([^)\s]+)\)$/;
+  function imageSrc(ref) {
+    if (ref.startsWith("img:")) return images[ref.slice(4)]?.src || null;
+    if (/^(https?:\/\/|data:image\/)/i.test(ref)) return ref;
+    if (/^[\w./-]+$/.test(ref) && !ref.includes("..")) return ref; // relative path inside site/
+    return null;
+  }
+  function inline(text) {
+    const out = [];
+    const re = /\*\*(.+?)\*\*|\*(.+?)\*|\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+    let at = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > at) out.push(text.slice(at, m.index));
+      if (m[1] != null) out.push(el("strong", {}, inline(m[1])));
+      else if (m[2] != null) out.push(el("em", {}, inline(m[2])));
+      else out.push(el("a", { href: m[4], target: "_blank", rel: "noopener", text: m[3] }));
+      at = re.lastIndex;
+    }
+    if (at < text.length) out.push(text.slice(at));
+    return out;
+  }
+  function figure(caption, ref) {
+    const src = imageSrc(ref);
+    if (!src) return el("p", { class: "md-missing", text: `[Image not found: ${ref}]` });
+    return el("figure", { class: "md-fig" },
+      el("button", { type: "button", class: "md-img", "data-zoom": "", title: "Click to enlarge" },
+        el("img", { src, alt: caption || "", loading: "lazy" })),
+      caption ? el("figcaption", {}, inline(caption)) : null);
+  }
+  function renderMarkdown(text) {
+    const out = [];
+    for (const block of text.split(/\n\s*\n/)) {
+      let para = [], list = null;
+      const flushPara = () => { if (para.length) out.push(el("p", {}, inline(para.join(" ")))); para = []; };
+      const flushList = () => { if (list) out.push(list); list = null; };
+      for (const raw of block.split("\n")) {
+        const line = raw.trim();
+        if (!line) continue;
+        const img = line.match(IMG_LINE);
+        if (img) { flushPara(); flushList(); out.push(figure(img[1], img[2])); continue; }
+        const bullet = line.match(/^[-*]\s+(.*)$/);
+        if (bullet) { flushPara(); (list ||= el("ul", {})).append(el("li", {}, inline(bullet[1]))); continue; }
+        flushList();
+        para.push(line);
+      }
+      flushPara(); flushList();
+    }
+    return out;
+  }
+
+  // Enlarge an image in a lightbox.
+  const lightbox = el("dialog", { class: "lightbox", "aria-label": "Image" });
+  document.body.append(lightbox);
+  lightbox.addEventListener("click", () => lightbox.close());
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-zoom]");
+    if (!b || document.body.classList.contains("is-text-editing")) return;
+    const img = b.querySelector("img");
+    const cap = b.parentElement.querySelector("figcaption");
+    lightbox.replaceChildren(el("img", { src: img.src, alt: img.alt }), cap ? el("p", { text: cap.textContent }) : null);
+    lightbox.showModal();
+  });
+
   /* ---------- research questions ---------- */
 
   const qWrap = document.getElementById("questions");
@@ -519,15 +593,18 @@
         el("button", { type: "button", class: "edit-btn", "data-edit": "question", "data-id": "", text: "Add question" }),
         el("span", { class: "q-tip", text: "Tip: select text in a paper's role or note (Timeline view) to highlight it and comment." })));
     }
+    if (txt("researchClaim") || editing) {
+      kids.push(el("p", { class: `q-claim${txt("researchClaim") ? "" : " is-empty"}`, "data-text": "researchClaim", text: txt("researchClaim") || "(No overall claim. Use Edit page text to add one.)" }));
+    }
     if (!questions.length) kids.push(el("p", { class: "empty", "data-text": "researchEmpty", text: txt("researchEmpty") }));
     questions.forEach((q, i) => {
       const linked = (q.papers || []).map((id) => paperById[id]).filter(Boolean).sort((a, b) => a.t - b.t);
       const hls = highlights.filter((h) => h.question === q.id);
       kids.push(el("article", { class: "question", id: `q-${q.id}`, "data-id": q.id },
-        el("div", { class: "q-num", text: `Q${i + 1}` }),
         el("div", { class: "q-body" },
+          el("p", { class: "q-label" }, el("span", { class: "q-num", text: q.tag || `Q${i + 1}` }), q.label ? ` ${q.label}` : null),
           el("h3", {}, q.title, editButton("question", q.id)),
-          q.body ? el("div", { class: "q-text" }, q.body.split(/\n{2,}/).map((para) => el("p", { text: para }))) : null,
+          q.body ? el("div", { class: "q-text" }, renderMarkdown(q.body)) : null,
           linked.length ? el("div", { class: "q-section" },
             el("h4", { "data-text": "researchPapers", text: txt("researchPapers") }),
             el("ul", { class: "q-papers" }, linked.map((p) =>

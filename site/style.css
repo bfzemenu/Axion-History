@@ -428,9 +428,6 @@ mark.hl {
 .q-toolbar .edit-btn { margin-left: 0; }
 .q-tip { font-size: .8125rem; color: var(--muted); }
 .question {
-  display: grid;
-  grid-template-columns: 3.5rem 1fr;
-  gap: 1rem;
   margin-bottom: 1rem;
   padding: 1.25rem 1.5rem;
   border: 1px solid var(--rule);
@@ -440,9 +437,34 @@ mark.hl {
 }
 .question.flash { animation: flash 1.4s ease-out; }
 @keyframes flash { from { box-shadow: 0 0 0 3px var(--focus); } to { box-shadow: 0 0 0 3px transparent; } }
-.q-num { font: 600 1.5rem/1.2 var(--serif); color: var(--focus); }
-.question h3 { margin: 0; font: 600 1.25rem/1.3 var(--serif); }
-.q-text p { max-width: 44rem; margin: .5rem 0 0; font: 1rem/1.55 var(--serif); }
+.q-label { margin: 0 0 .35rem; font-size: .8125rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.q-num { color: var(--focus); margin-right: .35rem; }
+.question h3 { margin: 0; max-width: 48rem; font: italic 600 1.3125rem/1.35 var(--serif); }
+.q-text { max-width: 46rem; font: 1rem/1.6 var(--serif); }
+.q-text p { margin: .6rem 0 0; }
+.q-text ul { margin: .6rem 0 0; padding-left: 1.2rem; }
+.q-text li { margin: .35rem 0; }
+.q-text li::marker { color: var(--focus); }
+.q-text a { color: var(--focus); }
+.md-fig { margin: 1rem 0; }
+.md-img { display: block; padding: 0; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: #fff; cursor: zoom-in; }
+.md-img img { display: block; max-width: 100%; height: auto; }
+.md-fig figcaption { margin-top: .4rem; font: italic .875rem/1.45 var(--serif); color: var(--muted); }
+.md-missing { color: var(--c6); font-size: .875rem; }
+.q-claim {
+  max-width: 48rem;
+  margin: 0 0 1.25rem;
+  padding: .9rem 1.1rem;
+  border-left: 4px solid var(--focus);
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--focus) 9%, var(--surface));
+  font: 1.0625rem/1.5 var(--serif);
+}
+.q-claim.is-empty { color: var(--muted); font-style: italic; }
+.lightbox { max-width: min(96vw, 1400px); max-height: 94vh; padding: .75rem; border: 0; border-radius: 10px; background: var(--surface); color: var(--ink); cursor: zoom-out; }
+.lightbox::backdrop { background: rgb(0 0 0 / .7); }
+.lightbox img { display: block; max-width: 100%; max-height: calc(94vh - 4rem); margin: 0 auto; background: #fff; }
+.lightbox p { margin: .5rem 0 0; text-align: center; font: italic .9375rem/1.4 var(--serif); }
 .q-section { margin-top: 1rem; }
 .question h4 { margin: 0 0 .4rem; font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .q-papers, .q-hls { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
@@ -542,7 +564,7 @@ td.empty-cell { color: var(--muted); }
 @media (max-width: 40rem) {
   :root { --label-w: 150px; --edge-w: 56px; }
   .masthead, main, .foot, .sitenav-inner { padding-left: 1rem; padding-right: 1rem; }
-  .question { grid-template-columns: 1fr; gap: .25rem; padding: 1rem; }
+  .question { padding: 1rem; }
   .pitem { grid-template-columns: 1fr; }
   .count { margin-left: 0; }
 }
@@ -623,6 +645,8 @@ body.is-editing { padding-bottom: 5rem; }
   font: 400 .9375rem/1.4 var(--sans);
 }
 .ed-field textarea { resize: vertical; }
+.ed-field textarea.ed-mono { font: 400 .875rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.ed-imgstatus { color: var(--muted); }
 .ed-field input, .ed-field select { height: 2.3rem; }
 .ed-checks { display: grid; align-content: end; gap: .35rem; padding-bottom: 1.2rem; }
 .ed-checks .ed-check { padding: 0; align-self: auto; }

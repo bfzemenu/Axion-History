@@ -11,7 +11,10 @@
       }
     ]
   },
-  "site": {},
+  "site": {
+    "researchTitle": "Research questions",
+    "researchClaim": "The claim tying them together: a theoretical candidate gains experimental standing when an existing community can adopt it with tools it already has."
+  },
   "acts": [
     {
       "id": 1,
@@ -1387,48 +1390,59 @@
   "questions": [
     {
       "id": "q1",
-      "title": "When did the invisible axion turn from a cosmological bound into a dark matter candidate?",
-      "body": "Three papers sit on consecutive pages of Phys. Lett. B 120. Abbott-Sikivie and Dine-Fischler read as limits; only Preskill-Wise-Wilczek's abstract seems to mention dark matter. Read the texts closely: where does \"dark matter\" appear, and where does \"bound\"?\n\nThen follow it through Ipser-Sikivie (halos) and Sikivie's 1983 haloscope proposal.",
+      "tag": "Part I",
+      "label": "From making to receiving",
+      "title": "How did the \"invisible\" axion become detectable in 1982-83, and what did dark matter contribute?",
+      "body": "Sikivie's detectors listen for natural axion sources (the Sun, the galactic halo) instead of producing axions in a lab. We reconstruct how that idea arrived and what made it credible.\n\n- **Sequence.** In what order did the pieces come together: axion electrodynamics, conversion to photons in a magnetic field, the reactor thought experiment, the Sun, then the halo? Was dark matter first or second? We date each step against his September 1982 Gif-sur-Yvette lectures, the 1982 axion cosmology papers, and the July 1983 received date of the haloscope paper.\n- **Vocabulary.** How did \"invisible\" turn from a verdict into a design brief? We count title and abstract terms, 1981-1990.\n- **Bound or candidate.** Did the three September 1982 cosmology papers read first as overabundance bounds? What role did inflation play?\n- **A dead axion?** Weak-scale searches continued to 1987-88. Did the original axion's death push the idea into invisibility, or did the two run in parallel?\n\n*Other sources:* Zierler's 2021 interview with Sikivie; the CERN EP News (2018) and INFN (2025) interviews.",
       "papers": [
+        "dine-1981-40",
+        "wise-1981-41",
+        "sikivie-1982-64",
         "preskill-1982-68",
         "abbott-1982-69",
         "dine-1982-70",
         "ipser-1982-72",
-        "sikivie-1983-79"
+        "steinhardt-1983-76",
+        "sikivie-1983-79",
+        "donnelly-1978-15",
+        "asano-1981-19",
+        "riordan-1987-114"
       ]
     },
     {
       "id": "q2",
-      "title": "Who called the axion \"invisible\", and what did the label mean before anyone tried to detect it?",
-      "body": "Wise-Georgi-Glashow (1981) are credited with the phrase, two years before the haloscope. \"Invisible\" starts as a theorists' label.",
+      "tag": "Part II",
+      "label": "Why no WIMP-sized axion effort",
+      "title": "Why did the axion draw far less experimental effort than the WIMP before 2000?",
+      "body": "Two candidates born in the late 1970s, with comparable theoretical standing, then diverged. We test the standard explanations against each other.\n\n- **Measuring the gap.** What counts as \"steam\": papers per year, experimental groups, people on experimental papers, funding where records exist? The WIMP bundles several candidates while the axion is one model family.\n- **Technology.** The expected signal is about 10⁻²² watts. The first haloscope in 1987 had roughly 16 K noise and was 100 to 1,000 times short.\n- **Resources and accidents.** Florida lacked a magnet, and ADMX moved to Livermore, which obtained one from Wang NMR. Did experiments cluster where hardware happened to exist?\n- **Mindset.** Did a collider-centered particle physics culture crowd out axion work? Sikivie says axion searches need expertise outside traditional particle physics.\n- **Target versus range.** WIMP proposals promised decisive coverage; the axion mass is unknown across decades, so results arrive as thin scanned slices.\n- **Adoptability.** Could existing low-background and underground communities take up the WIMP (the first search used a germanium crystal) while the axion needed a new mixed community?\n- **Category-making.** Steigman and Turner named the WIMP in 1985. Did the axion ever get a label that grouped it with other candidates?\n\n*Context:* de Swart, \"Before WIMPs: Neutrinos and the Origins of Particle Dark Matter\" (2026); Bertone and Hooper, \"A History of Dark Matter\".",
       "papers": [
-        "wise-1981-41",
-        "kim-1979-37",
-        "dine-1981-40",
-        "sikivie-1983-79"
+        "sikivie-1985-93",
+        "krauss-1985-99",
+        "panfilis-1987-121",
+        "wuensch-1989-122",
+        "hagmann-1990-124"
       ]
     },
     {
       "id": "q3",
-      "title": "Was inflation a motivation for axion dark matter, or only what made it possible?",
-      "body": "Test Sikivie's inflation claim against the 1982-84 texts. Key players are still alive, so interviews are possible.",
-      "papers": [
-        "steinhardt-1983-76",
-        "preskill-1982-68"
-      ]
-    },
-    {
-      "id": "q4",
-      "title": "What moved attention back to the founding papers around 2010?",
-      "body": "Compare the citation history of the founding papers (Peccei-Quinn, Weinberg, Wilczek) against field growth, around 2006, 2009-10, 2012, 2014 and 2016-17. A step after 2012 that survives normalization would be the interesting result. The surge itself is still unverified.",
+      "tag": "Part III",
+      "label": "What changed in the 2010s",
+      "title": "Why did citations to the axion's founding papers grow roughly fivefold after about fifteen quiet years?",
+      "body": "By eye from INSPIRE, the Peccei-Quinn, Weinberg, and Wilczek curves peak near 1986, sit near a floor from about 1990 to 2004, then climb steeply. The premise that the axion was attractive from the start does not match them, so we ask what made it actionable.\n\n- **Is the surge real?** Divide yearly citations by the number of axion-titled papers per year. Axion-titled papers grew about fivefold between 2000-04 and a later five-year window, so much of the rise may simply track field size.\n- **Block citation.** The three curves have nearly the same shape. What fraction of citing papers cite all three together, and when did that habit form?\n- **Which communities entered, and when?** Split citing papers by field (hep-ph, astro-ph, hep-ex, instrumentation, condensed matter, gravitation) and by topic.\n- **Which explanation fits the timing?** Compare entry dates, allowing for lags, with ADMX 2010, the Higgs discovery in 2012, 2015-16 theory, and the 2018 haloscope results.\n- **Comparators.** Run the same analysis on WIMP-origin papers.",
       "papers": [
         "peccei-1977-7",
         "weinberg-1977-11",
         "wilczek-1977-10",
+        "svrcek-2006-131",
         "arvanitaki-2010-138",
-        "asztalos-2010-140"
+        "asztalos-2010-140",
+        "borsanyi-2016-156",
+        "du-2018-163",
+        "luzio-2020-168",
+        "chadhaday-2022-170"
       ]
     }
   ],
-  "highlights": []
+  "highlights": [],
+  "images": {}
 }

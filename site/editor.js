@@ -34,9 +34,18 @@
       ...d,
       acts: d.acts.map((a) => Object.assign({ id: 0, label: "", title: "", years: "", summary: "" }, clone(a))),
       papers: d.papers.map(({ t, ...p }) => Object.assign(blankPaper(), clone(p))),
-      questions: (d.questions || []).map((q) => Object.assign({ id: "", title: "", body: "", papers: [] }, clone(q))),
+      questions: (d.questions || []).map((q) => Object.assign({ id: "", tag: "", label: "", title: "", body: "", papers: [] }, clone(q))),
       highlights: (d.highlights || []).map((h) => Object.assign({ id: "", target: "", field: "", quote: "", comment: "", question: "" }, clone(h))),
+      images: usedImages(d),
     };
+  }
+  // Uploaded images live in doc.images and are referenced from question text as ![caption](img:ID).
+  // Any image no longer referenced is dropped, so deleting the line deletes the image.
+  function usedImages(d) {
+    const text = (d.questions || []).map((q) => q.body).join("\n");
+    const out = {};
+    for (const [id, img] of Object.entries(d.images || {})) if (text.includes(`(img:${id})`)) out[id] = clone(img);
+    return out;
   }
 
   const base = clean(window.AXION); // what data/papers.json currently says
@@ -216,7 +225,7 @@
     actWord: "Word before act numbers (\"Act\")",
     panelEmptyTitle: "Panel heading (no act picked)", panelEmptyText: "Panel text (no act picked)",
     noPapers: "Act with no papers", noteLabel: "Label before paper notes",
-    researchTitle: "Research page heading", researchIntro: "Research page intro", researchEmpty: "No questions yet",
+    researchTitle: "Research page heading", researchIntro: "Research page intro", researchClaim: "Research page claim (callout; blank hides it)", researchEmpty: "No questions yet",
     researchPapers: "Question: papers heading", researchHighlights: "Question: highlights heading",
     searchLabel: "Search label", searchPlaceholder: "Search placeholder",
     colDate: "Column: date", colTitle: "Column: title", colAuthors: "Column: authors", colJournal: "Column: journal",
@@ -224,7 +233,7 @@
     noMatch: "No search results", countText: "Paper count ({n} and {total} are filled in)",
     draftNote: "Draft note ({n} and {total} are filled in)",
   };
-  const LONG = new Set(["hint", "panelEmptyText", "researchIntro", "footer", "draftNote"]);
+  const LONG = new Set(["hint", "panelEmptyText", "researchIntro", "researchClaim", "footer", "draftNote"]);
   const textInput = (key) => {
     const value = doc.site[key] ?? App.DEFAULT_TEXT[key];
     return LONG.has(key) ? el("textarea", { rows: 2, value }) : el("input", { value });
@@ -409,11 +418,14 @@
 
   function openQuestion(id) {
     const existing = doc.questions.find((q) => q.id === id);
-    const q = existing ? clone(existing) : { id: "", title: "", body: "", papers: [] };
+    const q = existing ? clone(existing) : { id: "", tag: "", label: "", title: "", body: "", papers: [] };
     const idx = existing ? doc.questions.indexOf(existing) : doc.questions.length;
     const f = {
+      tag: el("input", { value: q.tag, placeholder: `Q${idx + 1}` }),
+      label: el("input", { value: q.label, placeholder: "Optional short name" }),
       title: el("input", { value: q.title, required: true }),
-      body: el("textarea", { rows: 5, value: q.body }),
+      body: el("textarea", { rows: 12, value: q.body, class: "ed-mono" }),
+      file: el("input", { type: "file", accept: "image/*", hidden: true }),
       filter: el("input", { type: "search", placeholder: "Filter papers by author, title or year" }),
     };
     const chosen = new Set(q.papers);
@@ -431,6 +443,39 @@
     }
     f.filter.addEventListener("input", drawList);
     drawList();
+
+    // Images: pick a file or paste one into the text box. Each is stored (shrunk if large) in
+    // doc.images when the question is saved, and a ![caption](img:ID) line is put at the cursor.
+    const pendingImages = {};
+    const allIds = () => [...Object.keys(doc.images), ...Object.keys(pendingImages)].map((id) => ({ id }));
+    async function addImage(file) {
+      if (!file || !file.type.startsWith("image/")) return;
+      imgStatus.textContent = "Adding image…";
+      try {
+        const src = await prepareImage(file);
+        const id = uid("img", allIds());
+        pendingImages[id] = { name: file.name || "pasted image", src };
+        const caption = (file.name || "").replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ");
+        insertAtCursor(f.body, `\n\n![${caption || "Caption"}](img:${id})\n\n`);
+        imgStatus.textContent = `Added (${Math.round(src.length * 0.75 / 1024)} KB). Edit the caption between [ and ].`;
+      } catch (err) {
+        imgStatus.textContent = `Couldn't add that image (${err.message}).`;
+      }
+    }
+    f.file.addEventListener("change", () => { addImage(f.file.files[0]); f.file.value = ""; });
+    f.body.addEventListener("paste", (e) => {
+      const item = [...(e.clipboardData?.items || [])].find((it) => it.type.startsWith("image/"));
+      if (item) { e.preventDefault(); addImage(item.getAsFile()); }
+    });
+    f.body.addEventListener("dragover", (e) => e.preventDefault());
+    f.body.addEventListener("drop", (e) => {
+      const file = [...(e.dataTransfer?.files || [])].find((x) => x.type.startsWith("image/"));
+      if (file) { e.preventDefault(); addImage(file); }
+    });
+    const imgStatus = el("small", { class: "ed-imgstatus" });
+    const imgRow = el("div", { class: "ed-row-buttons" },
+      el("button", { type: "button", text: "Insert image…", onclick: () => f.file.click() }),
+      imgStatus, f.file);
 
     const move = (step) => {
       const qs = [...doc.questions];
@@ -457,23 +502,68 @@
       el("button", { type: "button", text: "Move down", disabled: idx === doc.questions.length - 1, onclick: () => move(1) }),
     ] : [];
 
-    showDialog(existing ? `Edit Q${idx + 1}` : "Add research question", el("div", { class: "ed-grid" },
+    showDialog(existing ? `Edit ${q.tag || `Q${idx + 1}`}` : "Add research question", el("div", { class: "ed-grid" },
+      field("Tag", f.tag, "Shown on the card and on linked papers, e.g. \"Part I\". Blank: Q1, Q2…"),
+      field("Label", f.label, "e.g. \"From making to receiving\""),
       el("div", { class: "ed-wide" }, field("Question", f.title)),
-      el("div", { class: "ed-wide" }, field("Notes", f.body, "Why it matters, what to check. A blank line starts a new paragraph.")),
+      el("div", { class: "ed-wide" }, field("Description", f.body,
+        "Blank line: new paragraph. \"- \" starts a bullet. **bold**, *italic*, [link](https://…). Paste, drop or insert an image.")),
+      el("div", { class: "ed-wide" }, imgRow),
       el("div", { class: "ed-wide" }, field("Papers", f.filter, `${chosen.size} linked. Ticked papers stay listed while you filter.`)),
       el("div", { class: "ed-wide" }, list)), {
       extraButtons,
       onSave() {
         const title = f.title.value.trim();
         if (!title) return "Write the question.";
-        const out = { ...q, id: q.id || uid("q", doc.questions), title, body: f.body.value.trim(), papers: [...chosen] };
+        const out = {
+          ...q, id: q.id || uid("q", doc.questions), tag: f.tag.value.trim(), label: f.label.value.trim(),
+          title, body: f.body.value.trim(), papers: [...chosen],
+        };
         const questions = existing ? doc.questions.map((x) => (x === existing ? out : x)) : [...doc.questions, out];
-        commit({ ...doc, questions });
+        commit({ ...doc, questions, images: { ...doc.images, ...pendingImages } });
         App.showQuestion(out.id);
         return null;
       },
     });
     f.title.focus();
+  }
+
+  function insertAtCursor(ta, text) {
+    const a = ta.selectionStart ?? ta.value.length, b = ta.selectionEnd ?? a;
+    ta.value = ta.value.slice(0, a) + text + ta.value.slice(b);
+    ta.selectionStart = ta.selectionEnd = a + text.length;
+    ta.focus();
+  }
+
+  // Read an image file as a data URL, shrinking anything wider than 1600 px or bigger than
+  // ~600 KB so papers.json stays a reasonable size. Graphs stay PNG (sharp lines); photos
+  // that are still too big fall back to JPEG.
+  const MAX_W = 1600, MAX_BYTES = 600 * 1024;
+  async function prepareImage(file) {
+    const original = await new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(r.result);
+      r.onerror = () => rej(new Error("could not read the file"));
+      r.readAsDataURL(file);
+    });
+    if (file.type === "image/svg+xml") throw new Error("SVG isn't supported; export a PNG");
+    const img = await new Promise((res, rej) => {
+      const i = new Image();
+      i.onload = () => res(i);
+      i.onerror = () => rej(new Error("not a readable image"));
+      i.src = original;
+    });
+    if (img.naturalWidth <= MAX_W && file.size <= MAX_BYTES) return original;
+    const scale = Math.min(1, MAX_W / img.naturalWidth);
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(img.naturalWidth * scale);
+    canvas.height = Math.round(img.naturalHeight * scale);
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const png = canvas.toDataURL("image/png");
+    return png.length * 0.75 <= MAX_BYTES ? png : canvas.toDataURL("image/jpeg", 0.88);
   }
 
   /* ---------- highlights (select text, comment) ---------- */
