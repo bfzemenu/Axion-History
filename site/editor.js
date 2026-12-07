@@ -1,8 +1,9 @@
 /* Edit mode. Open the site with ?edit in the URL (index.html?edit).
 
-   Edits are kept as a draft in this browser (localStorage) and shown live. Nothing is
-   written to the repo: use "Save papers.json" and put the file at data/papers.json,
-   then commit. Without ?edit this file does nothing.
+   Edits are kept as a draft in this browser (localStorage) and shown live. "Publish"
+   commits data/papers.json to GitHub through the API (needs a token, kept in this
+   browser), and the Pages workflow redeploys. "Download papers.json" is the offline
+   route. Without ?edit this file does nothing.
 
    What can be edited: papers, acts, research questions, highlights (select text in a
    paper's role or note, or an act's summary), and every fixed word on the page
@@ -48,13 +49,20 @@
     return out;
   }
 
-  const base = clean(window.AXION); // what data/papers.json currently says
-  const baseText = JSON.stringify(base);
+  // `base` is what the published data/papers.json says. It starts as the data this page loaded
+  // and moves forward when Publish commits a new version (the live site lags ~1 min behind).
+  const deployedText = JSON.stringify(clean(window.AXION));
+  let base = clean(window.AXION);
+  let baseText = deployedText;
   let doc;
 
   (() => {
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(KEY)); } catch { /* ignore a corrupt draft */ }
+    // Published from here, but GitHub Pages hasn't redeployed yet: trust what we published.
+    if (saved && saved.pending === deployedText && saved.base) {
+      try { base = clean(JSON.parse(saved.base)); baseText = JSON.stringify(base); } catch { /* fall back */ }
+    }
     if (saved && saved.doc && saved.base !== baseText && JSON.stringify(saved.doc) !== baseText) {
       const keep = confirm(
         "You have a saved draft, but data/papers.json has changed since you started it.\n\n" +
@@ -66,8 +74,8 @@
 
   function commit(next) {
     doc = clean(next);
-    if (JSON.stringify(doc) === baseText) localStorage.removeItem(KEY);
-    else localStorage.setItem(KEY, JSON.stringify({ base: baseText, doc }));
+    if (JSON.stringify(doc) === baseText && baseText === deployedText) localStorage.removeItem(KEY);
+    else localStorage.setItem(KEY, JSON.stringify({ base: baseText, doc, pending: baseText !== deployedText ? deployedText : undefined }));
     App.setData(clone(doc)); // the viewer adds fields to what it gets, so give it a copy
     renderBar();
   }
@@ -130,10 +138,16 @@
       el("button", { type: "button", text: "Add question", onclick: () => openQuestion(null) }),
       textToggle,
       el("button", { type: "button", text: "All page text", onclick: () => openAllText() }),
-      el("button", { type: "button", class: "ed-primary", text: "Save papers.json", onclick: saveFile }),
+      el("button", { type: "button", class: "ed-primary", text: "Publish", onclick: publish }),
+      el("button", { type: "button", text: "Download papers.json", onclick: saveFile }),
       el("button", { type: "button", text: "Copy JSON", onclick: copyJson }),
       el("button", { type: "button", text: "Discard draft", onclick: discard }),
-      el("a", { href: location.pathname + location.hash, text: "Exit" })));
+      el("a", { href: location.pathname + location.hash, text: "View published site", onclick: (e) => {
+        if (changeSummary().length && !confirm(
+          "You have unpublished changes. They stay saved in this browser and come back when you open the page with ?edit, " +
+          "but the published site won't show them until you press Publish.\n\nLeave edit mode?")) e.preventDefault();
+      } }),
+      el("button", { type: "button", class: "ed-link", text: "GitHub token…", onclick: () => askToken(false) })));
   document.body.append(bar);
   document.body.classList.add("is-editing");
 
@@ -142,8 +156,10 @@
     status.textContent = message || (textEditing
       ? "Click any outlined text to change it. Press Edit page text again when done."
       : parts.length
-        ? `Draft (this browser only): ${parts.join("; ")}. Save papers.json to publish.`
-        : "No changes from data/papers.json.");
+        ? `Unpublished draft (this browser only): ${parts.join("; ")}. Press Publish to put it on the site.`
+        : baseText !== deployedText
+          ? "Published. The public site updates in about a minute."
+          : "No changes from the published site.");
   }
 
   const exportText = () => JSON.stringify(clean(doc), null, 2) + "\n";
@@ -173,12 +189,103 @@
     renderBar("Downloaded papers.json. Move it to data/papers.json, then commit and push.");
   }
 
+  /* ---------- publish: commit data/papers.json to GitHub from the browser ---------- */
+
+  // The GitHub Action rebuilds and redeploys the site on every push to main.
+  const REPO = "bfzemenu/Axion-History", BRANCH = "main", PATH = "data/papers.json";
+  const TOKEN_KEY = "axion-editor-github-token";
+  let publishing = false;
+
+  function askToken(thenPublish) {
+    const input = el("input", { type: "password", autocomplete: "off", value: localStorage.getItem(TOKEN_KEY) || "", placeholder: "github_pat_…" });
+    const link = el("a", { href: "https://github.com/settings/personal-access-tokens/new", target: "_blank", rel: "noopener", text: "Create a fine-grained token" });
+    const forget = el("button", { type: "button", class: "ed-danger", text: "Forget token", onclick: () => {
+      localStorage.removeItem(TOKEN_KEY); dialog.close(); renderBar("Token removed from this browser.");
+    } });
+    showDialog("GitHub token", el("div", {},
+      el("p", {}, "Publish commits data/papers.json to ", el("code", { text: REPO }), " for you. It needs a token, which is kept only in this browser."),
+      el("p", {}, link, ": Repository access → Only select repositories → ", el("code", { text: REPO }),
+        "; Permissions → Contents → Read and write. Nothing else."),
+      field("Token", input)), {
+      extraButtons: localStorage.getItem(TOKEN_KEY) ? [forget] : [],
+      onSave: () => {
+        const t = input.value.trim();
+        if (!t) return "Paste a token first.";
+        localStorage.setItem(TOKEN_KEY, t);
+        if (thenPublish) setTimeout(publish);
+        else renderBar("Token saved in this browser.");
+      },
+    });
+    setTimeout(() => input.focus());
+  }
+
+  // UTF-8 safe base64 for the contents API.
+  const toBase64 = (text) => new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(",")[1]);
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(new Blob([text], { type: "application/json" }));
+  });
+
+  async function publish() {
+    if (publishing) return;
+    const parts = changeSummary();
+    if (!parts.length) { renderBar("Nothing to publish: no changes from the published site."); return; }
+    const token = localStorage.getItem(TOKEN_KEY);
+    if (!token) { askToken(true); return; }
+
+    const api = (path, opts = {}) => fetch(`https://api.github.com/repos/${REPO}/${path}`, {
+      ...opts,
+      cache: "no-store",
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...opts.headers },
+    });
+    const fail = async (res, what) => {
+      if (res.status === 401) { localStorage.removeItem(TOKEN_KEY); return new Error("GitHub rejected the token (expired or mistyped). Press Publish to enter a new one."); }
+      if (res.status === 403 || res.status === 404) return new Error(`The token can't ${what} ${REPO}. Give it Contents: Read and write on that repository.`);
+      let msg = ""; try { msg = (await res.json()).message || ""; } catch { /* no body */ }
+      return new Error(`GitHub said ${res.status} while trying to ${what} the file${msg ? `: ${msg}` : ""}.`);
+    };
+
+    publishing = true;
+    renderBar("Publishing…");
+    try {
+      const meta = await api(`contents/${PATH}?ref=${BRANCH}`);
+      if (!meta.ok) throw await fail(meta, "read");
+      const { sha } = await meta.json();
+      const raw = await api(`contents/${PATH}?ref=${BRANCH}`, { headers: { Accept: "application/vnd.github.raw+json" } });
+      if (!raw.ok) throw await fail(raw, "read");
+      let remoteText = null;
+      try { remoteText = JSON.stringify(clean(JSON.parse(await raw.text()))); } catch { /* unreadable: treat as changed */ }
+      if (remoteText !== baseText && !confirm(
+        "data/papers.json on GitHub has changed since you started this draft (a commit, or a publish from another browser).\n\n" +
+        "OK replaces it with your version. Cancel stops, so you can check first.")) { renderBar(); return; }
+
+      const text = exportText();
+      const put = await api(`contents/${PATH}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: `Edit via site: ${parts.join("; ")}`, content: await toBase64(text), sha, branch: BRANCH }),
+      });
+      if (put.status === 409) throw new Error("The file on GitHub changed while publishing. Press Publish again.");
+      if (!put.ok) throw await fail(put, "write");
+
+      base = clean(JSON.parse(text));
+      baseText = JSON.stringify(base);
+      commit(doc);
+      renderBar("Published. The public site updates in about a minute (reload it then).");
+    } catch (e) {
+      renderBar(e instanceof TypeError ? "Couldn't reach GitHub (offline?). Your draft is still saved here." : e.message);
+    } finally {
+      publishing = false;
+    }
+  }
+
   async function copyJson() {
     try {
       await navigator.clipboard.writeText(exportText());
       renderBar("Copied. Paste it over the contents of data/papers.json.");
     } catch {
-      renderBar("Couldn't use the clipboard here. Use Save papers.json instead.");
+      renderBar("Couldn't use the clipboard here. Use Download papers.json instead.");
     }
   }
 

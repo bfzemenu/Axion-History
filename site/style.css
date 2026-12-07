@@ -694,3 +694,4 @@ body.is-text-editing [data-text]:hover { background: color-mix(in srgb, var(--fo
   .ed-grid { grid-template-columns: 1fr; }
   .ed-bar { padding: .6rem 1rem; }
 }
+.ed-bar .ed-link { margin-top: 0; }

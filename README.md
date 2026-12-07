@@ -45,10 +45,15 @@ button on every paper and act:
   button appears. Comments can be tied to a question; visitors see the highlight and can click it.
 - **Edit page text**: turns every fixed word on the page (title, byline, menu, buttons,
   "Act", column names…) into click-to-edit. **All page text** lists them in one form.
-- Changes show up live and are kept as a draft **in that browser only**. Visitors never see
-  them.
-- **Save papers.json** writes the file. In Chrome you can overwrite `data/papers.json`
-  directly; other browsers download it. Commit and push, and the site rebuilds.
+- Changes show up live and are kept as a draft **in that browser only** until you publish.
+  Leaving edit mode ("View published site") doesn't delete them: open `?edit` again and
+  they're back.
+- **Publish** commits `data/papers.json` to GitHub straight from the browser, and the site
+  redeploys in about a minute. The first time, it asks for a fine-grained GitHub token
+  (only this repository, Contents: Read and write), which stays in that browser. After
+  publishing from the web, run `git pull` before you commit locally.
+- **Download papers.json** is the offline route: save the file over `data/papers.json`,
+  then commit and push.
 
 Dates are `YYYY-MM-DD`, `YYYY-MM` or `YYYY`. `dateKind` says whether the date is a received
 (`"received"`, shown as "rec.") or publication date; `published` holds the publication date as
