@@ -241,8 +241,12 @@
     });
     const fail = async (res, what) => {
       if (res.status === 401) { localStorage.removeItem(TOKEN_KEY); return new Error("GitHub rejected the token (expired or mistyped). Press Publish to enter a new one."); }
-      if (res.status === 403 || res.status === 404) return new Error(`The token can't ${what} ${REPO}. Give it Contents: Read and write on that repository.`);
       let msg = ""; try { msg = (await res.json()).message || ""; } catch { /* no body */ }
+      if (res.status === 403 || res.status === 404) {
+        const needs = res.headers.get("x-accepted-github-permissions");
+        return new Error(`The token can't ${what} ${REPO} (GitHub ${res.status}${msg ? `: ${msg}` : ""}${needs ? `; needs ${needs}` : ""}). ` +
+          "Check that it has this repository selected and Contents: Read and write, then press Publish again.");
+      }
       return new Error(`GitHub said ${res.status} while trying to ${what} the file${msg ? `: ${msg}` : ""}.`);
     };
 
