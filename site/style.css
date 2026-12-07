@@ -286,6 +286,32 @@ main { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem 3rem; }
   background: var(--c);
   box-shadow: 0 0 0 2px var(--surface);
 }
+.row.is-collapsed { cursor: pointer; }
+.row.is-collapsed:hover .row-span { background: color-mix(in srgb, var(--c) 18%, transparent); }
+.row.is-collapsed .row-label { padding-top: .45rem; padding-bottom: .45rem; }
+.row.is-collapsed .act-t { font-size: .875rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row.is-collapsed .paper { padding: 4px; }
+.row.is-collapsed .paper .dot { width: 12px; height: 12px; }
+
+.hover-card {
+  position: fixed;
+  z-index: 30;
+  width: min(24rem, calc(100vw - 16px));
+  padding: .75rem .9rem .8rem;
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--c);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgb(0 0 0 / .28);
+  pointer-events: none;
+}
+.hover-card p { margin: 0; }
+.hc-top { display: flex; align-items: center; gap: .6rem; font-size: .8125rem; color: var(--muted); }
+.hc-act { color: var(--c); font-weight: 600; }
+.hc-top .q-tag { margin-left: 0; }
+.hc-title { margin: .25rem 0 .2rem !important; font: 600 1.0625rem/1.3 var(--serif); }
+.hover-card .prole { margin-top: .45rem; font-size: .875rem; }
+
 .paper:hover .tag, .paper.is-selected .tag { text-decoration: underline; text-underline-offset: 3px; }
 .paper.is-selected .dot { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--c); }
 .tag { font-variant-numeric: tabular-nums; }

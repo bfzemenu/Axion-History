@@ -1,7 +1,8 @@
 # Verification checklist
 
-`data/papers.json` now holds the merged literature skeleton (171 entries, five rows: Acts 1–3,
-Epilogue, Part 2). Every entry still has `"verified": false`. The site shows a "Draft" note
+`data/papers.json` holds 65 axion papers in six acts. The 171-entry merged skeleton (with the
+inflation, WIMP, generic dark matter, lecture and preprint entries that were cut) is in git
+history, commit 86d73b9. Every entry still has `"verified": false`. The site shows a "Draft" note
 counting unverified entries; it disappears when the count reaches zero.
 
 ## Conventions in the data

@@ -160,12 +160,12 @@
     const h = highlights.find((x) => x.id === mark.dataset.hl);
     if (!h) return;
     const q = questions.find((x) => x.id === h.question);
-    pop.replaceChildren(
+    pop.replaceChildren(...[
       el("blockquote", { text: h.quote }),
       h.comment ? el("p", { class: "hl-comment", text: h.comment }) : null,
       q ? el("button", { type: "button", class: "hl-q", "data-goto-q": q.id, text: `Q${questionNo(q)}: ${q.title}` }) : null,
       editing ? el("div", { class: "hl-actions" },
-        el("button", { type: "button", class: "edit-btn", "data-edit": "highlight", "data-id": h.id, text: "Edit comment" })) : null);
+        el("button", { type: "button", class: "edit-btn", "data-edit": "highlight", "data-id": h.id, text: "Edit comment" })) : null].filter(Boolean));
     const r = mark.getBoundingClientRect();
     pop.hidden = false;
     const w = pop.offsetWidth;
@@ -219,7 +219,9 @@
     for (let y = Math.ceil(T.start); y <= T.end; y++) {
       const major = y % 5 === 0;
       ruler.append(el("span", { class: `tick${major ? " major" : ""}`, style: `left:${toX(y)}px` }));
-      if (inGap(y) ? y % 10 === 0 : major || y === Math.ceil(T.start)) {
+      // Every year gets a label when years are wide enough; otherwise every fifth.
+      const every = T.pxPerYear >= 120 ? 1 : 5;
+      if (inGap(y) ? y % 10 === 0 : y % every === 0 || y === Math.ceil(T.start)) {
         ruler.append(el("span", { class: "tick-label", style: `left:${toX(y)}px`, text: y }));
       }
     }
@@ -249,31 +251,38 @@
     return { placed, laneCount: Math.max(1, lanes.length) };
   }
 
+  // Only the selected act is opened out into labelled lanes. The others stay as a slim strip
+  // of dots over their span, so an act doesn't take up height across years it hasn't reached.
+  const COLLAPSED_H = 64;
   function buildRows() {
     return visibleActs().map((act) => {
       const actPapers = papers.filter((p) => p.act === act.id);
-      const { placed, laneCount } = layoutRow(actPapers);
-      const height = Math.max(104, 28 + laneCount * 30);
+      const open = act.id === state.act;
+      const laid = layoutRow(actPapers);
+      const placed = open ? laid.placed : laid.placed.map((o) => ({ ...o, lane: 0 }));
+      const height = open ? Math.max(104, 28 + laid.laneCount * 30) : COLLAPSED_H;
       const x0 = Math.min(...placed.map((o) => o.x)) - 16;
-      const x1 = Math.max(...placed.map((o) => o.x + 30 + tagText(o.p).length * 6.6)) + 8;
+      const x1 = open
+        ? Math.max(...placed.map((o) => o.x + 30 + tagText(o.p).length * 6.6)) + 8
+        : Math.max(...placed.map((o) => o.x)) + 22;
 
       const label = el("button", {
         type: "button", class: "row-label", "aria-expanded": "false", "aria-controls": "panel",
-        "data-act": act.id,
+        "data-act": act.id, title: `${actLabel(act)}: ${act.title}`,
       },
         el("span", { class: "act-n", "data-text-edit": act.label ? null : "actWord", text: actLabel(act) }),
         el("span", { class: "act-t", text: act.title }),
-        el("span", { class: "act-y", text: act.years }));
+        el("span", { class: "act-y", text: `${act.years} · ${actPapers.length} paper${actPapers.length === 1 ? "" : "s"}` }));
 
-      const row = el("div", { class: "row", "data-act": act.id, style: `width:${chartWidth}px;height:${height}px` },
+      const row = el("div", { class: `row${open ? " is-open" : " is-collapsed"}`, "data-act": act.id, style: `width:${chartWidth}px;height:${height}px` },
         placed.length ? el("div", { class: "row-span", style: `left:${x0}px;width:${x1 - x0}px` }) : null,
         label,
         placed.map(({ p, x, lane }) =>
           el("button", {
             type: "button", class: `paper${questionsFor(p.id).length ? " has-q" : ""}`, "data-id": p.id,
-            style: `left:${x - 6}px;top:${14 + lane * 30}px`,
-            title: `${p.title} (${authorLine(p)}, ${datePrefixed(p)})${p.role ? `\n${p.role}` : ""}`,
-          }, el("span", { class: "dot" }), el("span", { class: "tag", text: tagText(p) }))));
+            style: `left:${x - 6}px;top:${open ? 14 + lane * 30 : (COLLAPSED_H - 22) / 2}px`,
+            "aria-label": `${p.title}, ${authorLine(p)}, ${datePrefixed(p)}`,
+          }, el("span", { class: "dot" }), open ? el("span", { class: "tag", text: tagText(p) }) : null)));
       return row;
     });
   }
@@ -282,6 +291,8 @@
     chartWidth = toX(T.end) + RIGHT_PAD;
     inner.style.width = `${chartWidth}px`;
     const rows = buildRows();
+    builtFor = state.act;
+    hideCard();
     inner.replaceChildren(buildRuler(), ...buildGaps(),
       ...(rows.length ? rows : [el("p", { class: "all-hidden", text: "All acts are hidden. Turn one on above." })]));
   }
@@ -407,8 +418,51 @@
       return;
     }
     const dot = e.target.closest(".paper");
-    if (dot) selectPaper(dot.dataset.id, { scroll: false });
+    if (dot) { selectPaper(dot.dataset.id, { scroll: false }); return; }
+    // Clicking anywhere on a collapsed row opens that act.
+    const row = e.target.closest(".row.is-collapsed");
+    if (row && !chart.classList.contains("was-dragged")) selectAct(+row.dataset.act, { scroll: false });
   });
+
+  /* ---------- hover card: a paper's details on hover or keyboard focus ---------- */
+
+  const card = el("div", { class: "hover-card", role: "tooltip", id: "hover-card", hidden: true });
+  document.body.append(card);
+  function showCard(dot) {
+    const p = paperById[dot.dataset.id];
+    if (!p) return;
+    const act = actById[p.act];
+    card.dataset.act = p.act;
+    card.replaceChildren(...[
+      el("p", { class: "hc-top" }, el("time", { text: datePrefixed(p) }), el("span", { class: "hc-act", text: actLabel(act) }), qTags(p)),
+      el("p", { class: "hc-title" }, p.title, p.unconfirmed ? el("span", { class: "dagger", text: " †" }) : null),
+      el("p", { class: "pmeta authors", text: authorLine(p) }),
+      el("p", { class: "pmeta", text: p.journal + (p.published ? ` (pub. ${p.published})` : "") }),
+      p.affiliation ? el("p", { class: "pmeta", text: p.affiliation }) : null,
+      p.role ? el("p", { class: "prole", text: p.role }) : null].filter(Boolean));
+    card.hidden = false;
+    const r = dot.getBoundingClientRect();
+    const w = card.offsetWidth, h = card.offsetHeight;
+    const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    const left = Math.max(8, Math.min(r.left, vw - w - 8));
+    const below = r.bottom + 8 + h <= vh || r.top - 8 - h < 0;
+    card.style.left = `${left}px`;
+    card.style.top = `${below ? r.bottom + 8 : r.top - 8 - h}px`;
+    dot.setAttribute("aria-describedby", "hover-card");
+  }
+  function hideCard() { card.hidden = true; }
+  inner.addEventListener("mouseover", (e) => {
+    const dot = e.target.closest(".paper");
+    if (dot && !chart.classList.contains("is-dragging")) showCard(dot);
+  });
+  inner.addEventListener("mouseout", (e) => {
+    const dot = e.target.closest(".paper");
+    if (dot && !dot.contains(e.relatedTarget)) hideCard();
+  });
+  inner.addEventListener("focusin", (e) => { const dot = e.target.closest(".paper"); if (dot) showCard(dot); });
+  inner.addEventListener("focusout", hideCard);
+  chart.addEventListener("scroll", hideCard, { passive: true });
+  window.addEventListener("scroll", hideCard, { passive: true });
   panel.addEventListener("click", (e) => {
     if (e.target.closest("a, button, mark")) return;
     if (String(window.getSelection())) return; // selecting text to comment on, not clicking
@@ -436,6 +490,10 @@
     const end = (e) => {
       if (!down) return;
       down = false;
+      if (chart.classList.contains("is-dragging")) {
+        chart.classList.add("was-dragged");
+        setTimeout(() => chart.classList.remove("was-dragged"), 0);
+      }
       chart.classList.remove("is-dragging");
       if (chart.hasPointerCapture(e.pointerId)) chart.releasePointerCapture(e.pointerId);
     };
@@ -651,7 +709,9 @@
 
   /* ---------- go ---------- */
 
+  let builtFor; // which act was open when the timeline was last built
   function render() {
+    if (builtFor !== state.act) buildTimeline();
     renderChartState();
     renderPanel();
   }
