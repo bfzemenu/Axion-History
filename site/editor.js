@@ -2,7 +2,11 @@
 
    Edits are kept as a draft in this browser (localStorage) and shown live. Nothing is
    written to the repo: use "Save papers.json" and put the file at data/papers.json,
-   then commit. Without ?edit this file does nothing. */
+   then commit. Without ?edit this file does nothing.
+
+   What can be edited: papers, acts, research questions, highlights (select text in a
+   paper's role or note, or an act's summary), and every fixed word on the page
+   ("Edit page text"). */
 (() => {
   "use strict";
 
@@ -14,21 +18,24 @@
 
   const clone = (x) => JSON.parse(JSON.stringify(x));
 
+  function blankPaper() {
+    return {
+      id: "", act: 0, section: "", date: "", dateKind: "", published: "", title: "", authors: [], journal: "",
+      affiliation: "", role: "", note: "", link: "", unconfirmed: false, verified: false,
+    };
+  }
+
   // Canonical shape and key order, so the exported file diffs cleanly against the original.
   // Unknown keys are kept (after the known ones); the viewer's computed `t` is dropped.
   function clean(d) {
     return {
-      ...d,
       timeline: clone(d.timeline),
+      site: clone(d.site || {}),
+      ...d,
       acts: d.acts.map((a) => Object.assign({ id: 0, label: "", title: "", years: "", summary: "" }, clone(a))),
       papers: d.papers.map(({ t, ...p }) => Object.assign(blankPaper(), clone(p))),
-    };
-  }
-
-  function blankPaper() {
-    return {
-      id: "", act: 0, section: "", date: "", dateKind: "", published: "", title: "", authors: [], journal: "",
-      affiliation: "", role: "", link: "", unconfirmed: false, verified: false,
+      questions: (d.questions || []).map((q) => Object.assign({ id: "", title: "", body: "", papers: [] }, clone(q))),
+      highlights: (d.highlights || []).map((h) => Object.assign({ id: "", target: "", field: "", quote: "", comment: "", question: "" }, clone(h))),
     };
   }
 
@@ -57,21 +64,31 @@
   }
 
   function changeSummary() {
-    const before = new Map(base.papers.map((p) => [p.id, JSON.stringify(p)]));
-    const after = new Map(doc.papers.map((p) => [p.id, JSON.stringify(p)]));
-    let added = 0, edited = 0, removed = 0;
-    for (const [id, s] of after) {
-      if (!before.has(id)) added++;
-      else if (before.get(id) !== s) edited++;
-    }
-    for (const id of before.keys()) if (!after.has(id)) removed++;
     const parts = [];
-    if (added) parts.push(`${added} added`);
-    if (edited) parts.push(`${edited} edited`);
-    if (removed) parts.push(`${removed} removed`);
+    const diff = (label, a, b) => {
+      const before = new Map(a.map((x) => [x.id, JSON.stringify(x)]));
+      const after = new Map(b.map((x) => [x.id, JSON.stringify(x)]));
+      let added = 0, edited = 0, removed = 0;
+      for (const [id, s] of after) {
+        if (!before.has(id)) added++;
+        else if (before.get(id) !== s) edited++;
+      }
+      for (const id of before.keys()) if (!after.has(id)) removed++;
+      const bits = [added && `${added} added`, edited && `${edited} edited`, removed && `${removed} removed`].filter(Boolean);
+      if (bits.length) parts.push(`${label} ${bits.join(", ")}`);
+    };
+    diff("papers:", base.papers, doc.papers);
+    diff("questions:", base.questions, doc.questions);
+    diff("highlights:", base.highlights, doc.highlights);
     if (JSON.stringify(base.acts) !== JSON.stringify(doc.acts)) parts.push("acts changed");
+    if (JSON.stringify(base.site) !== JSON.stringify(doc.site) || JSON.stringify(base.timeline) !== JSON.stringify(doc.timeline)) parts.push("page text or timeline changed");
     return parts;
   }
+
+  const uid = (prefix, list) => {
+    const n = 1 + Math.max(0, ...list.map((x) => +(String(x.id).match(/(\d+)$/) || [0, 0])[1]));
+    return `${prefix}${n}`;
+  };
 
   /* ---------- small DOM helper ---------- */
 
@@ -94,12 +111,16 @@
   /* ---------- bottom bar ---------- */
 
   const status = el("p", { class: "ed-status", "aria-live": "polite" });
+  const textToggle = el("button", { type: "button", "aria-pressed": "false", text: "Edit page text", onclick: () => setTextEditing(!textEditing) });
   const bar = el("div", { class: "ed-bar", role: "region", "aria-label": "Edit mode" },
     el("strong", { text: "Edit mode" }),
     status,
     el("div", { class: "ed-actions" },
       el("button", { type: "button", text: "Add paper", onclick: () => openPaper(null) }),
       el("button", { type: "button", text: "Edit acts", onclick: () => openActs() }),
+      el("button", { type: "button", text: "Add question", onclick: () => openQuestion(null) }),
+      textToggle,
+      el("button", { type: "button", text: "All page text", onclick: () => openAllText() }),
       el("button", { type: "button", class: "ed-primary", text: "Save papers.json", onclick: saveFile }),
       el("button", { type: "button", text: "Copy JSON", onclick: copyJson }),
       el("button", { type: "button", text: "Discard draft", onclick: discard }),
@@ -109,9 +130,11 @@
 
   function renderBar(message) {
     const parts = changeSummary();
-    status.textContent = message || (parts.length
-      ? `Draft (this browser only): ${parts.join(", ")}. Save papers.json to publish.`
-      : "No changes from data/papers.json.");
+    status.textContent = message || (textEditing
+      ? "Click any outlined text to change it. Press Edit page text again when done."
+      : parts.length
+        ? `Draft (this browser only): ${parts.join("; ")}. Save papers.json to publish.`
+        : "No changes from data/papers.json.");
   }
 
   const exportText = () => JSON.stringify(clean(doc), null, 2) + "\n";
@@ -183,6 +206,78 @@
     dialog.showModal();
   }
 
+  /* ---------- page text ---------- */
+
+  // Readable names for the "All page text" list, in page order.
+  const TEXT_LABELS = {
+    title: "Site title", byline: "Byline", copyright: "Copyright line", footer: "Footer note",
+    tabTimeline: "Menu: timeline", tabResearch: "Menu: research questions", tabPapers: "Menu: all papers",
+    hint: "Timeline hint", earlier: "Earlier button", later: "Later button", showActs: "Act toggles label",
+    actWord: "Word before act numbers (\"Act\")",
+    panelEmptyTitle: "Panel heading (no act picked)", panelEmptyText: "Panel text (no act picked)",
+    noPapers: "Act with no papers", noteLabel: "Label before paper notes",
+    researchTitle: "Research page heading", researchIntro: "Research page intro", researchEmpty: "No questions yet",
+    researchPapers: "Question: papers heading", researchHighlights: "Question: highlights heading",
+    searchLabel: "Search label", searchPlaceholder: "Search placeholder",
+    colDate: "Column: date", colTitle: "Column: title", colAuthors: "Column: authors", colJournal: "Column: journal",
+    colAffiliation: "Column: affiliation", colAct: "Column: act", colLink: "Column: link", linkText: "Link text",
+    noMatch: "No search results", countText: "Paper count ({n} and {total} are filled in)",
+    draftNote: "Draft note ({n} and {total} are filled in)",
+  };
+  const LONG = new Set(["hint", "panelEmptyText", "researchIntro", "footer", "draftNote"]);
+  const textInput = (key) => {
+    const value = doc.site[key] ?? App.DEFAULT_TEXT[key];
+    return LONG.has(key) ? el("textarea", { rows: 2, value }) : el("input", { value });
+  };
+  function setText(changes) {
+    const site = { ...doc.site };
+    for (const [k, v] of Object.entries(changes)) {
+      if (v === App.DEFAULT_TEXT[k]) delete site[k]; // keep the file small: only overrides are stored
+      else site[k] = v;
+    }
+    commit({ ...doc, site });
+  }
+
+  function openText(key) {
+    const input = textInput(key);
+    showDialog("Edit text", el("div", {},
+      field(TEXT_LABELS[key] || key, input, `Default: "${App.DEFAULT_TEXT[key]}"`),
+      el("button", { type: "button", class: "ed-link", text: "Reset to default", onclick: () => { input.value = App.DEFAULT_TEXT[key]; } })), {
+      onSave() { setText({ [key]: input.value }); return null; },
+    });
+    input.focus();
+    input.select();
+  }
+
+  function openAllText() {
+    const inputs = Object.fromEntries(Object.keys(App.DEFAULT_TEXT).map((k) => [k, textInput(k)]));
+    showDialog("All page text", el("div", {},
+      el("p", { class: "ed-note", text: "Every fixed word on the page. Act titles, paper text and questions are edited in their own forms." }),
+      el("div", { class: "ed-grid" }, Object.keys(App.DEFAULT_TEXT).map((k) =>
+        el("div", { class: LONG.has(k) ? "ed-wide" : "" }, field(TEXT_LABELS[k] || k, inputs[k]))))), {
+      onSave() { setText(Object.fromEntries(Object.entries(inputs).map(([k, i]) => [k, i.value]))); return null; },
+    });
+  }
+
+  // "Edit page text" mode: clicking any element with data-text edits it instead of acting.
+  let textEditing = false;
+  function setTextEditing(on) {
+    textEditing = on;
+    document.body.classList.toggle("is-text-editing", on);
+    textToggle.setAttribute("aria-pressed", String(on));
+    renderBar();
+  }
+  document.addEventListener("click", (e) => {
+    if (!textEditing || e.target.closest(".ed-bar, .ed-dialog")) return;
+    // data-text-edit marks text built from a template ("Act 1", the draft note): editable, but
+    // the viewer fills it in itself.
+    const t = e.target.closest("[data-text], [data-text-placeholder], [data-text-edit]");
+    if (!t) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openText(t.dataset.text || t.dataset.textEdit || t.dataset.textPlaceholder);
+  }, true);
+
   /* ---------- paper form ---------- */
 
   const inspireLink = (title) => `https://inspirehep.net/literature?q=${encodeURIComponent(`t "${title}"`)}`;
@@ -194,6 +289,7 @@
     const n = 1 + Math.max(0, ...doc.papers.map((p) => +(p.id.match(/-(\d+)$/) || [0, 0])[1]));
     return `${slug(last) || "paper"}-${date.slice(0, 4)}-${n}`;
   }
+  const actName = (a) => `${a.label || `${App.text("actWord")} ${a.id}`}: ${a.title}`;
 
   function openPaper(id) {
     const existing = doc.papers.find((p) => p.id === id);
@@ -202,49 +298,63 @@
 
     const f = {
       act: el("select", {}, doc.acts.map((a) =>
-        el("option", { value: a.id, selected: a.id === p.act, text: `${a.label || `Act ${a.id}`}: ${a.title}` }))),
+        el("option", { value: a.id, selected: a.id === p.act, text: actName(a) }))),
       section: el("input", { value: p.section, list: sectionList, placeholder: "Blank: no subsection" }),
       date: el("input", { value: p.date, placeholder: "1977-06", required: true, inputmode: "numeric" }),
       dateKind: el("select", {}, [["", "Plain date"], ["received", "Received (rec.)"], ["published", "Published (pub.)"]]
         .map(([v, t]) => el("option", { value: v, selected: v === p.dateKind, text: t }))),
       published: el("input", { value: p.published, placeholder: "Jun 1975" }),
-      role: el("textarea", { rows: 3, value: p.role }),
-      unconfirmed: el("input", { type: "checkbox" }),
       title: el("input", { value: p.title, required: true }),
-      authors: el("textarea", { rows: 4, value: p.authors.join("\n"), required: true }),
+      authors: el("textarea", { rows: 3, value: p.authors.join("\n"), required: true }),
       journal: el("input", { value: p.journal, placeholder: "Phys. Rev. Lett. 38, 1440", required: true }),
       affiliation: el("input", { value: p.affiliation }),
+      role: el("textarea", { rows: 2, value: p.role }),
+      note: el("textarea", { rows: 2, value: p.note }),
       link: el("input", { value: p.link, type: "url", placeholder: "Blank: search INSPIRE by title" }),
       id: el("input", { value: p.id, placeholder: "Blank: made from first author and year" }),
+      unconfirmed: el("input", { type: "checkbox" }),
       verified: el("input", { type: "checkbox" }),
     };
     f.verified.checked = !!p.verified;
     f.unconfirmed.checked = !!p.unconfirmed;
+    const qBoxes = doc.questions.map((q, i) => {
+      const box = el("input", { type: "checkbox", value: q.id });
+      box.checked = !!existing && q.papers.includes(existing.id);
+      return el("label", { class: "ed-check" }, box, el("span", { text: `Q${i + 1}: ${q.title}` }));
+    });
     const sections = el("datalist", { id: sectionList },
       [...new Set(doc.papers.map((q) => q.section).filter(Boolean))].map((v) => el("option", { value: v })));
 
     const body = el("div", { class: "ed-grid" },
       field("Act", f.act),
-      field("Section", f.section, "Subheading within the act, e.g. \"2d. The invisible axion\""),
+      field("Section", f.section, "Subheading within the act"),
       field("Date", f.date, "YYYY-MM-DD, YYYY-MM, or YYYY"),
-      field("Date is", f.dateKind),
-      field("Published", f.published, "Optional, shown after the journal"),
+      field("Date is", f.dateKind, "Shown as \"rec.\" or \"pub.\""),
+      el("div", { class: "ed-wide" }, field("Published", f.published, "Optional publication date, shown after the journal")),
       el("div", { class: "ed-wide" }, field("Title", f.title, "Use [square brackets] for a descriptive title when the real one isn't known")),
       el("div", { class: "ed-wide" }, field("Authors", f.authors, "One per line. Add a line \"et al.\" to shorten long lists.")),
       field("Journal", f.journal),
       field("Affiliation", f.affiliation),
-      el("div", { class: "ed-wide" }, field("Role", f.role, "What the paper does in the story")),
+      el("div", { class: "ed-wide" }, field("Role", f.role, "One line: what the paper actually did")),
+      el("div", { class: "ed-wide" }, field("Note", f.note, "Your research notes on it (shown smaller)")),
       el("div", { class: "ed-wide" }, field("Link", f.link)),
       field("ID", f.id, "Used internally; keep it unique"),
-      el("label", { class: "ed-check" }, f.unconfirmed, el("span", { text: "Unconfirmed (shows †)" })),
-      el("label", { class: "ed-check" }, f.verified, el("span", { text: "Checked against INSPIRE" })),
+      el("div", { class: "ed-checks" },
+        el("label", { class: "ed-check" }, f.unconfirmed, el("span", { text: "Unconfirmed (shows †)" })),
+        el("label", { class: "ed-check" }, f.verified, el("span", { text: "Checked against INSPIRE" }))),
+      qBoxes.length ? el("fieldset", { class: "ed-wide ed-qboxes" }, el("legend", { text: "Research questions" }), qBoxes) : null,
       sections);
 
     const extraButtons = existing ? [el("button", {
       type: "button", class: "ed-danger", text: "Delete paper",
       onclick: () => {
         if (!confirm(`Delete "${existing.title}"?`)) return;
-        commit({ ...doc, papers: doc.papers.filter((q) => q.id !== existing.id) });
+        commit({
+          ...doc,
+          papers: doc.papers.filter((q) => q.id !== existing.id),
+          questions: doc.questions.map((q) => ({ ...q, papers: q.papers.filter((x) => x !== existing.id) })),
+          highlights: doc.highlights.filter((h) => h.target !== `paper:${existing.id}`),
+        });
         dialog.close();
       },
     })] : [];
@@ -269,12 +379,22 @@
           journal: f.journal.value.trim(),
           affiliation: f.affiliation.value.trim(),
           role: f.role.value.trim(),
-          unconfirmed: f.unconfirmed.checked,
+          note: f.note.value.trim(),
           link: f.link.value.trim() || inspireLink(title),
+          unconfirmed: f.unconfirmed.checked,
           verified: f.verified.checked,
         };
         const papers = existing ? doc.papers.map((q) => (q === existing ? out : q)) : [...doc.papers, out];
-        commit({ ...doc, papers });
+        const oldId = existing ? existing.id : null;
+        const ticked = new Set(qBoxes.map((l) => l.querySelector("input")).filter((b) => b.checked).map((b) => b.value));
+        const questions = doc.questions.map((q) => {
+          const rest = q.papers.filter((x) => x !== oldId && x !== pid);
+          return { ...q, papers: ticked.has(q.id) ? [...rest, pid] : rest };
+        });
+        const highlights = oldId && oldId !== pid
+          ? doc.highlights.map((h) => (h.target === `paper:${oldId}` ? { ...h, target: `paper:${pid}` } : h))
+          : doc.highlights;
+        commit({ ...doc, papers, questions, highlights });
         if (year < doc.timeline.start || year > doc.timeline.end) {
           renderBar(`Saved, but ${year} is outside the timeline (${Math.ceil(doc.timeline.start)}–${Math.floor(doc.timeline.end)}). Widen it under Edit acts.`);
         }
@@ -283,6 +403,162 @@
       },
     });
     (existing ? f.title : f.date).focus();
+  }
+
+  /* ---------- research question form ---------- */
+
+  function openQuestion(id) {
+    const existing = doc.questions.find((q) => q.id === id);
+    const q = existing ? clone(existing) : { id: "", title: "", body: "", papers: [] };
+    const idx = existing ? doc.questions.indexOf(existing) : doc.questions.length;
+    const f = {
+      title: el("input", { value: q.title, required: true }),
+      body: el("textarea", { rows: 5, value: q.body }),
+      filter: el("input", { type: "search", placeholder: "Filter papers by author, title or year" }),
+    };
+    const chosen = new Set(q.papers);
+    const list = el("div", { class: "ed-plist" });
+    const byDate = [...doc.papers].sort((a, b) => a.date.localeCompare(b.date));
+    function drawList() {
+      const needle = f.filter.value.trim().toLowerCase();
+      list.replaceChildren(...byDate
+        .filter((p) => chosen.has(p.id) || !needle || `${p.authors.join(" ")} ${p.title} ${p.date}`.toLowerCase().includes(needle))
+        .map((p) => {
+          const box = el("input", { type: "checkbox", onchange: (e) => { e.target.checked ? chosen.add(p.id) : chosen.delete(p.id); } });
+          box.checked = chosen.has(p.id);
+          return el("label", { class: "ed-check" }, box, el("span", { text: `${p.date.slice(0, 4)} ${p.authors[0]}: ${p.title}` }));
+        }));
+    }
+    f.filter.addEventListener("input", drawList);
+    drawList();
+
+    const move = (step) => {
+      const qs = [...doc.questions];
+      const j = idx + step;
+      [qs[idx], qs[j]] = [qs[j], qs[idx]];
+      commit({ ...doc, questions: qs });
+      dialog.close();
+      openQuestion(existing.id);
+    };
+    const extraButtons = existing ? [
+      el("button", {
+        type: "button", class: "ed-danger", text: "Delete question",
+        onclick: () => {
+          if (!confirm(`Delete "${existing.title}"? Its highlights stay, unlinked.`)) return;
+          commit({
+            ...doc,
+            questions: doc.questions.filter((x) => x.id !== existing.id),
+            highlights: doc.highlights.map((h) => (h.question === existing.id ? { ...h, question: "" } : h)),
+          });
+          dialog.close();
+        },
+      }),
+      el("button", { type: "button", text: "Move up", disabled: idx === 0, onclick: () => move(-1) }),
+      el("button", { type: "button", text: "Move down", disabled: idx === doc.questions.length - 1, onclick: () => move(1) }),
+    ] : [];
+
+    showDialog(existing ? `Edit Q${idx + 1}` : "Add research question", el("div", { class: "ed-grid" },
+      el("div", { class: "ed-wide" }, field("Question", f.title)),
+      el("div", { class: "ed-wide" }, field("Notes", f.body, "Why it matters, what to check. A blank line starts a new paragraph.")),
+      el("div", { class: "ed-wide" }, field("Papers", f.filter, `${chosen.size} linked. Ticked papers stay listed while you filter.`)),
+      el("div", { class: "ed-wide" }, list)), {
+      extraButtons,
+      onSave() {
+        const title = f.title.value.trim();
+        if (!title) return "Write the question.";
+        const out = { ...q, id: q.id || uid("q", doc.questions), title, body: f.body.value.trim(), papers: [...chosen] };
+        const questions = existing ? doc.questions.map((x) => (x === existing ? out : x)) : [...doc.questions, out];
+        commit({ ...doc, questions });
+        App.showQuestion(out.id);
+        return null;
+      },
+    });
+    f.title.focus();
+  }
+
+  /* ---------- highlights (select text, comment) ---------- */
+
+  const hlButton = el("button", { type: "button", class: "hl-add", text: "Highlight & comment", hidden: true });
+  document.body.append(hlButton);
+  let pending = null; // { target, field, quote }
+
+  // Map a DOM selection to the text field it sits in, if it sits wholly inside one.
+  function selectionTarget() {
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
+    const range = sel.getRangeAt(0);
+    const host = (n) => (n.nodeType === 1 ? n : n.parentElement)?.closest("[data-target][data-field]");
+    const a = host(range.startContainer), b = host(range.endContainer);
+    if (!a || a !== b) return null;
+    const quote = String(sel).replace(/\s+/g, " ").trim();
+    if (quote.length < 2) return null;
+    return { target: a.dataset.target, field: a.dataset.field, quote, rect: range.getBoundingClientRect() };
+  }
+  document.addEventListener("selectionchange", () => {
+    if (textEditing) return;
+    const t = selectionTarget();
+    if (!t) { hlButton.hidden = true; return; }
+    pending = t;
+    hlButton.hidden = false;
+    hlButton.style.left = `${window.scrollX + t.rect.left}px`;
+    hlButton.style.top = `${window.scrollY + t.rect.top - hlButton.offsetHeight - 6}px`;
+  });
+  hlButton.addEventListener("mousedown", (e) => e.preventDefault()); // keep the selection
+  hlButton.addEventListener("click", () => {
+    hlButton.hidden = true;
+    if (pending) openHighlight(null, pending);
+  });
+
+  function openHighlight(id, fresh) {
+    const existing = doc.highlights.find((h) => h.id === id);
+    const h = existing ? clone(existing) : { id: "", target: fresh.target, field: fresh.field, quote: fresh.quote, comment: "", question: "" };
+    const f = {
+      comment: el("textarea", { rows: 4, value: h.comment }),
+      question: el("select", {},
+        el("option", { value: "", text: "None" }),
+        doc.questions.map((q, i) => el("option", { value: q.id, selected: q.id === h.question, text: `Q${i + 1}: ${q.title}` })),
+        el("option", { value: "__new", text: "New question…" })),
+      newQ: el("input", { placeholder: "Write the new question" }),
+      link: el("input", { type: "checkbox" }),
+    };
+    f.link.checked = true;
+    const newWrap = el("div", { class: "ed-wide", hidden: true }, field("New question", f.newQ));
+    f.question.addEventListener("change", () => { newWrap.hidden = f.question.value !== "__new"; if (!newWrap.hidden) f.newQ.focus(); });
+    const isPaper = h.target.startsWith("paper:");
+
+    const extraButtons = existing ? [el("button", {
+      type: "button", class: "ed-danger", text: "Delete highlight",
+      onclick: () => { commit({ ...doc, highlights: doc.highlights.filter((x) => x.id !== existing.id) }); dialog.close(); },
+    })] : [];
+
+    showDialog(existing ? "Edit comment" : "Highlight & comment", el("div", { class: "ed-grid" },
+      el("blockquote", { class: "ed-wide ed-quote", text: h.quote }),
+      el("div", { class: "ed-wide" }, field("Comment", f.comment)),
+      el("div", { class: "ed-wide" }, field("Research question", f.question)),
+      newWrap,
+      isPaper ? el("label", { class: "ed-check ed-wide" }, f.link, el("span", { text: "Also list this paper under the question" })) : null), {
+      extraButtons,
+      onSave() {
+        let questions = doc.questions;
+        let qid = f.question.value;
+        if (qid === "__new") {
+          const title = f.newQ.value.trim();
+          if (!title) return "Write the new question, or pick another option.";
+          qid = uid("q", questions);
+          questions = [...questions, { id: qid, title, body: "", papers: [] }];
+        }
+        if (qid && isPaper && f.link.checked) {
+          const pid = h.target.slice(6);
+          questions = questions.map((q) => (q.id === qid && !q.papers.includes(pid) ? { ...q, papers: [...q.papers, pid] } : q));
+        }
+        const out = { ...h, id: h.id || uid("h", doc.highlights), comment: f.comment.value.trim(), question: qid };
+        const highlights = existing ? doc.highlights.map((x) => (x === existing ? out : x)) : [...doc.highlights, out];
+        commit({ ...doc, questions, highlights });
+        window.getSelection().removeAllRanges();
+        return null;
+      },
+    });
+    f.comment.focus();
   }
 
   /* ---------- acts form ---------- */
@@ -305,7 +581,7 @@
           const target = el("select", {
             onchange: (e) => { r.into = +e.target.value; },
           }, kept.map((t) => el("option", {
-            value: t.k, selected: t.k === r.into, text: `Act ${kept.indexOf(t) + 1}: ${t.a.title || "(untitled)"}`,
+            value: t.k, selected: t.k === r.into, text: `${kept.indexOf(t) + 1}. ${t.a.title || "(untitled)"}`,
           })));
           if (!kept.some((t) => t.k === r.into) && kept.length) r.into = kept[0].k;
           return el("div", { class: "ed-act is-removed" },
@@ -318,7 +594,7 @@
         return el("fieldset", { class: "ed-act", "data-k": r.k },
           el("legend", { text: `Act ${n}${r.orig == null ? " (new)" : ""}` }),
           el("div", { class: "ed-grid" },
-            field("Label", bind("label", el("input", { value: r.a.label, placeholder: `Act ${n}` }))),
+            field("Label", bind("label", el("input", { value: r.a.label, placeholder: `${App.text("actWord")} ${n}` })), "Blank: the act word plus its number"),
             field("Title", bind("title", el("input", { value: r.a.title, required: true }))),
             field("Years", bind("years", el("input", { value: r.a.years, placeholder: "1977–78" }))),
             el("div", { class: "ed-wide" }, field("Summary", bind("summary", el("textarea", { rows: 2, value: r.a.summary }))))),
@@ -358,7 +634,14 @@
         }
         const acts = kept.map((r, i) => ({ ...r.a, id: i + 1, label: (r.a.label || "").trim(), title: r.a.title.trim(), years: r.a.years.trim(), summary: r.a.summary.trim() }));
         const papers = doc.papers.map((p) => ({ ...p, act: byOrig.get(p.act) ?? 1 }));
-        commit({ ...doc, timeline: { ...doc.timeline, start, end }, acts, papers });
+        // Highlights on an act's summary follow the act; on a removed act they are dropped.
+        const removedOrig = new Set(rows.filter((r) => r.removed && r.orig != null).map((r) => r.orig));
+        const highlights = doc.highlights.flatMap((h) => {
+          const m = h.target.match(/^act:(\d+)$/);
+          if (!m) return [h];
+          return removedOrig.has(+m[1]) ? [] : [{ ...h, target: `act:${byOrig.get(+m[1])}` }];
+        });
+        commit({ ...doc, timeline: { ...doc.timeline, start, end }, acts, papers, highlights });
         return null;
       },
     });
@@ -370,10 +653,13 @@
 
   document.addEventListener("click", (e) => {
     const b = e.target.closest(".edit-btn");
-    if (!b) return;
+    if (!b || textEditing) return;
     e.stopPropagation();
-    if (b.dataset.edit === "paper") openPaper(b.dataset.id);
-    else openActs(+b.dataset.id);
+    const kind = b.dataset.edit;
+    if (kind === "paper") openPaper(b.dataset.id);
+    else if (kind === "act") openActs(+b.dataset.id);
+    else if (kind === "question") openQuestion(b.dataset.id || null);
+    else if (kind === "highlight") { document.getElementById("hl-pop").hidden = true; openHighlight(b.dataset.id); }
   });
 
   App.setEditing(true);

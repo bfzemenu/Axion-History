@@ -2,10 +2,58 @@
   "use strict";
 
   // Data is swappable at runtime (edit mode replaces it), so these are reassigned by loadData().
-  let T, acts, papers, actById;
+  let T, acts, papers, actById, paperById, site, questions, highlights;
   let editing = false;
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- page text ----------
+     Every fixed word on the page comes from here, overridden by the "site" object in
+     data/papers.json. Edit mode changes the "site" object. */
+  const DEFAULT_TEXT = {
+    title: "Axion Phystory",
+    byline: "By Barkotel Zemenu",
+    copyright: "© 2026 Barkotel Zemenu. All rights reserved.",
+    footer: "Source data lives in data/papers.json. Links search INSPIRE.",
+    tabTimeline: "Timeline",
+    tabResearch: "Research questions",
+    tabPapers: "All papers",
+    hint: "Scroll sideways to move through time. Click an act to list its papers.",
+    earlier: "Earlier",
+    later: "Later",
+    showActs: "Show",
+    actWord: "Act",
+    panelEmptyTitle: "Pick an act",
+    panelEmptyText: "Select an act on the timeline to read what happens in it and see its papers.",
+    noPapers: "No papers in this act yet.",
+    noteLabel: "Note",
+    researchTitle: "Potential research questions",
+    researchIntro: "Questions this project is chasing, with the papers and passages that bear on them.",
+    researchEmpty: "No research questions yet.",
+    researchPapers: "Papers",
+    researchHighlights: "Highlighted passages",
+    searchLabel: "Search",
+    searchPlaceholder: "Title, author, journal, role",
+    colDate: "Date",
+    colTitle: "Title",
+    colAuthors: "Authors",
+    colJournal: "Journal",
+    colAffiliation: "Affiliation",
+    colAct: "Act",
+    colLink: "Link",
+    linkText: "INSPIRE",
+    noMatch: "No papers match. Clear the search or the act filters.",
+    countText: "{n} of {total} papers",
+    draftNote: "Draft: {n} of {total} entries are still being checked against INSPIRE.",
+  };
+  const txt = (key, vars = {}) =>
+    String(site[key] ?? DEFAULT_TEXT[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+
+  function applyStaticText() {
+    document.querySelectorAll("[data-text]").forEach((n) => { n.textContent = txt(n.dataset.text); });
+    document.querySelectorAll("[data-text-placeholder]").forEach((n) => { n.placeholder = txt(n.dataset.textPlaceholder); });
+    document.title = txt("title");
+  }
 
   /* ---------- helpers ---------- */
 
@@ -24,7 +72,7 @@
   // "rec. Mar 1975" when the date is a received date; published dates and plain dates get no prefix.
   const KIND = { received: "rec.", published: "pub." };
   const datePrefixed = (p) => (KIND[p.dateKind] ? `${KIND[p.dateKind]} ${dateLabel(p.date)}` : dateLabel(p.date));
-  const actLabel = (a) => a.label || `Act ${a.id}`;
+  const actLabel = (a) => a.label || `${txt("actWord")} ${a.id}`;
   const DAGGER_TIP = "Not confirmed in the search so far";
   const surname = (name) => {
     const parts = name.trim().split(/\s+/);
@@ -40,9 +88,16 @@
     const who = many ? `${surname(real[0])} et al.` : real.map(surname).join(" & ");
     return `${who} ${p.date.slice(0, 4)}`;
   };
+  const questionNo = (q) => questions.indexOf(q) + 1;
+  const questionsFor = (paperId) => questions.filter((q) => (q.papers || []).includes(paperId));
+
   function loadData(doc) {
     ({ timeline: T, acts, papers } = doc);
+    site = doc.site || {};
+    questions = doc.questions || [];
+    highlights = doc.highlights || [];
     actById = Object.fromEntries(acts.map((a) => [a.id, a]));
+    paperById = Object.fromEntries(papers.map((p) => [p.id, p]));
     papers.forEach((p) => { p.t = toYear(p.date); });
     // Year-only entries would all sit on the same mid-year point and stack into a tall pile.
     // The month is unknown anyway, so spread them evenly across their year (per act, in data order).
@@ -69,6 +124,67 @@
     return n;
   };
 
+  /* ---------- highlights ----------
+     A highlight is a quoted passage of a paper's or act's text with a comment, optionally
+     tied to a research question: { id, target: "paper:<id>" | "act:<id>", field, quote, comment, question }.
+     The quote is matched by text, so it survives edits elsewhere in the field. */
+  function richText(text, target, field) {
+    const ranges = [];
+    for (const h of highlights) {
+      if (h.target !== target || h.field !== field || !h.quote) continue;
+      const i = text.indexOf(h.quote);
+      if (i >= 0) ranges.push({ i, j: i + h.quote.length, h });
+    }
+    ranges.sort((a, b) => a.i - b.i);
+    const out = [];
+    let at = 0;
+    for (const r of ranges) {
+      if (r.i < at) continue; // overlapping highlight: the earlier one wins
+      if (r.i > at) out.push(text.slice(at, r.i));
+      const q = questions.find((x) => x.id === r.h.question);
+      out.push(el("mark", {
+        class: "hl", tabindex: "0", "data-hl": r.h.id,
+        title: [q ? `Q${questionNo(q)}: ${q.title}` : "", r.h.comment].filter(Boolean).join("\n"),
+      }, text.slice(r.i, r.j)));
+      at = r.j;
+    }
+    if (at < text.length) out.push(text.slice(at));
+    return out;
+  }
+  // Text a highlight can be made on: editor.js looks for data-target / data-field.
+  const hlText = (tag, cls, text, target, field) =>
+    el(tag, { class: cls, "data-target": target, "data-field": field }, richText(text, target, field));
+
+  const pop = document.getElementById("hl-pop");
+  function openPop(mark) {
+    const h = highlights.find((x) => x.id === mark.dataset.hl);
+    if (!h) return;
+    const q = questions.find((x) => x.id === h.question);
+    pop.replaceChildren(
+      el("blockquote", { text: h.quote }),
+      h.comment ? el("p", { class: "hl-comment", text: h.comment }) : null,
+      q ? el("button", { type: "button", class: "hl-q", "data-goto-q": q.id, text: `Q${questionNo(q)}: ${q.title}` }) : null,
+      editing ? el("div", { class: "hl-actions" },
+        el("button", { type: "button", class: "edit-btn", "data-edit": "highlight", "data-id": h.id, text: "Edit comment" })) : null);
+    const r = mark.getBoundingClientRect();
+    pop.hidden = false;
+    const w = pop.offsetWidth;
+    pop.style.left = `${Math.max(8, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - w - 8))}px`;
+    pop.style.top = `${window.scrollY + r.bottom + 6}px`;
+  }
+  const closePop = () => { pop.hidden = true; };
+  document.addEventListener("click", (e) => {
+    const mark = e.target.closest("mark.hl");
+    if (mark && !document.body.classList.contains("is-text-editing")) { openPop(mark); e.stopPropagation(); return; }
+    const goto = e.target.closest("[data-goto-q]");
+    if (goto) { closePop(); showQuestion(goto.dataset.gotoQ); return; }
+    if (!e.target.closest("#hl-pop")) closePop();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closePop();
+    if (e.key === "Enter" && e.target.matches("mark.hl")) openPop(e.target);
+  });
+
   // Piecewise time axis: long empty stretches are compressed and drawn as hatched breaks.
   const LEFT_PAD = 220;
   const RIGHT_PAD = 180;
@@ -81,6 +197,12 @@
     return LEFT_PAD + x;
   };
   let chartWidth = 0;
+
+  // Which acts are hidden on the timeline. A viewing preference, kept in this browser only.
+  const HIDDEN_KEY = "axion-hidden-acts";
+  const hidden = new Set((() => { try { return JSON.parse(localStorage.getItem(HIDDEN_KEY)) || []; } catch { return []; } })());
+  const saveHidden = () => localStorage.setItem(HIDDEN_KEY, JSON.stringify([...hidden]));
+  const visibleActs = () => acts.filter((a) => !hidden.has(a.id));
 
   const state = { act: null, paper: null };
 
@@ -128,7 +250,7 @@
   }
 
   function buildRows() {
-    return acts.map((act) => {
+    return visibleActs().map((act) => {
       const actPapers = papers.filter((p) => p.act === act.id);
       const { placed, laneCount } = layoutRow(actPapers);
       const height = Math.max(104, 28 + laneCount * 30);
@@ -139,7 +261,7 @@
         type: "button", class: "row-label", "aria-expanded": "false", "aria-controls": "panel",
         "data-act": act.id,
       },
-        el("span", { class: "act-n", text: actLabel(act) }),
+        el("span", { class: "act-n", "data-text-edit": act.label ? null : "actWord", text: actLabel(act) }),
         el("span", { class: "act-t", text: act.title }),
         el("span", { class: "act-y", text: act.years }));
 
@@ -148,9 +270,9 @@
         label,
         placed.map(({ p, x, lane }) =>
           el("button", {
-            type: "button", class: "paper", "data-id": p.id,
+            type: "button", class: `paper${questionsFor(p.id).length ? " has-q" : ""}`, "data-id": p.id,
             style: `left:${x - 6}px;top:${14 + lane * 30}px`,
-            title: `${p.title} (${authorLine(p)}, ${datePrefixed(p)})`,
+            title: `${p.title} (${authorLine(p)}, ${datePrefixed(p)})${p.role ? `\n${p.role}` : ""}`,
           }, el("span", { class: "dot" }), el("span", { class: "tag", text: tagText(p) }))));
       return row;
     });
@@ -159,8 +281,30 @@
   function buildTimeline() {
     chartWidth = toX(T.end) + RIGHT_PAD;
     inner.style.width = `${chartWidth}px`;
-    inner.replaceChildren(buildRuler(), ...buildGaps(), ...buildRows());
+    const rows = buildRows();
+    inner.replaceChildren(buildRuler(), ...buildGaps(),
+      ...(rows.length ? rows : [el("p", { class: "all-hidden", text: "All acts are hidden. Turn one on above." })]));
   }
+
+  function renderActToggles() {
+    document.getElementById("act-toggles").replaceChildren(...acts.map((a) =>
+      el("button", {
+        type: "button", class: "chip", "data-act": a.id, "data-toggle": a.id,
+        "aria-pressed": String(!hidden.has(a.id)), title: a.title, text: actLabel(a),
+      })));
+  }
+  document.getElementById("act-toggles").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-toggle]");
+    if (!b) return;
+    const id = +b.dataset.toggle;
+    hidden.has(id) ? hidden.delete(id) : hidden.add(id);
+    saveHidden();
+    if (hidden.has(state.act)) { state.act = null; state.paper = null; }
+    renderActToggles();
+    buildTimeline();
+    render();
+    document.querySelector(`[data-toggle="${id}"]`).focus();
+  });
 
   function scrollChartTo(x, instant) {
     chart.scrollTo({ left: Math.max(0, x), behavior: reduceMotion || instant ? "auto" : "smooth" });
@@ -177,7 +321,9 @@
   }
 
   function selectPaper(id, { scroll = true } = {}) {
-    const p = papers.find((q) => q.id === id);
+    const p = paperById[id];
+    if (!p) return;
+    if (hidden.has(p.act)) { hidden.delete(p.act); saveHidden(); renderActToggles(); buildTimeline(); }
     state.act = p.act;
     state.paper = id;
     render();
@@ -196,14 +342,17 @@
     inner.querySelectorAll(".paper").forEach((b) => b.classList.toggle("is-selected", b.dataset.id === state.paper));
   }
 
+  const qTags = (p) => questionsFor(p.id).map((q) =>
+    el("button", { type: "button", class: "q-tag", "data-goto-q": q.id, title: q.title, text: `Q${questionNo(q)}` }));
+
   function renderPanel() {
     panel.replaceChildren();
     panel.classList.toggle("has-act", state.act != null);
     if (state.act == null) {
       delete panel.dataset.act;
       panel.append(
-        el("h2", { text: "Pick an act" }),
-        el("p", { class: "empty", text: "Select an act on the timeline to read what happens in it and see its papers." }));
+        el("h2", { "data-text": "panelEmptyTitle", text: txt("panelEmptyTitle") }),
+        el("p", { class: "empty", "data-text": "panelEmptyText", text: txt("panelEmptyText") }));
       return;
     }
     const act = actById[state.act];
@@ -220,22 +369,27 @@
     }
     panel.append(
       el("h2", {}, `${actLabel(act)}: ${act.title}`, editButton("act", act.id, "Edit act")),
-      el("p", { class: "summary", text: act.summary }),
-      ...(list.length ? [] : [el("p", { class: "empty", text: "No papers in this act yet." })]),
+      hlText("p", "summary", act.summary, `act:${act.id}`, "summary"),
+      ...(list.length ? [] : [el("p", { class: "empty", "data-text": "noPapers", text: txt("noPapers") })]),
       el("ul", { class: "plist" }, items));
   }
 
   function paperItem(p) {
+    const target = `paper:${p.id}`;
     return el("li", { class: `pitem${p.id === state.paper ? " is-selected" : ""}`, "data-id": p.id },
       el("time", { text: datePrefixed(p) }),
       el("div", {},
         el("a", { class: "ptitle", href: p.link, target: "_blank", rel: "noopener", text: p.title }),
         p.unconfirmed ? el("span", { class: "dagger", title: DAGGER_TIP, text: " †" }) : null,
+        qTags(p),
         editButton("paper", p.id),
         el("p", { class: "pmeta authors", text: authorLine(p) }),
         el("p", { class: "pmeta", text: p.journal + (p.published ? ` (pub. ${p.published})` : "") }),
         p.affiliation ? el("p", { class: "pmeta", text: p.affiliation }) : null,
-        p.role ? el("p", { class: "prole", text: p.role }) : null));
+        p.role ? hlText("p", "prole", p.role, target, "role") : null,
+        p.note ? el("p", { class: "pnote" },
+          el("span", { class: "pnote-label", "data-text": "noteLabel", text: `${txt("noteLabel")}: ` }),
+          el("span", { "data-target": target, "data-field": "note" }, richText(p.note, target, "note"))) : null));
   }
 
   // Edit buttons only exist in edit mode; editor.js handles their clicks.
@@ -256,7 +410,8 @@
     if (dot) selectPaper(dot.dataset.id, { scroll: false });
   });
   panel.addEventListener("click", (e) => {
-    if (e.target.closest("a, .edit-btn")) return;
+    if (e.target.closest("a, button, mark")) return;
+    if (String(window.getSelection())) return; // selecting text to comment on, not clicking
     const item = e.target.closest(".pitem");
     if (item) selectPaper(item.dataset.id);
   });
@@ -295,16 +450,77 @@
     if (e.key === "ArrowLeft") { chart.scrollBy({ left: -160 }); e.preventDefault(); }
   });
 
+  /* ---------- research questions ---------- */
+
+  const qWrap = document.getElementById("questions");
+
+  function renderQuestions() {
+    const kids = [];
+    if (editing) {
+      kids.push(el("div", { class: "q-toolbar" },
+        el("button", { type: "button", class: "edit-btn", "data-edit": "question", "data-id": "", text: "Add question" }),
+        el("span", { class: "q-tip", text: "Tip: select text in a paper's role or note (Timeline view) to highlight it and comment." })));
+    }
+    if (!questions.length) kids.push(el("p", { class: "empty", "data-text": "researchEmpty", text: txt("researchEmpty") }));
+    questions.forEach((q, i) => {
+      const linked = (q.papers || []).map((id) => paperById[id]).filter(Boolean).sort((a, b) => a.t - b.t);
+      const hls = highlights.filter((h) => h.question === q.id);
+      kids.push(el("article", { class: "question", id: `q-${q.id}`, "data-id": q.id },
+        el("div", { class: "q-num", text: `Q${i + 1}` }),
+        el("div", { class: "q-body" },
+          el("h3", {}, q.title, editButton("question", q.id)),
+          q.body ? el("div", { class: "q-text" }, q.body.split(/\n{2,}/).map((para) => el("p", { text: para }))) : null,
+          linked.length ? el("div", { class: "q-section" },
+            el("h4", { "data-text": "researchPapers", text: txt("researchPapers") }),
+            el("ul", { class: "q-papers" }, linked.map((p) =>
+              el("li", { "data-act": p.act },
+                el("button", { type: "button", class: "q-paper", "data-goto-paper": p.id },
+                  el("span", { class: "dot" }), el("strong", { text: tagText(p) }), ` ${p.title}`),
+                p.role ? el("span", { class: "q-paper-role", text: p.role }) : null)))) : null,
+          hls.length ? el("div", { class: "q-section" },
+            el("h4", { "data-text": "researchHighlights", text: txt("researchHighlights") }),
+            el("ul", { class: "q-hls" }, hls.map((h) => {
+              const [kind, id] = h.target.split(":");
+              const src = kind === "paper" ? paperById[id] : actById[+id];
+              return el("li", {},
+                el("blockquote", { text: h.quote }),
+                h.comment ? el("p", { class: "hl-comment", text: h.comment }) : null,
+                src ? el("button", {
+                  type: "button", class: "q-src", ...(kind === "paper" ? { "data-goto-paper": id } : { "data-goto-act": id }),
+                  text: kind === "paper" ? `${tagText(src)}, ${h.field}` : `${actLabel(src)}, ${h.field}`,
+                }) : null,
+                editButton("highlight", h.id, "Edit comment"));
+            }))) : null)));
+    });
+    qWrap.replaceChildren(...kids);
+  }
+  qWrap.addEventListener("click", (e) => {
+    const p = e.target.closest("[data-goto-paper]");
+    if (p) { showView("timeline"); selectPaper(p.dataset.gotoPaper); return; }
+    const a = e.target.closest("[data-goto-act]");
+    if (a) { showView("timeline"); selectAct(+a.dataset.gotoAct); }
+  });
+
+  function showQuestion(id) {
+    showView("research");
+    const card = document.getElementById(`q-${id}`);
+    if (!card) return;
+    card.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" });
+    card.classList.remove("flash");
+    void card.offsetWidth; // restart the animation
+    card.classList.add("flash");
+  }
+
   /* ---------- table ---------- */
 
   const COLS = [
-    { key: "date", label: "Date", get: (p) => p.t, num: true },
-    { key: "title", label: "Title", get: (p) => p.title.replace(/^\[/, "") },
-    { key: "author", label: "Authors", get: (p) => surname(firstAuthor(p)) },
-    { key: "journal", label: "Journal", get: (p) => p.journal },
-    { key: "affiliation", label: "Affiliation", get: (p) => p.affiliation || "" },
-    { key: "act", label: "Act", get: (p) => p.act, num: true },
-    { key: "link", label: "Link", get: (p) => p.link },
+    { key: "date", label: "colDate", get: (p) => p.t, num: true },
+    { key: "title", label: "colTitle", get: (p) => p.title.replace(/^\[/, "") },
+    { key: "author", label: "colAuthors", get: (p) => surname(firstAuthor(p)) },
+    { key: "journal", label: "colJournal", get: (p) => p.journal },
+    { key: "affiliation", label: "colAffiliation", get: (p) => p.affiliation || "" },
+    { key: "act", label: "colAct", get: (p) => p.act, num: true },
+    { key: "link", label: "colLink", get: (p) => p.link },
   ];
   const tableState = { sort: "date", dir: 1, q: "", acts: new Set() };
 
@@ -319,7 +535,8 @@
       const arrow = active ? (tableState.dir === 1 ? "↑" : "↓") : "";
       return el("th", { scope: "col", "aria-sort": active ? (tableState.dir === 1 ? "ascending" : "descending") : "none" },
         el("button", { type: "button", class: "sort-btn", "data-key": c.key },
-          c.label, el("span", { class: "arrow", "aria-hidden": "true", text: arrow })));
+          el("span", { "data-text": c.label, text: txt(c.label) }),
+          el("span", { class: "arrow", "aria-hidden": "true", text: arrow })));
     })));
   }
 
@@ -338,7 +555,7 @@
     const rows = papers.filter((p) => {
       if (tableState.acts.size && !tableState.acts.has(p.act)) return false;
       if (!q) return true;
-      return [p.title, authorLine(p), p.journal, p.affiliation, p.role, p.section, actById[p.act].title, dateLabel(p.date)]
+      return [p.title, authorLine(p), p.journal, p.affiliation, p.role, p.note, p.section, actById[p.act].title, dateLabel(p.date)]
         .join(" ").toLowerCase().includes(q);
     });
     rows.sort((a, b) => {
@@ -355,18 +572,20 @@
         el("td", { class: "date", text: datePrefixed(p) }),
         el("td", { class: "title" }, p.title,
           p.unconfirmed ? el("span", { class: "dagger", title: DAGGER_TIP, text: " †" }) : null,
+          qTags(p),
           editButton("paper", p.id),
           p.role ? el("p", { class: "trole", text: p.role }) : null),
         el("td", { class: "authors", text: authorLine(p) }),
         el("td", { class: "journal", text: p.journal }),
         p.affiliation ? el("td", { text: p.affiliation }) : el("td", { class: "empty-cell", text: "—" }),
         el("td", { class: "act-cell", "data-act": p.act, title: actById[p.act].title, text: actLabel(actById[p.act]) }),
-        el("td", {}, el("a", { href: p.link, target: "_blank", rel: "noopener", text: "INSPIRE" })))));
+        el("td", {}, el("a", { href: p.link, target: "_blank", rel: "noopener", text: txt("linkText") })))));
 
     if (!rows.length) {
-      tbody.append(el("tr", {}, el("td", { colspan: COLS.length, class: "no-match", text: "No papers match. Clear the search or the act filters." })));
+      tbody.append(el("tr", {}, el("td", { colspan: COLS.length, class: "no-match", "data-text": "noMatch", text: txt("noMatch") })));
     }
-    countEl.textContent = `${rows.length} of ${papers.length} papers`;
+    countEl.textContent = txt("countText", { n: rows.length, total: papers.length });
+    countEl.dataset.textEdit = "countText";
   }
 
   thead.addEventListener("click", (e) => {
@@ -386,32 +605,39 @@
     tableState.acts.has(id) ? tableState.acts.delete(id) : tableState.acts.add(id);
     renderChips();
     renderRows();
-    document.querySelector(`.chip[data-act="${id}"]`).focus();
+    document.querySelector(`#chips .chip[data-act="${id}"]`).focus();
   });
   qInput.addEventListener("input", () => { tableState.q = qInput.value; renderRows(); });
 
-  /* ---------- tabs and draft note ---------- */
+  /* ---------- views (top menu) and draft note ---------- */
 
-  const tabs = { timeline: document.getElementById("tab-timeline"), table: document.getElementById("tab-table") };
-  const views = { timeline: document.getElementById("view-timeline"), table: document.getElementById("view-table") };
+  const VIEWS = ["timeline", "research", "table"];
+  const tabs = Object.fromEntries(VIEWS.map((v) => [v, document.getElementById(`tab-${v}`)]));
+  const views = Object.fromEntries(VIEWS.map((v) => [v, document.getElementById(`view-${v}`)]));
+  let currentView = "timeline";
 
   function showView(name, { focus = false } = {}) {
-    for (const k of Object.keys(tabs)) {
+    currentView = name;
+    for (const k of VIEWS) {
       const on = k === name;
       tabs[k].setAttribute("aria-selected", String(on));
       tabs[k].tabIndex = on ? 0 : -1;
       views[k].hidden = !on;
     }
     if (focus) tabs[name].focus();
-    history.replaceState(null, "", `#${name}`);
+    history.replaceState(null, "", location.pathname + location.search + `#${name}`);
   }
-  Object.entries(tabs).forEach(([name, btn]) => {
-    btn.addEventListener("click", () => showView(name));
+  VIEWS.forEach((name, i) => {
+    const btn = tabs[name];
+    btn.addEventListener("click", () => {
+      if (document.body.classList.contains("is-text-editing")) return;
+      showView(name);
+    });
     btn.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-        showView(name === "timeline" ? "table" : "timeline", { focus: true });
-        e.preventDefault();
-      }
+      const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!step) return;
+      showView(VIEWS[(i + step + VIEWS.length) % VIEWS.length], { focus: true });
+      e.preventDefault();
     });
   });
 
@@ -419,7 +645,8 @@
     const unverified = papers.filter((p) => !p.verified).length;
     const note = document.getElementById("draft-note");
     note.hidden = !unverified;
-    note.textContent = `Draft: ${unverified} of ${papers.length} entries are still being checked against INSPIRE.`;
+    note.textContent = txt("draftNote", { n: unverified, total: papers.length });
+    note.dataset.textEdit = "draftNote";
   }
 
   /* ---------- go ---------- */
@@ -433,18 +660,24 @@
     if (state.act != null && !actById[state.act]) state.act = null;
     if (state.paper != null && !papers.some((p) => p.id === state.paper && p.act === state.act)) state.paper = null;
     tableState.acts.forEach((id) => { if (!actById[id]) tableState.acts.delete(id); });
+    closePop();
+    applyStaticText();
+    renderActToggles();
     buildTimeline();
     render();
+    renderQuestions();
     renderHead();
     renderChips();
     renderRows();
     renderDraftNote();
   }
   renderAll();
-  showView(location.hash === "#table" ? "table" : "timeline");
-  // Open on the first act rather than the start of the axis (which may hold early prehistory).
+  const initial = location.hash.slice(1);
+  showView(VIEWS.includes(initial) ? initial : "timeline");
+  // Open on the first visible act rather than the start of the axis (which may hold early prehistory).
   (() => {
-    const first = papers.filter((p) => p.act === acts[0].id);
+    const firstAct = visibleActs()[0];
+    const first = firstAct ? papers.filter((p) => p.act === firstAct.id) : [];
     if (first.length) chart.scrollLeft = Math.max(0, Math.min(...first.map((p) => toX(p.t))) - LEFT_PAD - 10);
   })();
 
@@ -452,7 +685,10 @@
   window.AxionApp = {
     setData(doc) { loadData(doc); renderAll(); },
     setEditing(on) { editing = on; renderAll(); },
-    selectPaper: (id) => selectPaper(id),
+    selectPaper: (id) => { showView("timeline"); selectPaper(id); },
+    showQuestion,
     showView,
+    DEFAULT_TEXT,
+    text: txt,
   };
 })();

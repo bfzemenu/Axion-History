@@ -17,24 +17,25 @@ window.AXION = {
    }
   ]
  },
+ "site": {},
  "acts": [
   {
    "id": 1,
-   "label": "Act 1",
+   "label": "",
    "title": "Pre-axion and the PQWW proposal",
    "years": "1975 – Jan 1978",
    "summary": "The U(1)_A puzzle → instantons and the θ-vacuum → θ̄ means CP violation → make θ dynamical → the weak-scale axion."
   },
   {
    "id": 2,
-   "label": "Act 2",
+   "label": "",
    "title": "Visible to invisible to dark matter",
    "years": "1978 – early 1983",
    "summary": "Look for the weak-scale axion and kill it → decouple f_a (\"invisible\") → notice invisible axions are cold, overproduced, and clumpy."
   },
   {
    "id": 3,
-   "label": "Act 3",
+   "label": "",
    "title": "Dark matter axion detection and early consolidation",
    "years": "1983–87",
    "summary": "Sikivie proposes the haloscope, cold dark matter takes hold, the coupling theory and stellar bounds firm up, and the first cavity search (RBF) reports limits."
@@ -68,7 +69,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 11, 3583",
    "affiliation": "Harvard University",
-   "role": "If the η′ were a pseudo-Goldstone boson of spontaneous chiral symmetry breaking, it would be lighter than about 240 MeV, and it is far heavier.",
+   "role": "Showed that if U(1)_A were spontaneously broken, a pseudoscalar lighter than about 240 MeV should exist, but none does (the U(1) problem).",
+   "note": "If the η′ were a pseudo-Goldstone boson of spontaneous chiral symmetry breaking, it would be lighter than about 240 MeV, and it is far heavier.",
    "link": "https://inspirehep.net/literature?q=t%20%22The%20U%281%29%20Problem%22",
    "unconfirmed": false,
    "verified": false
@@ -87,7 +89,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 11, 3594",
    "affiliation": "",
-   "role": "Companion paper attempting a confinement-based route around the U(1) problem. I didn't verify the content.",
+   "role": "Argued that confinement-related infrared effects in QCD could remove the unwanted U(1) Goldstone boson and fix η→3π (content to check).",
+   "note": "Companion paper attempting a confinement-based route around the U(1) problem. I didn't verify the content.",
    "link": "https://inspirehep.net/literature?q=t%20%22How%20Quark%20Confinement%20Solves%20the%20%CE%B7%E2%86%923%CF%80%20Problem%22",
    "unconfirmed": true,
    "verified": false
@@ -108,7 +111,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 59, 85",
    "affiliation": "Landau Institute for Theoretical Physics",
-   "role": "The pseudoparticle (instanton) solutions.",
+   "role": "Found finite-action, self-dual Euclidean solutions of the Yang-Mills equations (instantons) carrying topological charge.",
+   "note": "The pseudoparticle (instanton) solutions.",
    "link": "https://inspirehep.net/literature?q=t%20%22Pseudoparticle%20Solutions%20of%20the%20Yang-Mills%20Equations%22",
    "unconfirmed": false,
    "verified": false
@@ -126,7 +130,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 37, 8; long version Phys. Rev. D 14, 3432",
    "affiliation": "",
-   "role": "Nonperturbative effects violate the anomalous charge conservation, one consequence being an η mass. The full tunneling computation is in PRD 14, 3432.",
+   "role": "Showed that instanton effects violate the anomalous U(1)_A conservation law, resolving the U(1) problem and giving the η′ a large mass.",
+   "note": "Nonperturbative effects violate the anomalous charge conservation, one consequence being an η mass. The full tunneling computation is in PRD 14, 3432.",
    "link": "https://inspirehep.net/literature?q=t%20%22Symmetry%20Breaking%20through%20Bell-Jackiw%20Anomalies%22",
    "unconfirmed": false,
    "verified": false
@@ -145,7 +150,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 37, 172",
    "affiliation": "Massachusetts Institute of Technology",
-   "role": "These are the papers behind the vacuum phase θ̄, which generically violates CP. The strong CP problem exists before any proposed solution.",
+   "role": "Showed that the Yang-Mills vacuum is periodic, with topologically distinct vacua joined by tunneling into a θ-vacuum.",
+   "note": "These are the papers behind the vacuum phase θ̄, which generically violates CP. The strong CP problem exists before any proposed solution.",
    "link": "https://inspirehep.net/literature?q=t%20%22Vacuum%20Periodicity%20in%20a%20Yang-Mills%20Quantum%20Theory%22",
    "unconfirmed": false,
    "verified": false
@@ -165,7 +171,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 63, 334",
    "affiliation": "Princeton University",
-   "role": "These are the papers behind the vacuum phase θ̄, which generically violates CP. The strong CP problem exists before any proposed solution.",
+   "role": "Described the gauge-theory vacuum as a θ-vacuum superposition of topologically distinct vacua, with instantons mediating tunneling between them.",
+   "note": "These are the papers behind the vacuum phase θ̄, which generically violates CP. The strong CP problem exists before any proposed solution.",
    "link": "https://inspirehep.net/literature?q=t%20%22The%20Structure%20of%20the%20Gauge%20Theory%20Vacuum%22",
    "unconfirmed": false,
    "verified": false
@@ -184,7 +191,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 38, 1440",
    "affiliation": "Stanford University",
-   "role": "Published 20 June 1977 under the title with \"Pseudoparticles\"; later bibliographies say \"Instantons.\" Introduces the global U(1)_PQ symmetry that relaxes θ̄ dynamically.",
+   "role": "Proposed a global chiral U(1) symmetry whose spontaneous breaking lets θ̄ relax dynamically to zero, conserving strong CP.",
+   "note": "Published 20 June 1977 under the title with \"Pseudoparticles\"; later bibliographies say \"Instantons.\" Introduces the global U(1)_PQ symmetry that relaxes θ̄ dynamically.",
    "link": "https://inspirehep.net/literature?q=t%20%22CP%20Conservation%20in%20the%20Presence%20of%20Pseudoparticles%22",
    "unconfirmed": false,
    "verified": false
@@ -203,7 +211,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 16, 1791",
    "affiliation": "Stanford University",
-   "role": "The companion technical paper, also 1977. PQ assumed the anomaly would give their particle a large mass; Weinberg and Wilczek noticed it is light.",
+   "role": "Worked out in detail how the new chiral U(1) symmetry in a two-Higgs-doublet model makes the effective θ vanish.",
+   "note": "The companion technical paper, also 1977. PQ assumed the anomaly would give their particle a large mass; Weinberg and Wilczek noticed it is light.",
    "link": "https://inspirehep.net/literature?q=t%20%22Constraints%20Imposed%20by%20CP%20Conservation%20in%20the%20Presence%20of%20Pseudoparticles%22",
    "unconfirmed": false,
    "verified": false
@@ -221,7 +230,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 39, 1304",
    "affiliation": "",
-   "role": "Context only. It estimates heavy-quarkonium decays into Higgs bosons. I believe the same quarkonium channels were later used for axion searches †.",
+   "role": "Estimated rates for heavy quarkonium radiative decays into a light Higgs boson, a channel later used in axion searches.",
+   "note": "Context only. It estimates heavy-quarkonium decays into Higgs bosons. I believe the same quarkonium channels were later used for axion searches †.",
    "link": "https://inspirehep.net/literature?q=t%20%22Decays%20of%20Heavy%20Vector%20Mesons%20into%20Higgs%20Particles%22",
    "unconfirmed": false,
    "verified": false
@@ -239,7 +249,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 40, 279",
    "affiliation": "Princeton University",
-   "role": "Wilczek named it the \"axion.\"",
+   "role": "Showed that Peccei-Quinn symmetry implies a new light pseudoscalar boson, which he named the axion, and estimated its properties.",
+   "note": "Wilczek named it the \"axion.\"",
    "link": "https://inspirehep.net/literature?q=t%20%22Problem%20of%20Strong%20P%20and%20T%20Invariance%20in%20the%20Presence%20of%20Instantons%22",
    "unconfirmed": false,
    "verified": false
@@ -257,7 +268,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 40, 223",
    "affiliation": "Harvard University",
-   "role": "Weinberg called it \"the higglet\" and later adopted Wilczek's name. The original axion had a mass of about 200 keV and was ruled out very quickly.",
+   "role": "Independently pointed out that Peccei-Quinn symmetry predicts a light pseudo-Goldstone boson and estimated its mass and couplings.",
+   "note": "Weinberg called it \"the higglet\" and later adopted Wilczek's name. The original axion had a mass of about 200 keV and was ruled out very quickly.",
    "link": "https://inspirehep.net/literature?q=t%20%22A%20New%20Light%20Boson%3F%22",
    "unconfirmed": false,
    "verified": false
@@ -276,7 +288,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 74, 229",
    "affiliation": "",
-   "role": "Early couplings and phenomenology for the weak-scale axion. Cited together with Kandaswamy-Salomonson-Schechter (PRD 17, 3051, 1978).",
+   "role": "Used current algebra to compute the mass and couplings of the light Peccei-Quinn Higgs boson, the weak-scale axion.",
+   "note": "Early couplings and phenomenology for the weak-scale axion. Cited together with Kandaswamy-Salomonson-Schechter (PRD 17, 3051, 1978).",
    "link": "https://inspirehep.net/literature?q=t%20%22Current%20Algebra%20Applied%20to%20Properties%20of%20the%20Light%20Higgs%20Boson%22",
    "unconfirmed": false,
    "verified": false
@@ -295,7 +308,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 74, 381",
    "affiliation": "",
-   "role": "Nuclear-decay route to the axion.",
+   "role": "Proposed searching for axions emitted in de-excitations of nuclear states and estimated the axion-to-gamma branching ratios.",
+   "note": "Nuclear-decay route to the axion.",
    "link": "https://inspirehep.net/literature?q=t%20%22Axion%20Emission%20in%20Decay%20of%20Excited%20Nuclear%20States%22",
    "unconfirmed": false,
    "verified": false
@@ -314,7 +328,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 40, 220",
    "affiliation": "",
-   "role": "Gemini calls it a pion-decay constraint. I couldn't confirm the title or content.",
+   "role": "Reported an early experimental constraint on the weak-scale axion, possibly from pion decay (title and details to check).",
+   "note": "Gemini calls it a pion-decay constraint. I couldn't confirm the title or content.",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.Lett.%2C40%2C220",
    "unconfirmed": true,
    "verified": false
@@ -336,7 +351,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 18, 1607",
    "affiliation": "",
-   "role": "A critical review of existing experiments with somewhat pessimistic conclusions, plus proposals for new tests.",
+   "role": "Critically reviewed existing experimental limits on the weak-scale axion, reaching somewhat pessimistic conclusions, and proposed new tests.",
+   "note": "A critical review of existing experiments with somewhat pessimistic conclusions, plus proposals for new tests.",
    "link": "https://inspirehep.net/literature?q=t%20%22Do%20Axions%20Exist%3F%22",
    "unconfirmed": false,
    "verified": false
@@ -357,7 +373,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 20, 2708; Phys. Lett. B 76, 223; Phys. Rev. Lett. 42, 1438 (1978-79)",
    "affiliation": "",
-   "role": "They cite Donnelly et al.",
+   "role": "Searched for axions emitted in nuclear transitions, setting limits on the weak-scale axion (details to check).",
+   "note": "They cite Donnelly et al.",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.D%2C20%2C2708",
    "unconfirmed": false,
    "verified": false
@@ -376,7 +393,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 46, 1361",
    "affiliation": "",
-   "role": "Standard reference for early limits, cited with Peccei's Neutrino '81 talk.",
+   "role": "Reported early limits on the weak-scale axion (details to check).",
+   "note": "Standard reference for early limits, cited with Peccei's Neutrino '81 talk.",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.Lett.%2C46%2C1361",
    "unconfirmed": false,
    "verified": false
@@ -394,7 +412,8 @@ window.AXION = {
    ],
    "journal": "Neutrino '81 (Honolulu)",
    "affiliation": "",
-   "role": "Standard reference for early limits, cited with Barshay et al.",
+   "role": "Reviewed the theoretical and experimental status of axions as of 1981, including the mounting limits on the weak-scale axion.",
+   "note": "Standard reference for early limits, cited with Barshay et al.",
    "link": "https://inspirehep.net/literature?q=t%20%22Theoretical%20Status%20of%20Axions%22",
    "unconfirmed": false,
    "verified": false
@@ -413,7 +432,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 107, 159; also Phys. Lett. B 113, 195 (1982)",
    "affiliation": "",
-   "role": "KEK. The kaon-decay bound is the standard citation for excluding the original axion.",
+   "role": "Searched at KEK for K⁺→π⁺ plus missing energy, setting a limit that excluded the standard weak-scale axion.",
+   "note": "KEK. The kaon-decay bound is the standard citation for excluding the original axion.",
    "link": "https://inspirehep.net/literature?q=t%20%22Search%20for%20a%20Rare%20Decay%20Mode%20K%E2%81%BA%E2%86%92%CF%80%E2%81%BA%CE%BD%CE%BD%CC%84%20and%20Axion%22",
    "unconfirmed": false,
    "verified": false
@@ -432,7 +452,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 48, 903",
    "affiliation": "",
-   "role": "Cited in the RBF preprint's references. I believe it is a Crystal Ball J/ψ search †.",
+   "role": "Searched for the radiative decay J/ψ→γ + axion and set an upper limit (likely Crystal Ball; details to check).",
+   "note": "Cited in the RBF preprint's references. I believe it is a Crystal Ball J/ψ search †.",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.Lett.%2C48%2C903",
    "unconfirmed": false,
    "verified": false
@@ -452,7 +473,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 115, 270 (1982); Phys. Lett. B 121, 193 (1983)",
    "affiliation": "",
-   "role": "Reactor and gamma-transition searches.",
+   "role": "Searched for axions produced in reactors and nuclear gamma transitions, setting limits on the weak-scale axion (details to check).",
+   "note": "Reactor and gamma-transition searches.",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Lett.B%2C115%2C270",
    "unconfirmed": false,
    "verified": false
@@ -470,7 +492,8 @@ window.AXION = {
    ],
    "journal": "CERN SPS proposal",
    "affiliation": "",
-   "role": "Described as far from mainstream at the time.",
+   "role": "Proposed a beam-dump search for light neutral particles such as axions at the CERN SPS (details to check).",
+   "note": "Described as far from mainstream at the time.",
    "link": "https://inspirehep.net/literature?q=a%20G.%20Barbiellini%20and%20date%201982",
    "unconfirmed": false,
    "verified": false
@@ -489,7 +512,8 @@ window.AXION = {
    ],
    "journal": "Prog. Theor. Phys. 54, 1564",
    "affiliation": "",
-   "role": "Earlier stellar-emission precedent. I did not verify the details.",
+   "role": "Derived a constraint on the mass of a light Higgs boson from its emission draining energy from stars (details to check).",
+   "note": "Earlier stellar-emission precedent. I did not verify the details.",
    "link": "https://inspirehep.net/literature?q=t%20%22Higgs%20Meson%20Emission%20from%20a%20Star%20and%20a%20Constraint%20on%20Its%20Mass%22",
    "unconfirmed": true,
    "verified": false
@@ -510,7 +534,8 @@ window.AXION = {
    ],
    "journal": "JETP Lett. 27, 502",
    "affiliation": "",
-   "role": "One of the first stellar-limit papers, alongside Dicus et al. and K. O. Mikaelian, PRD 18, 3605 (1978).",
+   "role": "Derived some of the first astrophysical limits on the axion mass from stellar energy-loss arguments.",
+   "note": "One of the first stellar-limit papers, alongside Dicus et al. and K. O. Mikaelian, PRD 18, 3605 (1978).",
    "link": "https://inspirehep.net/literature?q=t%20%22Some%20Astrophysical%20Limitations%20on%20the%20Axion%20Mass%22",
    "unconfirmed": false,
    "verified": false
@@ -531,7 +556,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 18, 1829 (follow-up Phys. Rev. D 22, 839, 1980 †)",
    "affiliation": "",
-   "role": "The standard citation for early astrophysical axion bounds.",
+   "role": "Bounded the masses of axions and light Higgs bosons by requiring that their emission not drain too much energy from stars.",
+   "note": "The standard citation for early astrophysical axion bounds.",
    "link": "https://inspirehep.net/literature?q=t%20%22Astrophysical%20Bounds%20on%20the%20Masses%20of%20Axions%20and%20Higgs%20Particles%22",
    "unconfirmed": false,
    "verified": false
@@ -549,7 +575,8 @@ window.AXION = {
    ],
    "journal": "Prog. Theor. Phys. 60, 1942",
    "affiliation": "",
-   "role": "Part of the same cluster of 1978 stellar-bound papers.",
+   "role": "Derived stellar energy-loss limits on the axion mass and examined how they depend on the number of quark flavors.",
+   "note": "Part of the same cluster of 1978 stellar-bound papers.",
    "link": "https://inspirehep.net/literature?q=t%20%22Astrophysical%20Constraints%20on%20the%20Axion%20Mass%20and%20the%20Number%20of%20Quark%20Flavors%22",
    "unconfirmed": false,
    "verified": false
@@ -569,7 +596,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 48, 1522",
    "affiliation": "",
-   "role": "The 1982 stellar-loss papers. Later: Krauss-Moody-Wilczek PLB 144, 391 (1984), and N. Iwamoto, PRL 53, 1198 (1984).",
+   "role": "Used stellar energy loss to constrain the couplings of a light pseudoscalar such as the axion.",
+   "note": "The 1982 stellar-loss papers. Later: Krauss-Moody-Wilczek PLB 144, 391 (1984), and N. Iwamoto, PRL 53, 1198 (1984).",
    "link": "https://inspirehep.net/literature?q=t%20%22Light%20Pseudoscalar%20Particle%20and%20Stellar%20Energy%20Loss%22",
    "unconfirmed": false,
    "verified": false
@@ -589,7 +617,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 26, 1840",
    "affiliation": "",
-   "role": "The 1982 stellar-loss papers. Later: Krauss-Moody-Wilczek PLB 144, 391 (1984), and N. Iwamoto, PRL 53, 1198 (1984).",
+   "role": "Gave a detailed analysis of stellar energy-loss constraints on light axions and other weakly interacting particles.",
+   "note": "The 1982 stellar-loss papers. Later: Krauss-Moody-Wilczek PLB 144, 391 (1984), and N. Iwamoto, PRL 53, 1198 (1984).",
    "link": "https://inspirehep.net/literature?q=t%20%22Astrophysical%20Constraints%20on%20a%20New%20Light%20Axion%20and%20Other%20Weakly%20Interacting%20Particles%22",
    "unconfirmed": false,
    "verified": false
@@ -607,7 +636,8 @@ window.AXION = {
    ],
    "journal": "Acta Phys. Austriaca Suppl. 19, 47",
    "affiliation": "",
-   "role": "The early neutron-EDM estimate.",
+   "role": "Reviewed topological-charge effects in gauge theories, including an early estimate of the θ-induced neutron electric dipole moment.",
+   "note": "The early neutron-EDM estimate.",
    "link": "https://inspirehep.net/literature?q=t%20%22Effects%20of%20Topological%20Charge%20in%20Gauge%20Theories%22",
    "unconfirmed": false,
    "verified": false
@@ -625,7 +655,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 19, 2227 (1979)",
    "affiliation": "",
-   "role": "Standard citation for CP-violating effects in QCD. The tight θ̄ bound arrives after PQ, not before it.",
+   "role": "Computed θ-induced CP violation in QCD, notably the neutron electric dipole moment, turning the strong CP problem into a tight bound on θ̄.",
+   "note": "Standard citation for CP-violating effects in QCD. The tight θ̄ bound arrives after PQ, not before it.",
    "link": "https://inspirehep.net/literature?q=t%20%22CP-Nonconserving%20Effects%20in%20Quantum%20Chromodynamics%22",
    "unconfirmed": false,
    "verified": false
@@ -646,7 +677,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 88, 123",
    "affiliation": "",
-   "role": "A chiral perturbation theory estimate of the neutron EDM.",
+   "role": "Used chiral perturbation theory to estimate the θ-induced neutron electric dipole moment, giving the standard bound on θ̄.",
+   "note": "A chiral perturbation theory estimate of the neutron EDM.",
    "link": "https://inspirehep.net/literature?q=t%20%22Chiral%20Estimate%20of%20the%20Electric%20Dipole%20Moment%20of%20the%20Neutron%20in%20Quantum%20Chromodynamics%22",
    "unconfirmed": false,
    "verified": false
@@ -664,7 +696,8 @@ window.AXION = {
    ],
    "journal": "Nucl. Phys. B 159, 213",
    "affiliation": "",
-   "role": "A second route to resolving the U(1) problem, via large N. It depends on the nontrivial θ dependence of QCD.",
+   "role": "Resolved the U(1) problem in large-N QCD without instantons, relating the η′ mass to the topological susceptibility.",
+   "note": "A second route to resolving the U(1) problem, via large N. It depends on the nontrivial θ dependence of QCD.",
    "link": "https://inspirehep.net/literature?q=t%20%22U%281%29%20without%20Instantons%22",
    "unconfirmed": false,
    "verified": false
@@ -682,7 +715,8 @@ window.AXION = {
    ],
    "journal": "Nucl. Phys. B 156, 269",
    "affiliation": "",
-   "role": "A second route to resolving the U(1) problem, via large N. It depends on the nontrivial θ dependence of QCD.",
+   "role": "Derived large-N current-algebra relations linking the η′ mass to the topological susceptibility of pure Yang-Mills theory.",
+   "note": "A second route to resolving the U(1) problem, via large N. It depends on the nontrivial θ dependence of QCD.",
    "link": "https://inspirehep.net/literature?q=t%20%22Current%20Algebra%20Theorems%20for%20the%20U%281%29%20%27Goldstone%20Boson%27%22",
    "unconfirmed": false,
    "verified": false
@@ -701,7 +735,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 41, 278",
    "affiliation": "",
-   "role": "Non-axion proposals for the strong CP problem from the same years.",
+   "role": "Proposed a non-axion solution to the strong CP problem, apparently with spontaneously broken P and T (details to check).",
+   "note": "Non-axion proposals for the strong CP problem from the same years.",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.Lett.%2C41%2C278",
    "unconfirmed": false,
    "verified": false
@@ -719,7 +754,8 @@ window.AXION = {
    ],
    "journal": "Hadronic J. 1, 155",
    "affiliation": "",
-   "role": "Non-axion proposals for the strong CP problem from the same years.",
+   "role": "Proposed a non-axion solution to the strong CP problem, apparently via soft CP violation (details to check).",
+   "note": "Non-axion proposals for the strong CP problem from the same years.",
    "link": "https://inspirehep.net/literature?q=j%20HadronicJ.%2C1%2C155",
    "unconfirmed": false,
    "verified": false
@@ -738,7 +774,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 79, 283",
    "affiliation": "",
-   "role": "Non-axion proposals for the strong CP problem from the same years.",
+   "role": "Proposed a non-axion solution to the strong CP problem, apparently in left-right symmetric models (details to check).",
+   "note": "Non-axion proposals for the strong CP problem from the same years.",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Lett.B%2C79%2C283",
    "unconfirmed": false,
    "verified": false
@@ -756,7 +793,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 43, 103",
    "affiliation": "",
-   "role": "Submitted February 1979, published July 1979. Decouples f_a from the weak scale with a heavy quark and a singlet scalar.",
+   "role": "Introduced the first invisible-axion model, using a heavy quark and a singlet scalar to decouple the PQ scale from the weak scale.",
+   "note": "Submitted February 1979, published July 1979. Decouples f_a from the weak scale with a heavy quark and a singlet scalar.",
    "link": "https://inspirehep.net/literature?q=t%20%22Weak-Interaction%20Singlet%20and%20Strong%20CP%20Invariance%22",
    "unconfirmed": false,
    "verified": false
@@ -776,7 +814,8 @@ window.AXION = {
    ],
    "journal": "Nucl. Phys. B 166, 493",
    "affiliation": "ITEP, Moscow",
-   "role": "The second half of KSVZ.",
+   "role": "Independently proposed a heavy-quark, singlet-scalar axion model with strongly suppressed couplings, completing the KSVZ hadronic axion.",
+   "note": "The second half of KSVZ.",
    "link": "https://inspirehep.net/literature?q=t%20%22Can%20Confinement%20Ensure%20Natural%20CP%20Invariance%20of%20Strong%20Interactions%3F%22",
    "unconfirmed": false,
    "verified": false
@@ -794,7 +833,8 @@ window.AXION = {
    ],
    "journal": "Sov. J. Nucl. Phys. 31, 260",
    "affiliation": "",
-   "role": "Part of the standard KSVZ/DFSZ chain.",
+   "role": "Suppressed axion couplings with a PQ-charged singlet scalar coupled to two Higgs doublets, anticipating the DFSZ model.",
+   "note": "Part of the standard KSVZ/DFSZ chain.",
    "link": "https://inspirehep.net/literature?q=t%20%22On%20Possible%20Suppression%20of%20the%20Axion%20Hadron%20Interactions%22",
    "unconfirmed": false,
    "verified": false
@@ -814,7 +854,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 104, 199",
    "affiliation": "",
-   "role": "The authors found Kim's paper quickly, and their model turned out to match Zhitnitsky's, which went largely unreferenced until 1986.",
+   "role": "Proposed an invisible-axion model with two Higgs doublets plus a singlet scalar whose large vacuum value makes the axion nearly harmless.",
+   "note": "The authors found Kim's paper quickly, and their model turned out to match Zhitnitsky's, which went largely unreferenced until 1986.",
    "link": "https://inspirehep.net/literature?q=t%20%22A%20Simple%20Solution%20to%20the%20Strong%20CP%20Problem%20with%20a%20Harmless%20Axion%22",
    "unconfirmed": false,
    "verified": false
@@ -834,7 +875,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 47, 402",
    "affiliation": "",
-   "role": "An explicit SU(5) model of the DFS idea. A DFS-side retrospective says they coined the phrase \"invisible axion.\" Your Question 2 starts here: \"invisible\" is a theorists' label, two years before the haloscope.",
+   "role": "Embedded the invisible axion in SU(5) grand unification, tying the Peccei-Quinn scale to the unification scale.",
+   "note": "An explicit SU(5) model of the DFS idea. A DFS-side retrospective says they coined the phrase \"invisible axion.\" Your Question 2 starts here: \"invisible\" is a theorists' label, two years before the haloscope.",
    "link": "https://inspirehep.net/literature?q=t%20%22SU%285%29%20and%20the%20Invisible%20Axion%22",
    "unconfirmed": false,
    "verified": false
@@ -853,7 +895,8 @@ window.AXION = {
    ],
    "journal": "Nucl. Phys. B 198, 102",
    "affiliation": "",
-   "role": "A supersymmetric version.",
+   "role": "Built a supersymmetric model solving the strong CP problem with an invisible axion (details to check).",
+   "note": "A supersymmetric version.",
    "link": "https://inspirehep.net/literature?q=t%20%22Supersymmetry%20and%20the%20Strong%20CP%20Problem%22",
    "unconfirmed": false,
    "verified": false
@@ -873,7 +916,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 98, 265",
    "affiliation": "",
-   "role": "The axion's neighbors in the light-boson zoo.",
+   "role": "Proposed the majoron, a Goldstone boson of spontaneously broken lepton number associated with neutrino masses.",
+   "note": "The axion's neighbors in the light-boson zoo. Possible title (from memory, check): \"Are There Real Goldstone Bosons Associated with Broken Lepton Number?\".",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Lett.B%2C98%2C265",
    "unconfirmed": false,
    "verified": false
@@ -892,7 +936,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 48, 11",
    "affiliation": "",
-   "role": "The axion's neighbors in the light-boson zoo.",
+   "role": "Proposed a light Goldstone boson from a family-dependent Peccei-Quinn-type symmetry (details to check).",
+   "note": "The axion's neighbors in the light-boson zoo.",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.Lett.%2C48%2C11",
    "unconfirmed": false,
    "verified": false
@@ -910,7 +955,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 49, 1549",
    "affiliation": "",
-   "role": "The axion's neighbors in the light-boson zoo.",
+   "role": "Proposed familons, Goldstone bosons of spontaneously broken family symmetry, and related them to the axion.",
+   "note": "The axion's neighbors in the light-boson zoo.",
    "link": "https://inspirehep.net/literature?q=t%20%22Axions%20and%20Family%20Symmetry%20Breaking%22",
    "unconfirmed": false,
    "verified": false
@@ -929,7 +975,8 @@ window.AXION = {
    ],
    "journal": "JETP Lett. 4, 120",
    "affiliation": "",
-   "role": "The prehistory of neutrino dark matter.",
+   "role": "Derived an upper bound on the neutrino mass by requiring that relic neutrinos not overclose the universe.",
+   "note": "The prehistory of neutrino dark matter.",
    "link": "https://inspirehep.net/literature?q=j%20JETPLett.%2C4%2C120",
    "unconfirmed": false,
    "verified": false
@@ -948,7 +995,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 29, 669",
    "affiliation": "",
-   "role": "The prehistory of neutrino dark matter.",
+   "role": "Derived a cosmological upper limit on the neutrino rest mass from the density of relic neutrinos.",
+   "note": "The prehistory of neutrino dark matter. Possible title (from memory, check): \"An Upper Limit on the Neutrino Rest Mass\".",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.Lett.%2C29%2C669",
    "unconfirmed": false,
    "verified": false
@@ -967,7 +1015,8 @@ window.AXION = {
    ],
    "journal": "Reference not given",
    "affiliation": "",
-   "role": "The prehistory of neutrino dark matter.",
+   "role": "Considered massive relic neutrinos in cosmology, an early form of the neutrino dark matter idea (reference and details to check).",
+   "note": "The prehistory of neutrino dark matter.",
    "link": "https://inspirehep.net/literature?q=a%20G.%20Marx%20and%20date%201972",
    "unconfirmed": false,
    "verified": false
@@ -989,7 +1038,8 @@ window.AXION = {
    ],
    "journal": "Astrophys. J. 223, 1015",
    "affiliation": "",
-   "role": "The heavy stable neutral lepton paper.",
+   "role": "Worked out the relic abundance of a heavy stable neutral lepton and suggested such particles could make up galactic halos.",
+   "note": "The heavy stable neutral lepton paper. Possible title (from memory, check): \"Some Astrophysical Consequences of the Existence of a Heavy Stable Neutral Lepton\".",
    "link": "https://inspirehep.net/literature?q=j%20Astrophys.J.%2C223%2C1015",
    "unconfirmed": false,
    "verified": false
@@ -1007,7 +1057,8 @@ window.AXION = {
    ],
    "journal": "APS meeting",
    "affiliation": "",
-   "role": "Claims of neutrino mass that revived the neutrino picture.",
+   "role": "Reported reactor evidence suggesting neutrino oscillations, and hence neutrino mass, that was not borne out (details to check).",
+   "note": "Claims of neutrino mass that revived the neutrino picture.",
    "link": "https://inspirehep.net/literature?q=a%20F.%20Reines%20and%20date%201980",
    "unconfirmed": false,
    "verified": false
@@ -1026,7 +1077,8 @@ window.AXION = {
    ],
    "journal": "ITEP",
    "affiliation": "",
-   "role": "Claims of neutrino mass that revived the neutrino picture.",
+   "role": "Reported a nonzero electron antineutrino mass of tens of eV from tritium beta decay, a claim later refuted.",
+   "note": "Claims of neutrino mass that revived the neutrino picture.",
    "link": "https://inspirehep.net/literature?q=a%20V.%20A.%20Lyubimov%20and%20date%201980",
    "unconfirmed": false,
    "verified": false
@@ -1044,7 +1096,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 23, 347",
    "affiliation": "SLAC",
-   "role": "The core new-inflation papers. The PWW reference list includes Linde 1982 and Albrecht-Steinhardt.",
+   "role": "Proposed inflation, an early period of exponential expansion, to solve the horizon, flatness and monopole problems.",
+   "note": "The core new-inflation papers. The PWW reference list includes Linde 1982 and Albrecht-Steinhardt.",
    "link": "https://inspirehep.net/literature?q=t%20%22Inflationary%20universe%3A%20a%20possible%20solution%20to%20the%20horizon%20and%20flatness%20problems%22",
    "unconfirmed": false,
    "verified": false
@@ -1062,7 +1115,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 108, 389",
    "affiliation": "",
-   "role": "The core new-inflation papers. The PWW reference list includes Linde 1982 and Albrecht-Steinhardt.",
+   "role": "Proposed new inflation, with slow roll on a flat potential, avoiding the graceful-exit problem of Guth's model.",
+   "note": "The core new-inflation papers. The PWW reference list includes Linde 1982 and Albrecht-Steinhardt. Possible title (from memory, check): \"A New Inflationary Universe Scenario: A Possible Solution of the Horizon, Flatness, Homogeneity, Isotropy and Primordial Monopole Problems\".",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Lett.B%2C108%2C389",
    "unconfirmed": false,
    "verified": false
@@ -1081,7 +1135,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 48, 1220",
    "affiliation": "",
-   "role": "The core new-inflation papers. The PWW reference list includes Linde 1982 and Albrecht-Steinhardt.",
+   "role": "Independently proposed new inflation, driven by slow rolling in a grand unified theory with radiatively induced symmetry breaking.",
+   "note": "The core new-inflation papers. The PWW reference list includes Linde 1982 and Albrecht-Steinhardt. Possible title (from memory, check): \"Cosmology for Grand Unified Theories with Radiatively Induced Symmetry Breaking\".",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.Lett.%2C48%2C1220",
    "unconfirmed": false,
    "verified": false
@@ -1099,7 +1154,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 115, 295",
    "affiliation": "",
-   "role": "Inflationary fluctuation papers, followed by Bardeen-Steinhardt-Turner, PRD 28, 679 (1983).",
+   "role": "Computed density irregularities generated by quantum fluctuations during inflation in a single bubble.",
+   "note": "Inflationary fluctuation papers, followed by Bardeen-Steinhardt-Turner, PRD 28, 679 (1983). Possible title (from memory, check): \"The Development of Irregularities in a Single Bubble Inflationary Universe\".",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Lett.B%2C115%2C295",
    "unconfirmed": false,
    "verified": false
@@ -1117,7 +1173,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 117, 175",
    "affiliation": "",
-   "role": "Inflationary fluctuation papers, followed by Bardeen-Steinhardt-Turner, PRD 28, 679 (1983).",
+   "role": "Computed the nearly scale-invariant density perturbations generated by quantum fluctuations in new inflation.",
+   "note": "Inflationary fluctuation papers, followed by Bardeen-Steinhardt-Turner, PRD 28, 679 (1983). Possible title (from memory, check): \"Dynamics of Phase Transition in the New Inflationary Universe Scenario and Generation of Perturbations\".",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Lett.B%2C117%2C175",
    "unconfirmed": false,
    "verified": false
@@ -1136,7 +1193,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 49, 1110",
    "affiliation": "",
-   "role": "Inflationary fluctuation papers, followed by Bardeen-Steinhardt-Turner, PRD 28, 679 (1983).",
+   "role": "Computed density perturbations from quantum fluctuations of the inflaton, finding a nearly scale-invariant spectrum.",
+   "note": "Inflationary fluctuation papers, followed by Bardeen-Steinhardt-Turner, PRD 28, 679 (1983). Possible title (from memory, check): \"Fluctuations in the New Inflationary Universe\".",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.Lett.%2C49%2C1110",
    "unconfirmed": false,
    "verified": false
@@ -1154,7 +1212,8 @@ window.AXION = {
    ],
    "journal": "Astrophys. J. 258, 415",
    "affiliation": "",
-   "role": "The papers that launched cold dark matter.",
+   "role": "Studied structure formation with massive weakly interacting relic particles as the dark matter (details to check).",
+   "note": "The papers that launched cold dark matter.",
    "link": "https://inspirehep.net/literature?q=j%20Astrophys.J.%2C258%2C415",
    "unconfirmed": false,
    "verified": false
@@ -1172,7 +1231,8 @@ window.AXION = {
    ],
    "journal": "Astrophys. J. 259, 442",
    "affiliation": "",
-   "role": "The papers that launched cold dark matter.",
+   "role": "Studied structure formation with massive weakly interacting relic particles as the dark matter (details to check).",
+   "note": "The papers that launched cold dark matter.",
    "link": "https://inspirehep.net/literature?q=j%20Astrophys.J.%2C259%2C442",
    "unconfirmed": false,
    "verified": false
@@ -1190,7 +1250,8 @@ window.AXION = {
    ],
    "journal": "Astrophys. J. 263, L1",
    "affiliation": "Princeton University",
-   "role": "The papers that launched cold dark matter.",
+   "role": "Computed CMB anisotropy and mass fluctuations for scale-invariant perturbations in a universe dominated by cold, weakly interacting particles.",
+   "note": "The papers that launched cold dark matter.",
    "link": "https://inspirehep.net/literature?q=t%20%22Large-scale%20background%20temperature%20and%20mass%20fluctuations%20due%20to%20scale-invariant%20primeval%20perturbations%22",
    "unconfirmed": false,
    "verified": false
@@ -1209,7 +1270,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 48, 223",
    "affiliation": "",
-   "role": "The gravitino as dark matter.",
+   "role": "Proposed a light gravitino as dark matter and derived a cosmological bound on its mass.",
+   "note": "The gravitino as dark matter.",
    "link": "https://inspirehep.net/literature?q=t%20%22Supersymmetry%2C%20Cosmology%2C%20and%20New%20Physics%20at%20Teraelectronvolt%20Energies%22",
    "unconfirmed": false,
    "verified": false
@@ -1229,7 +1291,8 @@ window.AXION = {
    ],
    "journal": "Nature 299, 37",
    "affiliation": "",
-   "role": "The gravitino as dark matter.",
+   "role": "Argued that dissipationless particles heavier than neutrinos, such as gravitinos, would form galaxies better than neutrinos.",
+   "note": "The gravitino as dark matter. Possible title (from memory, check): \"Galaxy Formation by Dissipationless Particles Heavier than Neutrinos\".",
    "link": "https://inspirehep.net/literature?q=j%20Nature%2C299%2C37",
    "unconfirmed": false,
    "verified": false
@@ -1249,7 +1312,8 @@ window.AXION = {
    ],
    "journal": "Zh. Eksp. Teor. Fiz. 67, 3",
    "affiliation": "",
-   "role": "The earlier source on cosmological domain walls.",
+   "role": "Showed that spontaneous breaking of a discrete symmetry creates domain walls whose energy would dominate and spoil cosmology.",
+   "note": "The earlier source on cosmological domain walls. Possible title (from memory, check): \"Cosmological Consequences of a Spontaneous Breakdown of a Discrete Symmetry\".",
    "link": "https://inspirehep.net/literature?q=j%20Zh.Eksp.Teor.Fiz.%2C67%2C3",
    "unconfirmed": false,
    "verified": false
@@ -1267,7 +1331,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 48, 1156",
    "affiliation": "",
-   "role": "Sits with Vilenkin-Everett (PRL 48, 1867) and Lazarides-Shafi (PLB 115, 21). His later review calls the walls a cosmological catastrophe. The first cosmology of the invisible axion is a problem.",
+   "role": "Showed that axion models with several degenerate vacua produce stable domain walls that would dominate the universe.",
+   "note": "Sits with Vilenkin-Everett (PRL 48, 1867) and Lazarides-Shafi (PLB 115, 21). His later review calls the walls a cosmological catastrophe. The first cosmology of the invisible axion is a problem.",
    "link": "https://inspirehep.net/literature?q=t%20%22Of%20Axions%2C%20Domain%20Walls%20and%20the%20Early%20Universe%22",
    "unconfirmed": false,
    "verified": false
@@ -1286,7 +1351,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 48, 1867",
    "affiliation": "",
-   "role": "The string-and-wall paper cited alongside Sikivie.",
+   "role": "Showed that global strings form at Peccei-Quinn breaking and become bounded by domain walls once the axion gets a mass.",
+   "note": "The string-and-wall paper cited alongside Sikivie.",
    "link": "https://inspirehep.net/literature?q=t%20%22Cosmic%20Strings%20and%20Domain%20Walls%20in%20Models%20with%20Goldstone%20and%20Pseudo-Goldstone%20Bosons%22",
    "unconfirmed": false,
    "verified": false
@@ -1305,7 +1371,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 115, 21",
    "affiliation": "",
-   "role": "An early fix for the wall problem.",
+   "role": "Proposed axion models in which the degenerate vacua are identified by a gauge symmetry, removing the domain-wall problem.",
+   "note": "An early fix for the wall problem.",
    "link": "https://inspirehep.net/literature?q=t%20%22Axion%20Models%20with%20No%20Domain%20Wall%20Problem%22",
    "unconfirmed": false,
    "verified": false
@@ -1323,7 +1390,8 @@ window.AXION = {
    ],
    "journal": "Gif-sur-Yvette summer school, 6-10 Sep 1982",
    "affiliation": "",
-   "role": "Lectures given the same week PWW was received.",
+   "role": "Lectured on axion cosmology, including domain walls and the cosmological role of invisible axions (contents to check).",
+   "note": "Lectures given the same week PWW was received.",
    "link": "https://inspirehep.net/literature?q=t%20%22Axions%20in%20Cosmology%22",
    "unconfirmed": false,
    "verified": false
@@ -1343,7 +1411,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 120, 127",
    "affiliation": "Harvard University",
-   "role": "Frames a new cosmological problem: the oscillating axion field's energy exceeds critical density unless f_a is at most 10¹² GeV, and if saturated, axions may be the dark matter. It acknowledges the very similar Abbott-Sikivie result.",
+   "role": "Showed that coherent axion field oscillations overclose the universe unless f_a is at most about 10¹² GeV, so axions could be the dark matter.",
+   "note": "Frames a new cosmological problem: the oscillating axion field's energy exceeds critical density unless f_a is at most 10¹² GeV, and if saturated, axions may be the dark matter. It acknowledges the very similar Abbott-Sikivie result.",
    "link": "https://inspirehep.net/literature?q=t%20%22Cosmology%20of%20the%20Invisible%20Axion%22",
    "unconfirmed": false,
    "verified": false
@@ -1362,7 +1431,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 120, 133",
    "affiliation": "",
-   "role": "An automated summary frames it as overproduction above 10¹² GeV. Read the real abstract for dark matter language.",
+   "role": "Independently derived an upper bound of about 10¹² GeV on the invisible-axion decay constant from the energy in coherent axion oscillations.",
+   "note": "An automated summary frames it as overproduction above 10¹² GeV. Read the real abstract for dark matter language.",
    "link": "https://inspirehep.net/literature?q=t%20%22A%20Cosmological%20Bound%20on%20the%20Invisible%20Axion%22",
    "unconfirmed": false,
    "verified": false
@@ -1381,7 +1451,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 120, 137",
    "affiliation": "",
-   "role": "Cosmology of the weakly coupled axion, a note on the domain-wall fix, and an f_a bound. Of the three, only PWW's abstract mentions dark matter, if a close read confirms it.",
+   "role": "Independently found the cosmological overproduction bound on the Peccei-Quinn scale and discussed the domain-wall problem.",
+   "note": "Cosmology of the weakly coupled axion, a note on the domain-wall fix, and an f_a bound. Of the three, only PWW's abstract mentions dark matter, if a close read confirms it.",
    "link": "https://inspirehep.net/literature?q=t%20%22The%20Not-So-Harmless%20Axion%22",
    "unconfirmed": false,
    "verified": false
@@ -1399,7 +1470,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 28, 1243",
    "affiliation": "",
-   "role": "Cited alongside these papers for the oscillation physics.",
+   "role": "Analyzed coherent scalar-field oscillations in an expanding universe, showing how their energy density redshifts for different potentials.",
+   "note": "Cited alongside these papers for the oscillation physics.",
    "link": "https://inspirehep.net/literature?q=t%20%22Coherent%20Scalar-Field%20Oscillations%20in%20an%20Expanding%20Universe%22",
    "unconfirmed": false,
    "verified": false
@@ -1418,7 +1490,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 50, 925",
    "affiliation": "University of Florida",
-   "role": "Axions can cluster into halos despite their tiny mass, and if halos are mostly axions the PQ scale is at least about 10¹⁰ GeV.",
+   "role": "Argued that cold axions can cluster into galactic halos and that axion halos require a PQ scale of at least about 10¹⁰ GeV.",
+   "note": "Axions can cluster into halos despite their tiny mass, and if halos are mostly axions the PQ scale is at least about 10¹⁰ GeV.",
    "link": "https://inspirehep.net/literature?q=t%20%22Can%20Galactic%20Halos%20Be%20Made%20of%20Axions%3F%22",
    "unconfirmed": false,
    "verified": false
@@ -1437,7 +1510,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 50, 928",
    "affiliation": "",
-   "role": "Axion clumps of about 10⁶ solar masses from domain walls and strings, likely collapsing to black holes, as building blocks of structure.",
+   "role": "Proposed that axion clumps of about 10⁶ solar masses, formed from walls and strings and likely collapsing to black holes, seed structure.",
+   "note": "Axion clumps of about 10⁶ solar masses from domain walls and strings, likely collapsing to black holes, as building blocks of structure.",
    "link": "https://inspirehep.net/literature?q=t%20%22Axions%20and%20the%20Evolution%20of%20Structure%20in%20the%20Universe%22",
    "unconfirmed": false,
    "verified": false
@@ -1457,7 +1531,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 125, 35",
    "affiliation": "",
-   "role": "The structure-formation papers, cited with Steinhardt-Turner.",
+   "role": "Studied structure formation in a universe dominated by cold axions, which behave as cold dark matter.",
+   "note": "The structure-formation papers, cited with Steinhardt-Turner.",
    "link": "https://inspirehep.net/literature?q=t%20%22Formation%20of%20Structure%20in%20an%20Axion-Dominated%20Universe%22",
    "unconfirmed": false,
    "verified": false
@@ -1477,7 +1552,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 126, 178",
    "affiliation": "",
-   "role": "The structure-formation papers, cited with Steinhardt-Turner.",
+   "role": "Studied how axion perturbations from inflation evolve in an axion-dominated universe (details to check).",
+   "note": "The structure-formation papers, cited with Steinhardt-Turner.",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Lett.B%2C126%2C178",
    "unconfirmed": false,
    "verified": false
@@ -1496,7 +1572,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 129, 51",
    "affiliation": "",
-   "role": "The inflation-based rescue paper.",
+   "role": "Argued that late entropy production could dilute relic axions, allowing a Peccei-Quinn scale above the 10¹² GeV bound.",
+   "note": "The inflation-based rescue paper.",
    "link": "https://inspirehep.net/literature?q=t%20%22Saving%20the%20Invisible%20Axion%22",
    "unconfirmed": false,
    "verified": false
@@ -1515,7 +1592,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 51, 2261",
    "affiliation": "",
-   "role": "The GSI positron-line papers, cited in the axion literature as axion-related searches. Krauss wrote a 1986 talk on axions at GSI.",
+   "role": "Reported narrow positron lines in heavy-ion collisions at GSI, later read by some as a light neutral particle.",
+   "note": "The GSI positron-line papers, cited in the axion literature as axion-related searches. Krauss wrote a 1986 talk on axions at GSI.",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.Lett.%2C51%2C2261",
    "unconfirmed": false,
    "verified": false
@@ -1534,7 +1612,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 54, 1761",
    "affiliation": "",
-   "role": "The GSI positron-line papers, cited in the axion literature as axion-related searches. Krauss wrote a 1986 talk on axions at GSI.",
+   "role": "Reported further anomalous narrow positron peaks in heavy-ion collisions at GSI, fueling light-axion speculation.",
+   "note": "The GSI positron-line papers, cited in the axion literature as axion-related searches. Krauss wrote a 1986 talk on axions at GSI.",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.Lett.%2C54%2C1761",
    "unconfirmed": false,
    "verified": false
@@ -1552,7 +1631,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 51, 1415 (erratum Phys. Rev. Lett. 52, 695, 20 Feb 1984)",
    "affiliation": "University of Florida",
-   "role": "Proposes tests using the axion-photon coupling, solar axions, and the cosmological abundance and halo clustering. The erratum replaces Eq. 10, the power into a TM mode of a rectangular cavity. Sikivie recalls teaching electromagnetism and a month at Harvard in summer 1983.",
+   "role": "Proposed detecting halo and solar axions through their conversion to photons in a magnetic field: the haloscope and helioscope.",
+   "note": "Proposes tests using the axion-photon coupling, solar axions, and the cosmological abundance and halo clustering. The erratum replaces Eq. 10, the power into a TM mode of a rectangular cavity. Sikivie recalls teaching electromagnetism and a month at Harvard in summer 1983.",
    "link": "https://inspirehep.net/literature?q=t%20%22Experimental%20Tests%20of%20the%20%22Invisible%22%20Axion%22",
    "unconfirmed": false,
    "verified": false
@@ -1570,7 +1650,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 136, 387",
    "affiliation": "",
-   "role": "The Nelson-Barr alternative to axions. I didn't verify it.",
+   "role": "Proposed spontaneous CP violation arranged so θ̄ vanishes at tree level, a forerunner of Nelson-Barr models.",
+   "note": "The Nelson-Barr alternative to axions. I didn't verify it.",
    "link": "https://inspirehep.net/literature?q=t%20%22Naturally%20Weak%20CP%20Violation%22",
    "unconfirmed": true,
    "verified": false
@@ -1589,7 +1670,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 53, 535",
    "affiliation": "",
-   "role": "Cited as the argument that the vacuum relaxes to a CP-conserving value.",
+   "role": "Proved that in vector-like theories such as QCD the vacuum energy is minimized at θ = 0, underpinning axion relaxation.",
+   "note": "Cited as the argument that the vacuum relaxes to a CP-conserving value.",
    "link": "https://inspirehep.net/literature?q=t%20%22Parity%20Conservation%20in%20Quantum%20Chromodynamics%22",
    "unconfirmed": false,
    "verified": false
@@ -1607,7 +1689,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 30, 272",
    "affiliation": "",
-   "role": "The crowded \"zoo\" of dark matter candidates the axion sat in.",
+   "role": "Proposed that a first-order QCD phase transition could leave stable strange-quark nuggets, a possible dark matter candidate.",
+   "note": "The crowded \"zoo\" of dark matter candidates the axion sat in.",
    "link": "https://inspirehep.net/literature?q=t%20%22Cosmic%20Separation%20of%20Phases%22",
    "unconfirmed": false,
    "verified": false
@@ -1629,7 +1712,8 @@ window.AXION = {
    ],
    "journal": "Nucl. Phys. B 238, 453",
    "affiliation": "",
-   "role": "The crowded \"zoo\" of dark matter candidates the axion sat in.",
+   "role": "Computed relic abundances of stable supersymmetric particles, making the lightest neutralino a natural dark matter candidate.",
+   "note": "The crowded \"zoo\" of dark matter candidates the axion sat in.",
    "link": "https://inspirehep.net/literature?q=t%20%22Supersymmetric%20Relics%20from%20the%20Big%20Bang%22",
    "unconfirmed": false,
    "verified": false
@@ -1650,7 +1734,8 @@ window.AXION = {
    ],
    "journal": "Nature 311, 517",
    "affiliation": "University of California, Santa Cruz",
-   "role": "Its abstract lists axions first among cold dark matter candidates.",
+   "role": "Showed that cold dark matter with scale-invariant fluctuations can account for galaxies and large-scale structure.",
+   "note": "Its abstract lists axions first among cold dark matter candidates.",
    "link": "https://inspirehep.net/literature?q=t%20%22Formation%20of%20Galaxies%20and%20Large-Scale%20Structure%20with%20Cold%20Dark%20Matter%22",
    "unconfirmed": false,
    "verified": false
@@ -1668,7 +1753,8 @@ window.AXION = {
    ],
    "journal": "SLAC-PUB-3373",
    "affiliation": "",
-   "role": "He argues axion halos work because of large phase-space density and no free streaming, contrasts neutrinos, and cites simulations favoring cold over hot dark matter. This is the bridge to cosmologists.",
+   "role": "Reviewed axions in astrophysics and cosmology, arguing that cold axions naturally form galactic halos, unlike neutrinos.",
+   "note": "He argues axion halos work because of large phase-space density and no free streaming, contrasts neutrinos, and cites simulations favoring cold over hot dark matter. This is the bridge to cosmologists.",
    "link": "https://inspirehep.net/literature?q=t%20%22Axions%20in%20Astrophysics%20and%20Cosmology%22",
    "unconfirmed": false,
    "verified": false
@@ -1686,7 +1772,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 52, 1725",
    "affiliation": "",
-   "role": "Axion perturbations during inflation.",
+   "role": "Built an inflation model connected to axion physics, bearing on axion perturbations during inflation (details to check).",
+   "note": "Axion perturbations during inflation.",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.Lett.%2C52%2C1725",
    "unconfirmed": false,
    "verified": false
@@ -1704,7 +1791,8 @@ window.AXION = {
    ],
    "journal": "Two papers, 1984 and 1985 (refs not given)",
    "affiliation": "",
-   "role": "Axion perturbations during inflation.",
+   "role": "Examined axion field fluctuations generated during inflation and their cosmological consequences (references to check).",
+   "note": "Axion perturbations during inflation.",
    "link": "https://inspirehep.net/literature?q=a%20A.%20Linde%20and%20date%201984",
    "unconfirmed": false,
    "verified": false
@@ -1723,7 +1811,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 32, 3178",
    "affiliation": "",
-   "role": "Axion perturbations during inflation.",
+   "role": "Showed that axion fluctuations during inflation produce isocurvature density perturbations, constraining the inflationary scale.",
+   "note": "Axion perturbations during inflation. Possible title (from memory, check): \"Isothermal Density Perturbations in an Axion-Dominated Inflationary Universe\".",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.D%2C32%2C3178",
    "unconfirmed": false,
    "verified": false
@@ -1742,7 +1831,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 30, 2295",
    "affiliation": "",
-   "role": "The start of WIMP direct detection, in the haloscope's window.",
+   "role": "Proposed detecting neutrinos through coherent neutral-current scattering off nuclei, the basis for later dark matter detectors.",
+   "note": "The start of WIMP direct detection, in the haloscope's window. Possible title (from memory, check): \"Principles and Applications of a Neutral-Current Detector for Neutrino Physics and Astronomy\".",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.D%2C30%2C2295",
    "unconfirmed": false,
    "verified": false
@@ -1761,7 +1851,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 31, 3059",
    "affiliation": "",
-   "role": "The start of WIMP direct detection, in the haloscope's window.",
+   "role": "Adapted coherent-scattering detectors to dark matter, proposing direct detection of halo particles by nuclear recoils.",
+   "note": "The start of WIMP direct detection, in the haloscope's window.",
    "link": "https://inspirehep.net/literature?q=t%20%22Detectability%20of%20Certain%20Dark-Matter%20Candidates%22",
    "unconfirmed": false,
    "verified": false
@@ -1782,7 +1873,8 @@ window.AXION = {
    ],
    "journal": "Astrophys. J. 292, 371",
    "affiliation": "",
-   "role": "Davis's simulations of neutrino-dominated clustering gave the wrong answer.",
+   "role": "Ran N-body simulations of cold dark matter universes, finding clustering consistent with observations given biased galaxy formation.",
+   "note": "Davis's simulations of neutrino-dominated clustering gave the wrong answer.",
    "link": "https://inspirehep.net/literature?q=t%20%22The%20Evolution%20of%20Large-Scale%20Structure%20in%20a%20Universe%20Dominated%20by%20Cold%20Dark%20Matter%22",
    "unconfirmed": false,
    "verified": false
@@ -1801,7 +1893,8 @@ window.AXION = {
    ],
    "journal": "Nucl. Phys. B 253, 375",
    "affiliation": "",
-   "role": "Where \"WIMP\" got its name.",
+   "role": "Derived cosmological constraints on weakly interacting massive particles, the paper credited with coining the term WIMP.",
+   "note": "Where \"WIMP\" got its name.",
    "link": "https://inspirehep.net/literature?q=t%20%22Cosmological%20Constraints%20on%20the%20Properties%20of%20Weakly%20Interacting%20Massive%20Particles%22",
    "unconfirmed": false,
    "verified": false
@@ -1819,7 +1912,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 32, 2988 (erratum Phys. Rev. D 36, 974, 1987)",
    "affiliation": "University of Florida",
-   "role": "Has an erratum, PRD 36, 974 (1987).",
+   "role": "Computed expected signal rates for haloscope and helioscope searches for invisible axions.",
+   "note": "Has an erratum, PRD 36, 974 (1987).",
    "link": "https://inspirehep.net/literature?q=t%20%22Detection%20Rates%20for%20%22Invisible%22-Axion%20Searches%22",
    "unconfirmed": false,
    "verified": false
@@ -1837,7 +1931,8 @@ window.AXION = {
    ],
    "journal": "Nucl. Phys. B 260, 215",
    "affiliation": "",
-   "role": "The coupling-theory references.",
+   "role": "Built axion models with suppressed axion-electron couplings, relaxing stellar bounds and opening a window to heavier axions.",
+   "note": "The coupling-theory references.",
    "link": "https://inspirehep.net/literature?q=t%20%22Opening%20the%20Axion%20Window%22",
    "unconfirmed": false,
    "verified": false
@@ -1855,7 +1950,8 @@ window.AXION = {
    ],
    "journal": "Nucl. Phys. B 260, 689",
    "affiliation": "",
-   "role": "The coupling-theory references.",
+   "role": "Computed axion couplings to photons, electrons and nucleons in general invisible-axion models.",
+   "note": "The coupling-theory references.",
    "link": "https://inspirehep.net/literature?q=t%20%22Axion%20Couplings%20to%20Matter%22",
    "unconfirmed": false,
    "verified": false
@@ -1875,7 +1971,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 169, 73",
    "affiliation": "",
-   "role": "The coupling-theory references.",
+   "role": "Developed a chiral effective Lagrangian for low-energy axion couplings to hadrons and photons.",
+   "note": "The coupling-theory references.",
    "link": "https://inspirehep.net/literature?q=t%20%22Manifesting%20the%20Invisible%20Axion%20at%20Low%20Energies%22",
    "unconfirmed": false,
    "verified": false
@@ -1894,7 +1991,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 32, 831",
    "affiliation": "",
-   "role": "Damping of coherent axion oscillations.",
+   "role": "Examined whether coherent cosmic axion oscillations are damped (details to check).",
+   "note": "Damping of coherent axion oscillations.",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.D%2C32%2C831",
    "unconfirmed": false,
    "verified": false
@@ -1912,7 +2010,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 32, 843",
    "affiliation": "",
-   "role": "Damping of coherent axion oscillations.",
+   "role": "Examined whether coherent cosmic axion oscillations are damped (details to check).",
+   "note": "Damping of coherent axion oscillations.",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.D%2C32%2C843",
    "unconfirmed": false,
    "verified": false
@@ -1933,7 +2032,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 55, 1797",
    "affiliation": "",
-   "role": "Power rates and signal temperatures for axion-photon conversion in cavities using DFS-normalized couplings, emphasizing the halo line shape.",
+   "role": "Computed power and signal temperatures for halo-axion conversion in microwave cavities, emphasizing the halo line shape.",
+   "note": "Power rates and signal temperatures for axion-photon conversion in cavities using DFS-normalized couplings, emphasizing the halo line shape.",
    "link": "https://inspirehep.net/literature?q=t%20%22Calculations%20for%20Cosmic%20Axion%20Detection%22",
    "unconfirmed": false,
    "verified": false
@@ -1951,7 +2051,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 32, 3172",
    "affiliation": "",
-   "role": "Shows global-string loops decay too quickly to seed galaxies.",
+   "role": "Showed that global strings radiate Goldstone bosons so efficiently that their loops decay too fast to seed galaxies.",
+   "note": "Shows global-string loops decay too quickly to seed galaxies.",
    "link": "https://inspirehep.net/literature?q=t%20%22Goldstone%20Bosons%20in%20String%20Models%20of%20Galaxy%20Formation%22",
    "unconfirmed": false,
    "verified": false
@@ -1969,7 +2070,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 180, 225",
    "affiliation": "",
-   "role": "The axion-from-strings paper. Followed by Harari-Sikivie, PLB 195, 361 (1987).",
+   "role": "Argued that axion radiation from global strings produces more relic axions than misalignment, tightening the axion mass bound.",
+   "note": "The axion-from-strings paper. Followed by Harari-Sikivie, PLB 195, 361 (1987).",
    "link": "https://inspirehep.net/literature?q=t%20%22Cosmic%20Axions%20from%20Cosmic%20Strings%22",
    "unconfirmed": false,
    "verified": false
@@ -1987,7 +2089,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 33, 889",
    "affiliation": "",
-   "role": "A standard reference for the axion mass density.",
+   "role": "Recomputed the cosmic relic density of misalignment axions and estimated the local galactic axion density for detection.",
+   "note": "A standard reference for the axion mass density.",
    "link": "https://inspirehep.net/literature?q=t%20%22Cosmic%20and%20Local%20Mass%20Density%20of%20%22Invisible%22%20Axions%22",
    "unconfirmed": false,
    "verified": false
@@ -2005,7 +2108,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 33, 897",
    "affiliation": "",
-   "role": "Revises stellar bounds.",
+   "role": "Showed that plasma screening reduces Primakoff axion emission in stars, weakening some astrophysical axion bounds.",
+   "note": "Revises stellar bounds.",
    "link": "https://inspirehep.net/literature?q=t%20%22Astrophysical%20Axion%20Bounds%20Diminished%20by%20Screening%20Effects%22",
    "unconfirmed": false,
    "verified": false
@@ -2025,7 +2129,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 33, 3495",
    "affiliation": "",
-   "role": "The first WIMP direct-detection experiments.",
+   "role": "Proposed an annual modulation signature in dark matter direct detection due to the Earth's orbital motion.",
+   "note": "The first WIMP direct-detection experiments.",
    "link": "https://inspirehep.net/literature?q=t%20%22Detecting%20Cold%20Dark-Matter%20Candidates%22",
    "unconfirmed": false,
    "verified": false
@@ -2044,7 +2149,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 195, 603",
    "affiliation": "",
-   "role": "The first WIMP direct-detection experiments.",
+   "role": "Used an ultralow-background germanium detector to set early direct-detection limits on halo dark matter particles.",
+   "note": "The first WIMP direct-detection experiments. Possible title (from memory, check): \"Limits on Cold Dark Matter Candidates from an Ultralow Background Germanium Spectrometer\".",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Lett.B%2C195%2C603",
    "unconfirmed": false,
    "verified": false
@@ -2064,7 +2170,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 175, 359",
    "affiliation": "",
-   "role": "Light-boson detection references cited in the RBF preprint.",
+   "role": "Showed that nearly massless spin-zero particles would alter light propagation in a magnetic field, inducing dichroism and birefringence.",
+   "note": "Light-boson detection references cited in the RBF preprint. Possible title (from memory, check): \"Effects of Nearly Massless, Spin-Zero Particles on Light Propagation in a Magnetic Field\".",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Lett.B%2C175%2C359",
    "unconfirmed": false,
    "verified": false
@@ -2083,7 +2190,8 @@ window.AXION = {
    ],
    "journal": "Reference not given",
    "affiliation": "",
-   "role": "Light-boson detection references cited in the RBF preprint.",
+   "role": "Showed that axion-like particles mediate new spin-dependent macroscopic forces and proposed ways to search for them.",
+   "note": "Light-boson detection references cited in the RBF preprint.",
    "link": "https://inspirehep.net/literature?q=t%20%22New%20Macroscopic%20Forces%3F%22",
    "unconfirmed": true,
    "verified": false
@@ -2103,7 +2211,8 @@ window.AXION = {
    ],
    "journal": "Reference not given",
    "affiliation": "",
-   "role": "Builds a variant axion. The weak-scale axion wasn't cleanly dead by 1981.",
+   "role": "Built a variant weak-scale axion with flavor-dependent couplings to evade earlier limits (reference to check).",
+   "note": "Builds a variant axion. The weak-scale axion wasn't cleanly dead by 1981.",
    "link": "https://inspirehep.net/literature?q=a%20R.%20D.%20Peccei%20and%20date%201986",
    "unconfirmed": false,
    "verified": false
@@ -2122,7 +2231,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 173, 189",
    "affiliation": "",
-   "role": "Builds a variant axion. The weak-scale axion wasn't cleanly dead by 1981.",
+   "role": "Built a variant weak-scale axion model to evade earlier limits (details to check).",
+   "note": "Builds a variant axion. The weak-scale axion wasn't cleanly dead by 1981.",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Lett.B%2C173%2C189",
    "unconfirmed": false,
    "verified": false
@@ -2141,7 +2251,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 56 (1986)",
    "affiliation": "",
-   "role": "Kaon-decay limit. The weak-scale axion wasn't cleanly dead by 1981.",
+   "role": "Set a kaon-decay limit that constrained variant weak-scale axions (details to check).",
+   "note": "Kaon-decay limit. The weak-scale axion wasn't cleanly dead by 1981.",
    "link": "https://inspirehep.net/literature?q=a%20G.%20Mageras%20and%20date%201986",
    "unconfirmed": false,
    "verified": false
@@ -2160,7 +2271,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 56 (1986)",
    "affiliation": "",
-   "role": "Kaon-decay limit. The weak-scale axion wasn't cleanly dead by 1981.",
+   "role": "Set a kaon-decay limit that constrained variant weak-scale axions (details to check).",
+   "note": "Kaon-decay limit. The weak-scale axion wasn't cleanly dead by 1981.",
    "link": "https://inspirehep.net/literature?q=a%20P.%20Bowcock%20and%20date%201986",
    "unconfirmed": false,
    "verified": false
@@ -2179,7 +2291,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 57, 178",
    "affiliation": "",
-   "role": "Nuclear-decay limit. The weak-scale axion wasn't cleanly dead by 1981.",
+   "role": "Set a nuclear-decay limit on short-lived light neutral particles, constraining variant axions (details to check).",
+   "note": "Nuclear-decay limit. The weak-scale axion wasn't cleanly dead by 1981.",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.Lett.%2C57%2C178",
    "unconfirmed": false,
    "verified": false
@@ -2198,7 +2311,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 57, 2105",
    "affiliation": "",
-   "role": "Nuclear-decay limit. The weak-scale axion wasn't cleanly dead by 1981.",
+   "role": "Set a nuclear-decay limit on short-lived light neutral particles, constraining variant axions (details to check).",
+   "note": "Nuclear-decay limit. The weak-scale axion wasn't cleanly dead by 1981.",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.Lett.%2C57%2C2105",
    "unconfirmed": false,
    "verified": false
@@ -2217,7 +2331,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 59, 755",
    "affiliation": "",
-   "role": "An electron beam-dump search (SLAC). Gemini wrongly credited this result to Donnelly et al. The weak-scale axion wasn't cleanly dead by 1981.",
+   "role": "Searched for short-lived axions in an electron beam-dump experiment at SLAC, constraining variant axion models.",
+   "note": "An electron beam-dump search (SLAC). Gemini wrongly credited this result to Donnelly et al. The weak-scale axion wasn't cleanly dead by 1981.",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.Lett.%2C59%2C755",
    "unconfirmed": false,
    "verified": false
@@ -2236,7 +2351,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 202, 560 (1988)",
    "affiliation": "",
-   "role": "The weak-scale axion wasn't cleanly dead by 1981.",
+   "role": "Asked whether any weak-interaction-scale axion model survives the 1986-87 limits (details to check).",
+   "note": "The weak-scale axion wasn't cleanly dead by 1981.",
    "link": "https://inspirehep.net/literature?q=t%20%22A%20Viable%20Weak%20Interaction%20Axion%3F%22",
    "unconfirmed": false,
    "verified": false
@@ -2255,7 +2371,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 36, 2211",
    "affiliation": "",
-   "role": "Stellar bounds, and SN1987A arrives the same year.",
+   "role": "Used stellar evolution in red giants and horizontal-branch stars to bound hadronic axion couplings.",
+   "note": "Stellar bounds, and SN1987A arrives the same year.",
    "link": "https://inspirehep.net/literature?q=t%20%22Bounds%20on%20Hadronic%20Axions%20from%20Stellar%20Evolution%22",
    "unconfirmed": false,
    "verified": false
@@ -2275,7 +2392,8 @@ window.AXION = {
    ],
    "journal": "Nucl. Phys. B 279, 401",
    "affiliation": "",
-   "role": "Cited in the review literature.",
+   "role": "Analyzed experimental constraints on variant axion models, finding little room left for a weak-scale axion.",
+   "note": "Cited in the review literature.",
    "link": "https://inspirehep.net/literature?q=t%20%22Constraints%20on%20Variant%20Axion%20Models%22",
    "unconfirmed": false,
    "verified": false
@@ -2293,7 +2411,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 58, 1799",
    "affiliation": "",
-   "role": "Listed in his selected publications.",
+   "role": "Worked out two physical consequences of axion electrodynamics, where an axion field couples to E·B.",
+   "note": "Listed in his selected publications.",
    "link": "https://inspirehep.net/literature?q=t%20%22Two%20Applications%20of%20Axion%20Electrodynamics%22",
    "unconfirmed": false,
    "verified": false
@@ -2311,7 +2430,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rep. 150, 1",
    "affiliation": "",
-   "role": "A standard review reference of the period.",
+   "role": "Reviewed light pseudoscalars, especially axions, across particle physics, astrophysics and cosmology.",
+   "note": "A standard review reference of the period.",
    "link": "https://inspirehep.net/literature?q=t%20%22Light%20Pseudoscalars%2C%20Particle%20Physics%20and%20Cosmology%22",
    "unconfirmed": false,
    "verified": false
@@ -2330,7 +2450,8 @@ window.AXION = {
    ],
    "journal": "FERMILAB-Conf-87/65-E (E-805/BNL)",
    "affiliation": "",
-   "role": "Presented by F. A. Nezrick on 16-18 March 1987 at Telemark IV.",
+   "role": "Presented the Rochester-Brookhaven-Fermilab cavity haloscope search at Telemark IV (contents to check).",
+   "note": "Presented by F. A. Nezrick on 16-18 March 1987 at Telemark IV.",
    "link": "https://inspirehep.net/literature?q=a%20F.%20A.%20Nezrick%20and%20date%201987",
    "unconfirmed": false,
    "verified": false
@@ -2357,7 +2478,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 59, 839",
    "affiliation": "",
-   "role": "Preliminary results from a search over 1.09-1.22 GHz. The limit was 1.4×10⁻⁴¹ against a prediction of 3.9×10⁻⁴⁴, so by my arithmetic about 360× short. A later review puts the setup at 10²-10³ from QCD-axion models, with noise of about 16 K.",
+   "role": "Reported the first cavity-haloscope limits on cosmic axions, for masses near 4.5 to 5.0 μeV, still well above model predictions.",
+   "note": "Preliminary results from a search over 1.09-1.22 GHz. The limit was 1.4×10⁻⁴¹ against a prediction of 3.9×10⁻⁴⁴, so by my arithmetic about 360× short. A later review puts the setup at 10²-10³ from QCD-axion models, with noise of about 16 K.",
    "link": "https://inspirehep.net/literature?q=t%20%22Limits%20on%20the%20Abundance%20and%20Coupling%20of%20Cosmic%20Axions%20at%204.5%20%3C%20m_a%20%3C%205.0%20%CE%BCeV%22",
    "unconfirmed": false,
    "verified": false
@@ -2376,7 +2498,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 40, 3153",
    "affiliation": "",
-   "role": "The full RBF account.",
+   "role": "Gave the full Rochester-Brookhaven-Fermilab haloscope results, limiting cosmic axions and other weakly coupled light particles.",
+   "note": "The full RBF account.",
    "link": "https://inspirehep.net/literature?q=t%20%22Results%20of%20a%20Laboratory%20Search%20for%20Cosmic%20Axions%20and%20Other%20Weakly%20Coupled%20Light%20Particles%22",
    "unconfirmed": false,
    "verified": false
@@ -2394,7 +2517,8 @@ window.AXION = {
    ],
    "journal": "Workshop at BNL, 13-14 Apr 1989",
    "affiliation": "",
-   "role": "Described as the watershed that formed an R&D collaboration.",
+   "role": "Brookhaven workshop that brought haloscope groups together and led to a joint R&D collaboration (details to check).",
+   "note": "Described as the watershed that formed an R&D collaboration.",
    "link": "https://inspirehep.net/literature?q=a%20A.%20C.%20Melissinos%20and%20date%201989",
    "unconfirmed": false,
    "verified": false
@@ -2415,7 +2539,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 42, 1297",
    "affiliation": "",
-   "role": "The Florida pilot limits were about 100× above model predictions.",
+   "role": "Reported University of Florida cavity-haloscope limits, roughly 100 times above axion model predictions.",
+   "note": "The Florida pilot limits were about 100× above model predictions.",
    "link": "https://inspirehep.net/literature?q=t%20%22Results%20from%20a%20Search%20for%20Cosmic%20Axions%22",
    "unconfirmed": false,
    "verified": false
@@ -2433,7 +2558,8 @@ window.AXION = {
    ],
    "journal": "Reference not given",
    "affiliation": "",
-   "role": "Belongs with the Florida pilot results.",
+   "role": "Showed that the Earth's motion produces daily and annual modulations of the haloscope signal (reference to check).",
+   "note": "Belongs with the Florida pilot results.",
    "link": "https://inspirehep.net/literature?q=t%20%22Periodic%20Signatures%20for%20the%20Detection%20of%20Cosmic%20Axions%22",
    "unconfirmed": false,
    "verified": false
@@ -2452,7 +2578,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 60, 1793",
    "affiliation": "",
-   "role": "SN1987A bounds.",
+   "role": "Bounded axion emission using the duration of the SN1987A neutrino burst, excluding a range of axion masses.",
+   "note": "SN1987A bounds.",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.Lett.%2C60%2C1793",
    "unconfirmed": false,
    "verified": false
@@ -2470,7 +2597,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 60, 1797",
    "affiliation": "",
-   "role": "SN1987A bounds.",
+   "role": "Independently used SN1987A cooling to bound the axion mass.",
+   "note": "SN1987A bounds.",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.Lett.%2C60%2C1797",
    "unconfirmed": false,
    "verified": false
@@ -2489,7 +2617,8 @@ window.AXION = {
    ],
    "journal": "Reference not given",
    "affiliation": "",
-   "role": "SN1987A bounds, after Raffelt-Seckel and Turner.",
+   "role": "Used supernova models to bound axion emission from SN1987A (reference to check).",
+   "note": "SN1987A bounds, after Raffelt-Seckel and Turner.",
    "link": "https://inspirehep.net/literature?q=a%20R.%20Mayle%20and%20date%201988",
    "unconfirmed": false,
    "verified": false
@@ -2509,7 +2638,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 39, 1020",
    "affiliation": "",
-   "role": "SN1987A bounds.",
+   "role": "Bounded axion couplings with detailed SN1987A cooling models, including the regime where axions are trapped.",
+   "note": "SN1987A bounds.",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.D%2C39%2C1020",
    "unconfirmed": false,
    "verified": false
@@ -2530,7 +2660,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 226, 357",
    "affiliation": "",
-   "role": "An early non-cavity haloscope idea.",
+   "role": "Proposed detecting dark matter axions through their coupling to electron spins, converting axions into magnons in a magnetized material.",
+   "note": "An early non-cavity haloscope idea.",
    "link": "https://inspirehep.net/literature?q=t%20%22Axion%20to%20Magnon%20Conversion%22",
    "unconfirmed": false,
    "verified": false
@@ -2549,7 +2680,8 @@ window.AXION = {
    ],
    "journal": "JHEP 06, 051",
    "affiliation": "",
-   "role": "Cited as showing axions arise generically in string theory.",
+   "role": "Surveyed how axions arise in string theory, finding typically large decay constants, and assessed QCD axion candidates.",
+   "note": "Cited as showing axions arise generically in string theory.",
    "link": "https://inspirehep.net/literature?q=t%20%22Axions%20in%20String%20Theory%22",
    "unconfirmed": false,
    "verified": false
@@ -2570,7 +2702,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 73, 023505",
    "affiliation": "",
-   "role": "Both are in the later axion-cosmology reference lists.",
+   "role": "Studied how dimensionless constants and the dark matter density could be anthropically selected, including axion dark matter.",
+   "note": "Both are in the later axion-cosmology reference lists.",
    "link": "https://inspirehep.net/literature?q=t%20%22Dimensionless%20Constants%2C%20Cosmology%2C%20and%20Other%20Dark%20Matters%22",
    "unconfirmed": false,
    "verified": false
@@ -2590,7 +2723,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 78, 083507",
    "affiliation": "",
-   "role": "Both are in the later axion-cosmology reference lists.",
+   "role": "Showed how axion dark matter and isocurvature limits tie the axion decay constant to the energy scale of inflation.",
+   "note": "Both are in the later axion-cosmology reference lists.",
    "link": "https://inspirehep.net/literature?q=t%20%22Axion%20Cosmology%20and%20the%20Energy%20Scale%20of%20Inflation%22",
    "unconfirmed": false,
    "verified": false
@@ -2609,7 +2743,8 @@ window.AXION = {
    ],
    "journal": "Astrophys. J. 648, L109",
    "affiliation": "University of Arizona",
-   "role": "Bullet Cluster. Your hypothesis. It supports dark matter in general, so it should lift every candidate's papers.",
+   "role": "Used weak lensing of the Bullet Cluster to show its mass is offset from its gas, direct evidence for dark matter.",
+   "note": "Bullet Cluster. Your hypothesis. It supports dark matter in general, so it should lift every candidate's papers.",
    "link": "https://inspirehep.net/literature?q=t%20%22A%20Direct%20Empirical%20Proof%20of%20the%20Existence%20of%20Dark%20Matter%22",
    "unconfirmed": true,
    "verified": false
@@ -2629,7 +2764,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 76, 023001",
    "affiliation": "",
-   "role": "Photon-ALP mixing in TeV gamma-ray propagation. I didn't verify these.",
+   "role": "Studied how photon-ALP mixing in magnetic fields would leave signatures in TeV gamma-ray spectra.",
+   "note": "Photon-ALP mixing in TeV gamma-ray propagation. I didn't verify these.",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.D%2C76%2C023001",
    "unconfirmed": true,
    "verified": false
@@ -2649,7 +2785,8 @@ window.AXION = {
    ],
    "journal": "Phys. Lett. B 659, 847",
    "affiliation": "",
-   "role": "Photon-ALP mixing in TeV gamma-ray propagation. I didn't verify these.",
+   "role": "Proposed that photon-ALP oscillations could reduce absorption of TeV gamma rays by extragalactic background light.",
+   "note": "Photon-ALP mixing in TeV gamma-ray propagation. I didn't verify these.",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Lett.B%2C659%2C847",
    "unconfirmed": true,
    "verified": false
@@ -2668,7 +2805,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 103, 111301",
    "affiliation": "",
-   "role": "Sikivie says he and Yang found that cold dark matter axions form a BEC.",
+   "role": "Argued that dark matter axions thermalize through gravitational self-interaction and form a Bose-Einstein condensate.",
+   "note": "Sikivie says he and Yang found that cold dark matter axions form a BEC.",
    "link": "https://inspirehep.net/literature?q=t%20%22Bose-Einstein%20Condensation%20of%20Dark%20Matter%20Axions%22",
    "unconfirmed": false,
    "verified": false
@@ -2690,7 +2828,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 81, 123530",
    "affiliation": "",
-   "role": "Cited as the origin of the axiverse.",
+   "role": "Proposed that string theory yields many light axions spread over many decades of mass, the axiverse, with observable signatures.",
+   "note": "Cited as the origin of the axiverse.",
    "link": "https://inspirehep.net/literature?q=t%20%22String%20Axiverse%22",
    "unconfirmed": false,
    "verified": false
@@ -2709,7 +2848,8 @@ window.AXION = {
    ],
    "journal": "Annu. Rev. Nucl. Part. Sci. 60, 405",
    "affiliation": "",
-   "role": "The review behind the WISP and ALP framing.",
+   "role": "Reviewed very weakly interacting slim particles (WISPs), including axions, ALPs and hidden photons, and the searches for them.",
+   "note": "The review behind the WISP and ALP framing.",
    "link": "https://inspirehep.net/literature?q=t%20%22The%20Low-Energy%20Frontier%20of%20Particle%20Physics%22",
    "unconfirmed": false,
    "verified": false
@@ -2728,7 +2868,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 104, 041301 (ADMX)",
    "affiliation": "",
-   "role": "The SQUID-amplifier result.",
+   "role": "Reported ADMX haloscope limits using SQUID amplifiers, excluding KSVZ axion dark matter over a narrow mass range.",
+   "note": "The SQUID-amplifier result.",
    "link": "https://inspirehep.net/literature?q=t%20%22SQUID-Based%20Microwave%20Cavity%20Search%20for%20Dark-Matter%20Axions%22",
    "unconfirmed": false,
    "verified": false
@@ -2747,7 +2888,8 @@ window.AXION = {
    ],
    "journal": "Rev. Mod. Phys. 82, 557",
    "affiliation": "",
-   "role": "Standard review.",
+   "role": "Reviewed the strong CP problem, axion models, and astrophysical, cosmological and laboratory axion constraints.",
+   "note": "Standard review.",
    "link": "https://inspirehep.net/literature?q=t%20%22Axions%20and%20the%20Strong%20CP%20Problem%22",
    "unconfirmed": false,
    "verified": false
@@ -2766,7 +2908,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 83, 044026",
    "affiliation": "",
-   "role": "Black-hole superradiance as an axion probe.",
+   "role": "Showed that black-hole superradiance builds axion clouds that spin down black holes, probing string axions.",
+   "note": "Black-hole superradiance as an axion probe.",
    "link": "https://inspirehep.net/literature?q=t%20%22Exploring%20the%20String%20Axiverse%20with%20Precision%20Black%20Hole%20Physics%22",
    "unconfirmed": false,
    "verified": false
@@ -2785,7 +2928,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 84, 055013",
    "affiliation": "",
-   "role": "",
+   "role": "Proposed detecting axion dark matter through the oscillating electric dipole moments it induces in cold molecules.",
+   "note": "",
    "link": "https://inspirehep.net/literature?q=t%20%22Axion%20Dark%20Matter%20Detection%20with%20Cold%20Molecules%22",
    "unconfirmed": true,
    "verified": false
@@ -2804,7 +2948,8 @@ window.AXION = {
    ],
    "journal": "JCAP 06, 013",
    "affiliation": "",
-   "role": "The IAXO design paper.",
+   "role": "Laid out the design of IAXO, a next-generation axion helioscope with a large toroidal magnet and X-ray optics.",
+   "note": "The IAXO design paper.",
    "link": "https://inspirehep.net/literature?q=t%20%22Towards%20a%20New%20Generation%20Axion%20Helioscope%22",
    "unconfirmed": false,
    "verified": false
@@ -2824,7 +2969,8 @@ window.AXION = {
    ],
    "journal": "JHEP 10, 146",
    "affiliation": "",
-   "role": "Cited in the axiverse chain.",
+   "role": "Studied axion spectra and phenomenology in type IIB string compactifications.",
+   "note": "Cited in the axiverse chain.",
    "link": "https://inspirehep.net/literature?q=t%20%22The%20Type%20IIB%20String%20Axiverse%20and%20Its%20Low-Energy%20Phenomenology%22",
    "unconfirmed": false,
    "verified": false
@@ -2843,7 +2989,8 @@ window.AXION = {
    ],
    "journal": "ATLAS and CMS discovery papers (refs not given)",
    "affiliation": "",
-   "role": "The Higgs as an elementary-scalar existence proof.",
+   "role": "Discovered a Higgs boson near 125 GeV, the first observed elementary scalar particle.",
+   "note": "The Higgs as an elementary-scalar existence proof.",
    "link": "https://inspirehep.net/literature?q=t%20Higgs%20and%20date%202012",
    "unconfirmed": true,
    "verified": false
@@ -2862,7 +3009,8 @@ window.AXION = {
    ],
    "journal": "Planck Collaboration (journal ref not given)",
    "affiliation": "",
-   "role": "Bounds on CDM isocurvature of the axion type: 3.9% at 95% CL.",
+   "role": "Constrained inflation with Planck 2013 data, limiting axion-type CDM isocurvature to 3.9% at 95% CL.",
+   "note": "Bounds on CDM isocurvature of the axion type: 3.9% at 95% CL.",
    "link": "https://inspirehep.net/literature?q=t%20%22Planck%202013%20Results.%20XXII.%20Constraints%20on%20Inflation%22",
    "unconfirmed": false,
    "verified": false
@@ -2881,7 +3029,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 88, 035023",
    "affiliation": "",
-   "role": "",
+   "role": "Proposed new observables for axion dark matter, such as oscillating nucleon EDMs and spin precession, accessible to NMR methods.",
+   "note": "",
    "link": "https://inspirehep.net/literature?q=t%20%22New%20Observables%20for%20Direct%20Detection%20of%20Axion%20Dark%20Matter%22",
    "unconfirmed": true,
    "verified": false
@@ -2903,7 +3052,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. X 4, 021030",
    "affiliation": "",
-   "role": "CASPEr was already being cited alongside a 2014 model unifying inflation and dark matter.",
+   "role": "Proposed CASPEr, an NMR experiment to detect nuclear spin precession induced by axion dark matter.",
+   "note": "CASPEr was already being cited alongside a 2014 model unifying inflation and dark matter.",
    "link": "https://inspirehep.net/literature?q=t%20%22Proposal%20for%20a%20Cosmic%20Axion%20Spin%20Precession%20Experiment%20%28CASPEr%29%22",
    "unconfirmed": false,
    "verified": false
@@ -2922,7 +3072,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 113, 161801",
    "affiliation": "",
-   "role": "Cited in the CASPEr-related literature.",
+   "role": "Proposed using NMR to detect axion-mediated monopole-dipole forces between a source mass and polarized nuclear spins.",
+   "note": "Cited in the CASPEr-related literature.",
    "link": "https://inspirehep.net/literature?q=t%20%22Resonantly%20Detecting%20Axion-Mediated%20Forces%20with%20Nuclear%20Magnetic%20Resonance%22",
    "unconfirmed": false,
    "verified": false
@@ -2941,7 +3092,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 113, 191302",
    "affiliation": "",
-   "role": "The source of the modern horizontal-branch bound (g_aγγ ≲ 0.66×10⁻¹⁰ GeV⁻¹, which Gemini misattributed to Raffelt-Dearborn 1987).",
+   "role": "Used horizontal-branch star counts in globular clusters to bound the axion-photon coupling, g_aγγ ≲ 0.66×10⁻¹⁰ GeV⁻¹.",
+   "note": "The source of the modern horizontal-branch bound (g_aγγ ≲ 0.66×10⁻¹⁰ GeV⁻¹, which Gemini misattributed to Raffelt-Dearborn 1987).",
    "link": "https://inspirehep.net/literature?q=t%20%22Revisiting%20the%20Bound%20on%20Axion-Photon%20Coupling%20from%20Globular%20Clusters%22",
    "unconfirmed": false,
    "verified": false
@@ -2961,7 +3113,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 91, 084011",
    "affiliation": "",
-   "role": "Black holes as axion probes.",
+   "role": "Showed how black-hole superradiance and its gravitational-wave signals could discover or exclude the QCD axion.",
+   "note": "Black holes as axion probes.",
    "link": "https://inspirehep.net/literature?q=t%20%22Discovering%20the%20QCD%20Axion%20with%20Black%20Holes%20and%20Gravitational%20Waves%22",
    "unconfirmed": false,
    "verified": false
@@ -2981,7 +3134,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 115, 221801",
    "affiliation": "",
-   "role": "The relaxion was proposed as a new solution to the hierarchy problem.",
+   "role": "Proposed the relaxion, an axion-like field whose cosmological evolution relaxes the Higgs mass, addressing the hierarchy problem.",
+   "note": "The relaxion was proposed as a new solution to the hierarchy problem.",
    "link": "https://inspirehep.net/literature?q=t%20%22Cosmological%20Relaxation%20of%20the%20Electroweak%20Scale%22",
    "unconfirmed": true,
    "verified": false
@@ -3003,7 +3157,8 @@ window.AXION = {
    ],
    "journal": "Annu. Rev. Nucl. Part. Sci. 65",
    "affiliation": "",
-   "role": "String axions with nanoeV masses motivate an NMR-based search.",
+   "role": "Reviewed experimental searches for axions and ALPs, from haloscopes and helioscopes to light-shining-through-wall and newer techniques.",
+   "note": "String axions with nanoeV masses motivate an NMR-based search.",
    "link": "https://inspirehep.net/literature?q=t%20%22Experimental%20Searches%20for%20the%20Axion%20and%20Axion-Like%20Particles%22",
    "unconfirmed": false,
    "verified": false
@@ -3021,7 +3176,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rep. 643, 1",
    "affiliation": "",
-   "role": "",
+   "role": "Reviewed axion cosmology, from production mechanisms and dark matter to ultralight axions and observational constraints.",
+   "note": "",
    "link": "https://inspirehep.net/literature?q=t%20%22Axion%20Cosmology%22",
    "unconfirmed": true,
    "verified": false
@@ -3040,7 +3196,8 @@ window.AXION = {
    ],
    "journal": "Nature 539, 69",
    "affiliation": "",
-   "role": "Lattice QCD calculation of the axion mass.",
+   "role": "Computed the QCD topological susceptibility at high temperature on the lattice and used it to predict the dark matter axion mass.",
+   "note": "Lattice QCD calculation of the axion mass.",
    "link": "https://inspirehep.net/literature?q=t%20%22Calculation%20of%20the%20Axion%20Mass%20Based%20on%20High-Temperature%20Lattice%20Quantum%20Chromodynamics%22",
    "unconfirmed": false,
    "verified": false
@@ -3061,7 +3218,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 95, 043541",
    "affiliation": "",
-   "role": "Cited as reviving ultralight-boson dark matter.",
+   "role": "Made the case for ultralight boson (fuzzy) dark matter and worked out its astrophysical signatures and constraints.",
+   "note": "Cited as reviving ultralight-boson dark matter.",
    "link": "https://inspirehep.net/literature?q=t%20%22On%20the%20Hypothesis%20That%20Cosmological%20Dark%20Matter%20Is%20Composed%20of%20Ultra-Light%20Bosons%22",
    "unconfirmed": false,
    "verified": false
@@ -3080,7 +3238,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 95, 043001",
    "affiliation": "",
-   "role": "Gravitational-wave probe of axions.",
+   "role": "Showed that black-hole spins and gravitational waves seen by Advanced LIGO can probe the QCD axion via superradiance.",
+   "note": "Gravitational-wave probe of axions.",
    "link": "https://inspirehep.net/literature?q=t%20%22Black%20Hole%20Mergers%20and%20the%20QCD%20Axion%20at%20Advanced%20LIGO%22",
    "unconfirmed": false,
    "verified": false
@@ -3099,7 +3258,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 118, 061302 (HAYSTAC)",
    "affiliation": "",
-   "role": "HAYSTAC at 24 μeV.",
+   "role": "Reported first HAYSTAC haloscope results near 24 μeV, excluding axion-photon couplings a few times above KSVZ.",
+   "note": "HAYSTAC at 24 μeV. Possible title (from memory, check): \"First Results from a Microwave Cavity Axion Search at 24 μeV\".",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.Lett.%2C118%2C061302",
    "unconfirmed": false,
    "verified": false
@@ -3117,7 +3277,8 @@ window.AXION = {
    ],
    "journal": "Nat. Phys. 13, 584",
    "affiliation": "",
-   "role": "CAST's new axion-photon limit.",
+   "role": "Set CAST's tightest helioscope limit on the axion-photon coupling, about 0.66×10⁻¹⁰ GeV⁻¹ for light axions.",
+   "note": "CAST's new axion-photon limit. Possible title (from memory, check): \"New CAST Limit on the Axion-Photon Interaction\".",
    "link": "https://inspirehep.net/literature?q=j%20Nat.Phys.%2C13%2C584",
    "unconfirmed": false,
    "verified": false
@@ -3136,7 +3297,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 118, 091801 (MADMAX)",
    "affiliation": "",
-   "role": "MADMAX proposes a new haloscope concept.",
+   "role": "Proposed dielectric haloscopes, stacks of dielectric disks in a magnetic field that boost axion-photon conversion at higher masses.",
+   "note": "MADMAX proposes a new haloscope concept.",
    "link": "https://inspirehep.net/literature?q=t%20%22Dielectric%20Haloscopes%22",
    "unconfirmed": false,
    "verified": false
@@ -3155,7 +3317,8 @@ window.AXION = {
    ],
    "journal": "JCAP 11, 049",
    "affiliation": "",
-   "role": "One of the string-network simulations.",
+   "role": "Simulated axion string networks to predict the dark matter axion mass in the post-inflation scenario, around 26 μeV.",
+   "note": "One of the string-network simulations.",
    "link": "https://inspirehep.net/literature?q=t%20%22The%20Dark-Matter%20Axion%20Mass%22",
    "unconfirmed": false,
    "verified": false
@@ -3174,7 +3337,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 120, 151301 (ADMX)",
    "affiliation": "University of Washington",
-   "role": "The 2018 results. Carosi said that superconducting detectors cut the scan time from hundreds of years to a few.",
+   "role": "Reported ADMX limits near 2.7 μeV reaching DFSZ sensitivity, using a quantum-limited amplifier.",
+   "note": "The 2018 results. Carosi said that superconducting detectors cut the scan time from hundreds of years to a few.",
    "link": "https://inspirehep.net/literature?q=t%20%22Search%20for%20invisible%20axion%20dark%20matter%20with%20the%20Axion%20Dark%20Matter%20Experiment%22",
    "unconfirmed": false,
    "verified": false
@@ -3193,7 +3357,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. D 97, 092001 (HAYSTAC)",
    "affiliation": "",
-   "role": "The 2018 results. Carosi said that superconducting detectors cut the scan time from hundreds of years to a few.",
+   "role": "Reported HAYSTAC phase 1 results near 23 to 24 μeV, excluding axion-photon couplings a few times above KSVZ.",
+   "note": "The 2018 results. Carosi said that superconducting detectors cut the scan time from hundreds of years to a few. Possible title (from memory, check): \"Results from Phase 1 of the HAYSTAC Microwave Cavity Axion Experiment\".",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.D%2C97%2C092001",
    "unconfirmed": false,
    "verified": false
@@ -3213,7 +3378,8 @@ window.AXION = {
    ],
    "journal": "JHEP 07, 151",
    "affiliation": "",
-   "role": "String-network simulations.",
+   "role": "Simulated axion string networks and found a logarithmically growing string density, which can enhance axion production from strings.",
+   "note": "String-network simulations.",
    "link": "https://inspirehep.net/literature?q=t%20%22Axions%20from%20Strings%3A%20The%20Attractive%20Solution%22",
    "unconfirmed": false,
    "verified": false
@@ -3233,7 +3399,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rev. Lett. 124, 161103",
    "affiliation": "",
-   "role": "String-network simulations, listed alongside Gorghetto-Hardy-Villadoro.",
+   "role": "Simulated the post-inflation axion field and string network to predict the dark matter axion mass.",
+   "note": "String-network simulations, listed alongside Gorghetto-Hardy-Villadoro. Possible title (from memory, check): \"Early-Universe Simulations of the Cosmological Axion\".",
    "link": "https://inspirehep.net/literature?q=j%20Phys.Rev.Lett.%2C124%2C161103",
    "unconfirmed": false,
    "verified": false
@@ -3252,7 +3419,8 @@ window.AXION = {
    ],
    "journal": "Prog. Part. Nucl. Phys. 102, 89",
    "affiliation": "",
-   "role": "Credits new groups and technology plus the LHC and underground nulls.",
+   "role": "Reviewed new experimental approaches to axion and ALP searches across haloscope, helioscope and laboratory techniques.",
+   "note": "Credits new groups and technology plus the LHC and underground nulls.",
    "link": "https://inspirehep.net/literature?q=t%20%22New%20Experimental%20Approaches%20in%20the%20Search%20for%20Axion-Like%20Particles%22",
    "unconfirmed": false,
    "verified": false
@@ -3273,7 +3441,8 @@ window.AXION = {
    ],
    "journal": "Phys. Rep. 870, 1",
    "affiliation": "",
-   "role": "Source for the growth in axion-titled papers.",
+   "role": "Surveyed QCD axion models beyond KSVZ and DFSZ, mapping the range of allowed axion couplings.",
+   "note": "Source for the growth in axion-titled papers.",
    "link": "https://inspirehep.net/literature?q=t%20%22The%20Landscape%20of%20QCD%20Axion%20Models%22",
    "unconfirmed": false,
    "verified": false
@@ -3291,7 +3460,8 @@ window.AXION = {
    ],
    "journal": "Rev. Mod. Phys. 93, 015004",
    "affiliation": "",
-   "role": "The original axion was soon ruled out, and the invisible axion's relic abundance makes it cold dark matter.",
+   "role": "Reviewed invisible axion search methods, from cavity haloscopes to newer techniques, along with axion dark matter physics.",
+   "note": "The original axion was soon ruled out, and the invisible axion's relic abundance makes it cold dark matter.",
    "link": "https://inspirehep.net/literature?q=t%20%22Invisible%20Axion%20Search%20Methods%22",
    "unconfirmed": false,
    "verified": false
@@ -3311,7 +3481,8 @@ window.AXION = {
    ],
    "journal": "Science Advances 8",
    "affiliation": "",
-   "role": "Credits the Higgs discovery, the WIMP nulls, and ALPs from string theory.",
+   "role": "Reviewed axion dark matter and the recent surge of interest, crediting the Higgs discovery, WIMP null results and string ALPs.",
+   "note": "Credits the Higgs discovery, the WIMP nulls, and ALPs from string theory.",
    "link": "https://inspirehep.net/literature?q=t%20%22Axion%20Dark%20Matter%3A%20What%20Is%20It%20and%20Why%20Now%3F%22",
    "unconfirmed": false,
    "verified": false
@@ -3330,10 +3501,59 @@ window.AXION = {
    ],
    "journal": "Snowmass white paper",
    "affiliation": "",
-   "role": "Highlights quantum-enabled readout, high-Q resonators, and high-field magnets.",
+   "role": "Surveyed axion dark matter theory and searches for Snowmass, highlighting quantum-enabled readout, high-Q resonators and high-field magnets.",
+   "note": "Highlights quantum-enabled readout, high-Q resonators, and high-field magnets.",
    "link": "https://inspirehep.net/literature?q=t%20%22Axion%20Dark%20Matter%22",
    "unconfirmed": false,
    "verified": false
   }
- ]
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "title": "When did the invisible axion turn from a cosmological bound into a dark matter candidate?",
+   "body": "Three papers sit on consecutive pages of Phys. Lett. B 120. Abbott-Sikivie and Dine-Fischler read as limits; only Preskill-Wise-Wilczek's abstract seems to mention dark matter. Read the texts closely: where does \"dark matter\" appear, and where does \"bound\"?\n\nThen follow it through Ipser-Sikivie (halos) and Sikivie's 1983 haloscope proposal.",
+   "papers": [
+    "preskill-1982-68",
+    "abbott-1982-69",
+    "dine-1982-70",
+    "ipser-1982-72",
+    "sikivie-1983-79"
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Who called the axion \"invisible\", and what did the label mean before anyone tried to detect it?",
+   "body": "Wise-Georgi-Glashow (1981) are credited with the phrase, two years before the haloscope. \"Invisible\" starts as a theorists' label.",
+   "papers": [
+    "wise-1981-41",
+    "kim-1979-37",
+    "dine-1981-40",
+    "sikivie-1983-79"
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Was inflation a motivation for axion dark matter, or only what made it possible?",
+   "body": "Test Sikivie's inflation claim against the 1982-84 texts. Key players are still alive, so interviews are possible.",
+   "papers": [
+    "guth-1981-52",
+    "steinhardt-1983-76",
+    "preskill-1982-68"
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "What moved attention back to the founding papers around 2010?",
+   "body": "Compare the citation history of the founding papers (Peccei-Quinn, Weinberg, Wilczek) against field growth, around 2006, 2009-10, 2012, 2014 and 2016-17. A step after 2012 that survives normalization would be the interesting result. The surge itself is still unverified.",
+   "papers": [
+    "peccei-1977-7",
+    "weinberg-1977-11",
+    "wilczek-1977-10",
+    "arvanitaki-2010-138",
+    "asztalos-2010-140"
+   ]
+  }
+ ],
+ "highlights": []
 };

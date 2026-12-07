@@ -5,28 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Axion Phystory</title>
   <meta name="description" content="How a fix for one equation became a candidate for dark matter, told through the papers that moved it.">
+  <meta name="author" content="Barkotel Zemenu">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Every element with data-text gets its words from data/papers.json ("site"), so the
+       page text can be changed in edit mode. The words here are only a fallback. -->
   <header class="masthead">
-    <h1>Axion Phystory</h1>
-    <div class="masthead-row">
+    <h1 data-text="title">Axion Phystory</h1>
+    <p class="byline" data-text="byline">By Barkotel Zemenu</p>
+  </header>
+
+  <nav class="sitenav" aria-label="Sections">
+    <div class="sitenav-inner">
       <div class="tabs" role="tablist" aria-label="View">
-        <button role="tab" id="tab-timeline" aria-controls="view-timeline" aria-selected="true">Timeline</button>
-        <button role="tab" id="tab-table" aria-controls="view-table" aria-selected="false" tabindex="-1">All papers</button>
+        <button role="tab" id="tab-timeline" aria-controls="view-timeline" aria-selected="true" data-text="tabTimeline">Timeline</button>
+        <button role="tab" id="tab-research" aria-controls="view-research" aria-selected="false" tabindex="-1" data-text="tabResearch">Research questions</button>
+        <button role="tab" id="tab-table" aria-controls="view-table" aria-selected="false" tabindex="-1" data-text="tabPapers">All papers</button>
       </div>
       <p class="draft-note" id="draft-note" hidden></p>
     </div>
-  </header>
+  </nav>
 
   <main>
     <section id="view-timeline" role="tabpanel" aria-labelledby="tab-timeline">
       <div class="chart-toolbar">
-        <p class="hint">Scroll sideways to move through time. Click an act to list its papers.</p>
+        <p class="hint" data-text="hint">Scroll sideways to move through time. Click an act to list its papers.</p>
         <div class="chart-buttons">
-          <button type="button" id="btn-earlier">Earlier</button>
-          <button type="button" id="btn-later">Later</button>
+          <button type="button" id="btn-earlier" data-text="earlier">Earlier</button>
+          <button type="button" id="btn-later" data-text="later">Later</button>
         </div>
+      </div>
+      <div class="act-toggles">
+        <span class="act-toggles-label" data-text="showActs">Show</span>
+        <div class="chips" id="act-toggles" role="group" aria-label="Show or hide acts"></div>
       </div>
       <div class="chart-wrap">
         <div class="chart" id="chart" tabindex="0" aria-label="Timeline of papers by act. Scroll sideways to move through time."></div>
@@ -36,11 +48,19 @@
       <section class="panel" id="panel" aria-live="polite"></section>
     </section>
 
+    <section id="view-research" role="tabpanel" aria-labelledby="tab-research" hidden>
+      <div class="research-head">
+        <h2 data-text="researchTitle">Potential research questions</h2>
+        <p class="research-intro" data-text="researchIntro">Questions this project is chasing, with the papers and passages that bear on them.</p>
+      </div>
+      <div id="questions"></div>
+    </section>
+
     <section id="view-table" role="tabpanel" aria-labelledby="tab-table" hidden>
       <div class="table-controls">
         <label class="search">
-          <span>Search</span>
-          <input type="search" id="q" placeholder="Title, author, journal, affiliation">
+          <span data-text="searchLabel">Search</span>
+          <input type="search" id="q" placeholder="Title, author, journal, role" data-text-placeholder="searchPlaceholder">
         </label>
         <div class="chips" id="chips" role="group" aria-label="Filter by act"></div>
         <p class="count" id="count" aria-live="polite"></p>
@@ -55,8 +75,11 @@
   </main>
 
   <footer class="foot">
-    <p>Source data lives in <code>data/papers.json</code>. Links search INSPIRE by title.</p>
+    <p class="copyright" data-text="copyright">© 2026 Barkotel Zemenu. All rights reserved.</p>
+    <p data-text="footer">Source data lives in data/papers.json. Links search INSPIRE.</p>
   </footer>
+
+  <div class="hl-pop" id="hl-pop" role="dialog" aria-label="Comment" hidden></div>
 
   <script src="data.js"></script>
   <script src="app.js"></script>

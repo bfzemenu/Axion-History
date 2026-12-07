@@ -4,7 +4,10 @@
 
 - **Timeline view.** One row per act on a shared time axis. Scroll sideways; the edges blur
   so papers fade as they leave view. Click an act to list its papers; click a paper to
-  centre it. The 1986–2005 stretch is compressed and hatched so the axis stays faithful to the gap.
+  centre it. Empty stretches (1967–73, 1991–2005) are compressed and hatched so the axis stays faithful to the gap.
+  Act chips above the timeline show or hide each act.
+- **Research questions view.** Your open questions, each with its linked papers and the
+  highlighted passages (with comments) that bear on it.
 - **All papers view.** Every paper in one table. Click any column header to sort (date,
   title, authors, journal, affiliation, act, link). Search and filter by act.
 
@@ -31,6 +34,12 @@ button on every paper and act:
   search, and leave the ID blank to have one made for you.
 - **Edit acts**: rename, reorder, add or remove them. Removing an act asks where its papers
   should go, so merging six acts into three takes a few clicks.
+- **Research questions**: add, edit, reorder, and link papers to them (from the question or
+  from the paper form).
+- **Highlight & comment**: select text in a paper's role or note, or an act's summary, and a
+  button appears. Comments can be tied to a question; visitors see the highlight and can click it.
+- **Edit page text**: turns every fixed word on the page (title, byline, menu, buttons,
+  "Act", column names…) into click-to-edit. **All page text** lists them in one form.
 - Changes show up live and are kept as a draft **in that browser only**. Visitors never see
   them.
 - **Save papers.json** writes the file. In Chrome you can overwrite `data/papers.json`
