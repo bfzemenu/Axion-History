@@ -1,4 +1,4 @@
-/* The axion in six acts. One memorable thing: a timeline you scroll sideways,
+/* Axion Phystory. One memorable thing: a timeline you scroll sideways,
    whose edges blur so papers fade in and out of focus as they enter and leave. */
 
 :root {
@@ -77,13 +77,6 @@ h1 {
   margin: 0;
   font: 600 clamp(2rem, 4.5vw, 3rem)/1.1 var(--serif);
   letter-spacing: -.01em;
-}
-
-.lede {
-  max-width: 38rem;
-  margin: .75rem 0 0;
-  font: 1.15rem/1.5 var(--serif);
-  color: var(--muted);
 }
 
 .masthead-row {
@@ -214,6 +207,8 @@ main { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem 3rem; }
 }
 .row .paper, .row .row-span { transition: opacity .2s; }
 .row:last-child { border-bottom: 0; }
+/* Acts beyond six (possible via edit mode) fall back to a neutral colour. */
+.row, .panel, .chip, .act-cell { --c: var(--muted); }
 .row[data-act="1"] { --c: var(--c1); }
 .row[data-act="2"] { --c: var(--c2); }
 .row[data-act="3"] { --c: var(--c3); }
@@ -397,4 +392,93 @@ td.empty-cell { color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) {
   .row .paper, .row .row-span { transition: none; }
+}
+
+/* ---------- edit mode (site/editor.js, only with ?edit) ---------- */
+
+body.is-editing { padding-bottom: 5rem; }
+
+.edit-btn {
+  margin-left: .5rem;
+  padding: .05rem .5rem;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: var(--paper);
+  font: 500 .75rem/1.5 var(--sans);
+  vertical-align: middle;
+}
+.edit-btn:hover { border-color: var(--focus); color: var(--focus); }
+
+.ed-bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+  padding: .7rem 1.5rem;
+  border-top: 2px solid var(--focus);
+  background: var(--surface);
+  font-size: .875rem;
+}
+.ed-status { margin: 0; flex: 1 1 18rem; color: var(--muted); }
+.ed-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+
+.ed-bar button, .ed-dialog button {
+  padding: .3rem .75rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+}
+.ed-bar button:hover, .ed-dialog button:hover:not(:disabled) { border-color: var(--muted); }
+.ed-dialog button:disabled { opacity: .45; cursor: default; }
+.ed-bar .ed-primary, .ed-dialog .ed-primary { background: var(--focus); border-color: var(--focus); color: var(--surface); }
+.ed-dialog .ed-danger { color: var(--c6); }
+
+.ed-dialog {
+  width: min(44rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.ed-dialog::backdrop { background: rgb(0 0 0 / .4); }
+.ed-dialog h2 { margin: 0 0 1rem; font: 600 1.375rem/1.25 var(--serif); }
+.ed-dialog h3 { margin: 1.25rem 0 .5rem; font-size: 1rem; }
+.ed-note { margin: 0 0 1rem; font-size: .875rem; color: var(--muted); }
+
+.ed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem 1rem; }
+.ed-wide { grid-column: 1 / -1; }
+.ed-field { display: grid; gap: .2rem; font-size: .8125rem; font-weight: 600; }
+.ed-field small { font-weight: 400; color: var(--muted); }
+.ed-field input, .ed-field textarea, .ed-field select {
+  width: 100%;
+  padding: .45rem .6rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 .9375rem/1.4 var(--sans);
+}
+.ed-field textarea { resize: vertical; }
+.ed-check { display: flex; align-items: center; gap: .5rem; font-size: .875rem; align-self: end; padding-bottom: .5rem; }
+
+.ed-acts { display: grid; gap: .75rem; margin-bottom: .75rem; }
+.ed-act { margin: 0; padding: .75rem 1rem; border: 1px solid var(--rule); border-radius: 8px; }
+.ed-act legend { padding: 0 .3rem; font-weight: 600; font-size: .875rem; }
+.ed-act.is-removed { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem 1rem; border-style: dashed; color: var(--muted); }
+.ed-act.is-removed p { margin: 0; flex-basis: 100%; }
+.ed-row-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .6rem; }
+.ed-count { margin-right: auto; font-size: .8125rem; color: var(--muted); }
+
+.ed-error { min-height: 1.25rem; margin: .75rem 0 0; color: var(--c6); font-size: .875rem; }
+.ed-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.ed-spacer { flex: 1; }
+
+@media (max-width: 40rem) {
+  .ed-grid { grid-template-columns: 1fr; }
+  .ed-bar { padding: .6rem 1rem; }
 }

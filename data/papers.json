@@ -1,12 +1,12 @@
 {
   "timeline": {
     "start": 1974.5,
-    "end": 2019.0,
+    "end": 2019,
     "pxPerYear": 150,
     "gaps": [
       {
-        "from": 1986.0,
-        "to": 2005.0,
+        "from": 1986,
+        "to": 2005,
         "factor": 0.12
       }
     ]

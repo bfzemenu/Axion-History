@@ -1,7 +1,9 @@
 (() => {
   "use strict";
 
-  const { timeline: T, acts, papers } = window.AXION;
+  // Data is swappable at runtime (edit mode replaces it), so these are reassigned by loadData().
+  let T, acts, papers, actById;
+  let editing = false;
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -30,8 +32,12 @@
     const who = many ? `${surname(real[0])} et al.` : real.map(surname).join(" & ");
     return `${who} ${p.date.slice(0, 4)}`;
   };
-  const actById = Object.fromEntries(acts.map((a) => [a.id, a]));
-  papers.forEach((p) => { p.t = toYear(p.date); });
+  function loadData(doc) {
+    ({ timeline: T, acts, papers } = doc);
+    actById = Object.fromEntries(acts.map((a) => [a.id, a]));
+    papers.forEach((p) => { p.t = toYear(p.date); });
+  }
+  loadData(window.AXION);
 
   const el = (tag, attrs = {}, ...kids) => {
     const n = document.createElement(tag);
@@ -56,7 +62,7 @@
     }
     return LEFT_PAD + x;
   };
-  const chartWidth = toX(T.end) + RIGHT_PAD;
+  let chartWidth = 0;
 
   const state = { act: null, paper: null };
 
@@ -64,7 +70,7 @@
 
   const chart = document.getElementById("chart");
   const panel = document.getElementById("panel");
-  const inner = el("div", { class: "chart-inner", style: `width:${chartWidth}px` });
+  const inner = el("div", { class: "chart-inner" });
   chart.append(inner);
 
   function buildRuler() {
@@ -108,8 +114,7 @@
       const actPapers = papers.filter((p) => p.act === act.id);
       const { placed, laneCount } = layoutRow(actPapers);
       const height = Math.max(104, 28 + laneCount * 30);
-      const xs = placed.map((o) => o.x);
-      const x0 = Math.min(...xs) - 16;
+      const x0 = Math.min(...placed.map((o) => o.x)) - 16;
       const x1 = Math.max(...placed.map((o) => o.x + 30 + tagText(o.p).length * 6.6)) + 8;
 
       const label = el("button", {
@@ -121,7 +126,7 @@
         el("span", { class: "act-y", text: act.years }));
 
       const row = el("div", { class: "row", "data-act": act.id, style: `width:${chartWidth}px;height:${height}px` },
-        el("div", { class: "row-span", style: `left:${x0}px;width:${x1 - x0}px` }),
+        placed.length ? el("div", { class: "row-span", style: `left:${x0}px;width:${x1 - x0}px` }) : null,
         label,
         placed.map(({ p, x, lane }) =>
           el("button", {
@@ -133,7 +138,11 @@
     });
   }
 
-  inner.append(buildRuler(), ...buildGaps(), ...buildRows());
+  function buildTimeline() {
+    chartWidth = toX(T.end) + RIGHT_PAD;
+    inner.style.width = `${chartWidth}px`;
+    inner.replaceChildren(buildRuler(), ...buildGaps(), ...buildRows());
+  }
 
   function scrollChartTo(x, instant) {
     chart.scrollTo({ left: Math.max(0, x), behavior: reduceMotion || instant ? "auto" : "smooth" });
@@ -143,9 +152,9 @@
     state.act = id;
     if (id == null) state.paper = null;
     render();
-    if (id != null && scroll) {
-      const first = Math.min(...papers.filter((p) => p.act === id).map((p) => toX(p.t)));
-      scrollChartTo(first - LEFT_PAD - 10);
+    const actPapers = papers.filter((p) => p.act === id);
+    if (id != null && scroll && actPapers.length) {
+      scrollChartTo(Math.min(...actPapers.map((p) => toX(p.t))) - LEFT_PAD - 10);
     }
   }
 
@@ -183,16 +192,24 @@
     panel.dataset.act = act.id;
     const list = papers.filter((p) => p.act === act.id).sort((a, b) => a.t - b.t);
     panel.append(
-      el("h2", { text: `Act ${act.id}: ${act.title}` }),
+      el("h2", {}, `Act ${act.id}: ${act.title}`, editButton("act", act.id, "Edit act")),
       el("p", { class: "summary", text: act.summary }),
+      ...(list.length ? [] : [el("p", { class: "empty", text: "No papers in this act yet." })]),
       el("ul", { class: "plist" }, list.map((p) =>
         el("li", { class: `pitem${p.id === state.paper ? " is-selected" : ""}`, "data-id": p.id },
           el("time", { text: dateLabel(p.date) }),
           el("div", {},
             el("a", { class: "ptitle", href: p.link, target: "_blank", rel: "noopener", text: p.title }),
+            editButton("paper", p.id),
             el("p", { class: "pmeta authors", text: authorLine(p) }),
             el("p", { class: "pmeta", text: p.journal }),
             p.affiliation ? el("p", { class: "pmeta", text: p.affiliation }) : null)))));
+  }
+
+  // Edit buttons only exist in edit mode; editor.js handles their clicks.
+  function editButton(kind, id, label = "Edit") {
+    if (!editing) return null;
+    return el("button", { type: "button", class: "edit-btn", "data-edit": kind, "data-id": id, text: label });
   }
 
   // Delegated events
@@ -207,7 +224,7 @@
     if (dot) selectPaper(dot.dataset.id, { scroll: false });
   });
   panel.addEventListener("click", (e) => {
-    if (e.target.closest("a")) return;
+    if (e.target.closest("a, .edit-btn")) return;
     const item = e.target.closest(".pitem");
     if (item) selectPaper(item.dataset.id);
   });
@@ -304,7 +321,7 @@
     tbody.replaceChildren(...rows.map((p) =>
       el("tr", {},
         el("td", { class: "date", text: dateLabel(p.date) }),
-        el("td", { class: "title", text: p.title }),
+        el("td", { class: "title" }, p.title, editButton("paper", p.id)),
         el("td", { class: "authors", text: authorLine(p) }),
         el("td", { class: "journal", text: p.journal }),
         p.affiliation ? el("td", { text: p.affiliation }) : el("td", { class: "empty-cell", text: "—" }),
@@ -363,10 +380,10 @@
     });
   });
 
-  const unverified = papers.filter((p) => !p.verified).length;
-  if (unverified) {
+  function renderDraftNote() {
+    const unverified = papers.filter((p) => !p.verified).length;
     const note = document.getElementById("draft-note");
-    note.hidden = false;
+    note.hidden = !unverified;
     note.textContent = `Draft: ${unverified} of ${papers.length} entries are still being checked against INSPIRE.`;
   }
 
@@ -376,9 +393,26 @@
     renderChartState();
     renderPanel();
   }
-  render();
-  renderHead();
-  renderChips();
-  renderRows();
+  function renderAll() {
+    // Drop selections and filters that point at acts or papers that no longer exist.
+    if (state.act != null && !actById[state.act]) state.act = null;
+    if (state.paper != null && !papers.some((p) => p.id === state.paper && p.act === state.act)) state.paper = null;
+    tableState.acts.forEach((id) => { if (!actById[id]) tableState.acts.delete(id); });
+    buildTimeline();
+    render();
+    renderHead();
+    renderChips();
+    renderRows();
+    renderDraftNote();
+  }
+  renderAll();
   showView(location.hash === "#table" ? "table" : "timeline");
+
+  // Small hook for site/editor.js. The viewer works without it.
+  window.AxionApp = {
+    setData(doc) { loadData(doc); renderAll(); },
+    setEditing(on) { editing = on; renderAll(); },
+    selectPaper: (id) => selectPaper(id),
+    showView,
+  };
 })();

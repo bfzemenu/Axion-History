@@ -1,6 +1,6 @@
 # axion-history
 
-An interactive history of the axion in six acts, built as the seed of a personal blog.
+**Axion Phystory**: an interactive history of the axion, told act by act, built as the seed of a personal blog.
 
 - **Timeline view.** One row per act on a shared time axis. Scroll sideways; the edges blur
   so papers fade as they leave view. Click an act to list its papers; click a paper to
@@ -23,6 +23,21 @@ open site/index.html              # works straight from disk
 
 All content is in `data/papers.json`: the acts, the papers, and the timeline settings
 (start, end, pixels per year, compressed gaps). After editing, run `scripts/build.py`.
+
+### Edit mode (no JSON by hand)
+
+Open the site with `?edit` on the end of the URL (`site/index.html?edit` locally, or
+`…github.io/axion-history/?edit`). You get an edit bar at the bottom and an **Edit**
+button on every paper and act:
+
+- **Add / edit / delete papers** in a form. Leave the link blank to get an INSPIRE title
+  search, and leave the ID blank to have one made for you.
+- **Edit acts**: rename, reorder, add or remove them. Removing an act asks where its papers
+  should go, so merging six acts into three takes a few clicks.
+- Changes show up live and are kept as a draft **in that browser only**. Visitors never see
+  them.
+- **Save papers.json** writes the file. In Chrome you can overwrite `data/papers.json`
+  directly; other browsers download it. Commit and push, and the site rebuilds.
 
 Dates are `YYYY-MM` or `YYYY`. Each paper has `"verified": false` until you have checked it
 (see `notes/verification.md`).
