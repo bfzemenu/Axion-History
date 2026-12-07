@@ -64,13 +64,45 @@
       try { base = clean(JSON.parse(saved.base)); baseText = JSON.stringify(base); } catch { /* fall back */ }
     }
     if (saved && saved.doc && saved.base !== baseText && JSON.stringify(saved.doc) !== baseText) {
-      const keep = confirm(
+      // The published file moved on since this draft started (a commit, a new field, or a
+      // publish from another browser). Keep only what the draft itself changed and take
+      // everything else from the new file, so a stale draft can't wipe newer data.
+      let older = null;
+      try { older = clean(JSON.parse(saved.base)); } catch { /* very old draft: no base saved */ }
+      if (older) saved.doc = rebase(clean(saved.doc), older, base);
+      else if (!confirm(
         "You have a saved draft, but data/papers.json has changed since you started it.\n\n" +
-        "OK keeps your draft (it replaces the new file when you save). Cancel discards the draft.");
-      if (!keep) saved = null;
+        "OK keeps your draft (it replaces the new file when you publish). Cancel discards the draft.")) saved = null;
     }
     doc = saved && saved.doc ? clean(saved.doc) : clone(base);
   })();
+
+  // Three-way merge: `mine` was edited from `older`; `newer` is the current published file.
+  // Field by field, a value the draft didn't touch takes the newer value. Items (papers,
+  // questions, acts, highlights) are matched by id; ones the draft added or deleted stay so.
+  function rebase(mine, older, newer) {
+    const same = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+    const mergeObj = (m, o, n) => {
+      if (!o || !n) return m;
+      const out = { ...n };
+      for (const k of new Set([...Object.keys(m), ...Object.keys(o)])) {
+        if (!same(m[k], o[k])) { if (k in m) out[k] = m[k]; else delete out[k]; }
+      }
+      return out;
+    };
+    const mergeList = (m, o, n) => {
+      const byId = (l) => new Map(l.map((x) => [String(x.id), x]));
+      const om = byId(o), nm = byId(n), mm = byId(m);
+      const out = m.map((x) => (om.has(String(x.id)) ? (nm.has(String(x.id)) ? mergeObj(x, om.get(String(x.id)), nm.get(String(x.id))) : null) : x));
+      // Added in the newer file since the draft started.
+      for (const x of n) if (!om.has(String(x.id)) && !mm.has(String(x.id))) out.push(x);
+      return out.filter(Boolean);
+    };
+    const out = mergeObj(mine, older, newer);
+    for (const k of ["papers", "questions", "highlights", "acts"]) out[k] = mergeList(mine[k] || [], older[k] || [], newer[k] || []);
+    for (const k of ["site", "timeline", "images"]) out[k] = mergeObj(mine[k] || {}, older[k] || {}, newer[k] || {});
+    return out;
+  }
 
   function commit(next) {
     doc = clean(next);
@@ -258,17 +290,24 @@
       const { sha } = await meta.json();
       const raw = await api(`contents/${PATH}?ref=${BRANCH}`, { headers: { Accept: "application/vnd.github.raw+json" } });
       if (!raw.ok) throw await fail(raw, "read");
-      let remoteText = null;
-      try { remoteText = JSON.stringify(clean(JSON.parse(await raw.text()))); } catch { /* unreadable: treat as changed */ }
-      if (remoteText !== baseText && !confirm(
-        "data/papers.json on GitHub has changed since you started this draft (a commit, or a publish from another browser).\n\n" +
-        "OK replaces it with your version. Cancel stops, so you can check first.")) { renderBar(); return; }
+      let remote = null;
+      try { remote = clean(JSON.parse(await raw.text())); } catch { /* unreadable */ }
+      if (!remote && !confirm("data/papers.json on GitHub couldn't be read. Replace it with your version?")) { renderBar(); return; }
+      if (remote && JSON.stringify(remote) !== baseText) {
+        // GitHub has a newer file (a commit, or a publish from another browser): keep its
+        // changes and apply only what this draft changed on top.
+        const merged = rebase(doc, base, remote);
+        base = remote;
+        baseText = JSON.stringify(remote);
+        commit(merged);
+        if (!changeSummary().length) { renderBar("GitHub already has all of these changes. Nothing to publish."); return; }
+      }
 
       const text = exportText();
       const put = await api(`contents/${PATH}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: `Edit via site: ${parts.join("; ")}`, content: await toBase64(text), sha, branch: BRANCH }),
+        body: JSON.stringify({ message: `Edit via site: ${changeSummary().join("; ")}`, content: await toBase64(text), sha, branch: BRANCH }),
       });
       if (put.status === 409) throw new Error("The file on GitHub changed while publishing. Press Publish again.");
       if (!put.ok) throw await fail(put, "write");

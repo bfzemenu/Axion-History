@@ -14,7 +14,7 @@ window.AXION = {
  },
  "site": {
   "researchTitle": "Research questions",
-  "researchClaim": "The claim tying them together: a theoretical candidate gains experimental standing when an existing community can adopt it with tools it already has."
+  "researchIntro": ""
  },
  "acts": [
   {
@@ -1456,8 +1456,8 @@ window.AXION = {
    "id": "q1",
    "tag": "Part I",
    "label": "From making to receiving",
-   "title": "How did the \"invisible\" axion become detectable in 1982-83, and what did dark matter contribute?",
-   "body": "Sikivie's detectors listen for natural axion sources (the Sun, the galactic halo) instead of producing axions in a lab. We reconstruct how that idea arrived and what made it credible.\n\n- **Sequence.** In what order did the pieces come together: axion electrodynamics, conversion to photons in a magnetic field, the reactor thought experiment, the Sun, then the halo? Was dark matter first or second? We date each step against his September 1982 Gif-sur-Yvette lectures, the 1982 axion cosmology papers, and the July 1983 received date of the haloscope paper.\n- **Vocabulary.** How did \"invisible\" turn from a verdict into a design brief? We count title and abstract terms, 1981-1990.\n- **Bound or candidate.** Did the three September 1982 cosmology papers read first as overabundance bounds? What role did inflation play?\n- **A dead axion?** Weak-scale searches continued to 1987-88. Did the original axion's death push the idea into invisibility, or did the two run in parallel?\n\n*Other sources:* Zierler's 2021 interview with Sikivie; the CERN EP News (2018) and INFN (2025) interviews.",
+   "title": "How did invisible matter render the axion \"visible\", especially post-Sikivie?",
+   "body": "Does the mere possibility of detection make a particle less \"invisible\"? Did dark matter -- or at least cosmology -- impute some level of ontology to the otherwise purely-explanatory axion? What led Sikivie, in contrast to fellow early axion theorists, to contemplate experimentally testing the axion?",
    "papers": [
     "dine-1981-40",
     "sikivie-1982-64",
@@ -1476,8 +1476,8 @@ window.AXION = {
    "id": "q2",
    "tag": "Part II",
    "label": "Why no WIMP-sized axion effort",
-   "title": "Why did the axion draw far less experimental effort than the WIMP before 2000?",
-   "body": "Two candidates born in the late 1970s, with comparable theoretical standing, then diverged. We test the standard explanations against each other.\n\n- **Measuring the gap.** What counts as \"steam\": papers per year, experimental groups, people on experimental papers, funding where records exist? The WIMP bundles several candidates while the axion is one model family.\n- **Technology.** The expected signal is about 10⁻²² watts. The first haloscope in 1987 had roughly 16 K noise and was 100 to 1,000 times short.\n- **Resources and accidents.** Florida lacked a magnet, and ADMX moved to Livermore, which obtained one from Wang NMR. Did experiments cluster where hardware happened to exist?\n- **Mindset.** Did a collider-centered particle physics culture crowd out axion work? Sikivie says axion searches need expertise outside traditional particle physics.\n- **Target versus range.** WIMP proposals promised decisive coverage; the axion mass is unknown across decades, so results arrive as thin scanned slices.\n- **Adoptability.** Could existing low-background and underground communities take up the WIMP (the first search used a germanium crystal) while the axion needed a new mixed community?\n- **Category-making.** Steigman and Turner named the WIMP in 1985. Did the axion ever get a label that grouped it with other candidates?\n\n*Context:* de Swart, \"Before WIMPs: Neutrinos and the Origins of Particle Dark Matter\" (2026); Bertone and Hooper, \"A History of Dark Matter\".",
+   "title": "Why did the axion draw far less experimental effort than the WIMP before c. 2010?",
+   "body": "Both candidates were born in the same era (late 1970s). They were both theoretically well-motivated. But they were not both pursued with the same experimental vigor. Why? Perhaps because the WIMP is a class of several candidates while the axion is not? Or the technology for the axion haloscope was not only foreign but did not yet arrive at the required sensitivity? Maybe also because the axion parameter space is far less constrained than that for WIMPs? The gung ho collider physics obsession of the late 20th century, combined with the existing neutrino-turned-WIMP detectors, made axion searches relatively more costly?",
    "papers": [
     "sikivie-1985-93",
     "krauss-1985-99",
@@ -1491,7 +1491,7 @@ window.AXION = {
    "tag": "Part III",
    "label": "What changed in the 2010s",
    "title": "Why did citations to the axion's founding papers grow roughly fivefold after about fifteen quiet years?",
-   "body": "By eye from INSPIRE, the Peccei-Quinn, Weinberg, and Wilczek curves peak near 1986, sit near a floor from about 1990 to 2004, then climb steeply. The premise that the axion was attractive from the start does not match them, so we ask what made it actionable.\n\n- **Is the surge real?** Divide yearly citations by the number of axion-titled papers per year. Axion-titled papers grew about fivefold between 2000-04 and a later five-year window, so much of the rise may simply track field size.\n- **Block citation.** The three curves have nearly the same shape. What fraction of citing papers cite all three together, and when did that habit form?\n- **Which communities entered, and when?** Split citing papers by field (hep-ph, astro-ph, hep-ex, instrumentation, condensed matter, gravitation) and by topic.\n- **Which explanation fits the timing?** Compare entry dates, allowing for lags, with ADMX 2010, the Higgs discovery in 2012, 2015-16 theory, and the 2018 haloscope results.\n- **Comparators.** Run the same analysis on WIMP-origin papers.\n\n![Screenshot 2026 12 07 at 12.36.46 AM](img:img1)\n\n\n\n![Screenshot 2026 12 07 at 12.36.23 AM](img:img2)\n\n\n\n![Screenshot 2026 12 07 at 12.36.15 AM](img:img3)",
+   "body": "Look at the graphs from INSPIRE below. The Peccei-Quinn, Weinberg, and Wilczek curves peak near 1986 (why?), sit near a floor from about 1990 to 2004 (another why?), then climb steeply (a final why? or perhaps they're all the same why?). The theoretical attractiveness of the axion was established since its inception. So what changed across the decades? Are the citation curves a faithful evidence for a surge in interest? Is it mostly theory-driven or experimental? Do we see the same thing with seminal papers in WIMP studies? Can we do a statistical/sociological study by trying to correlate the surge with (a) theoretical shifts (String Axiverse); (b) experimental null results (LHC turned on and came empty); (c) technological advancement (ADMX's SQUID-based result); (d) demographic changes (more graduate students? post-docs? field mobility from, eg. condensed matter, instrumentation folks, etc)?\n\n![Screenshot 2026 12 07 at 12.36.46 AM](img:img1)\n\n![Screenshot 2026 12 07 at 12.36.23 AM](img:img2)\n\n![Screenshot 2026 12 07 at 12.36.15 AM](img:img3)",
    "papers": [
     "peccei-1977-7",
     "wilczek-1977-10",
